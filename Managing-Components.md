@@ -143,7 +143,7 @@ var basicButtonComponentObject = rocket.generate.Button(
 ``` HTML
 <div data-rocket-component="button" data-rocket-component-type="basic">
     Button Label
-</div
+</div>
 ```
 
 ##### Toggle Button #####
@@ -165,7 +165,7 @@ var toggleButtonComponentObject = rocket.generate.Button(
 ``` HTML
 <div data-rocket-component="button" data-rocket-component-type="toggle">
     <div data-rocket-minor-component="buttonToggle"></div>
-</div
+</div>
 ```
 
 ##### Dropdown #####
