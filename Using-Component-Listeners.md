@@ -49,7 +49,7 @@ rocket.button.AddListeners(toggleButtonComponentObject,
 );
 ```
 
-** List Item **
+**List Item**
 
 You can use ```rocket.listitem.AddListeners()``` to easily listen to a List Item (one without a secondary control). This function will automatically add ```click MSPointerUp``` listeners, so you only need to pass the List Item Component and the Handler (function).
 
@@ -65,7 +65,7 @@ rocket.listitem.AddListeners(listItemComponentObject,
 );
 ```
 
-** Searchbox **
+**Searchbox**
 
 You can use ```rocket.searchbox.AddListeners()``` to easily listen to a Searchbox value change. This function will automatically add the ```keyup``` listener, so you only need to pass the Searchbox Component and the Handler (function).
 
@@ -94,7 +94,7 @@ Component Object | Object
 
 Below are functions for particular Components to make removing listeners to a Component easier (hence "Easy functions").
 
-** Searchbox **
+**Searchbox**
 
 You can use ```rocket.searchbox.RemoveListeners()``` to easily remove the Listener from a Searchbox.
 
