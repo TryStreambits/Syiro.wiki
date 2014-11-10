@@ -20,6 +20,8 @@ These planned releases and details of such releases are subject to change.
 * Drop the parent + child arguments in ```rocket.components.Remove``` and simply accept multiple Component Object arguments, where **each** argument is a Component that should be removed.
 
 #### 1.0.0-rc3 (Planned for November 23rd, 2014) ####
+* Audio Player Component (Leveraging HTML5 audio tag and JavaScript controls)
+* Video Player Component (Leveraging HTML5 video tag and JavaScript controls)
 * Investigate the possibility of simplifying Rocket "compiled" code to a further extent by having it replace repeated querySelector strings in the minified code with reference to a static variable.
 
 #### 1.0.0 (Planned for November 30th, 2014) ####
