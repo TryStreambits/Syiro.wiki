@@ -13,20 +13,20 @@ We are going to be merely skirting the surface of what you're able to do with [L
 Colors make all the difference during theming. What good is a web framework if every use of it across the web makes everything look the same? With Rocket, colors are easily changeable in the [core.less]() file, which we provide a segment of below.
 
 ``` LESS
-@rocketLightWhite: #fafafa;
-@rocketDarkWhite: #f6f6f6;
+@rocketWhite: #fafafa;
+@rocketGrey: #f6f6f6;
 @rocketPrimaryColor: #0099ff;
 @rocketSecondaryColor: #333333;
 @rocketBorderColor: #cccccc;
 ```
 
-```@rocketLightWhite``` can be found in:
+```@rocketWhite``` can be found in:
  - button.less
  - header.less
  - list.less
  - searchbox.less
 
-```@rocketDarkWhite``` can be found in:
+```@rocketGrey``` can be found in:
 - dropdown.less
 - footer.less
 - header.less
