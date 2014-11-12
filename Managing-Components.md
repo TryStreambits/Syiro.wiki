@@ -310,12 +310,9 @@ You can remove a Rocket Component from the DOM by calling **rocket.Remove()** or
 Example:
 
 ``` JS
-/* More granular - Remove Searchbox from Header */
-rocket.Remove(headerComponentObject, searchboxComponentObject);
-/* Remove this specific Searchbox, no need to reference Header */
+/* Remove a single Component from the DOM or storedComponents */
 rocket.Remove(searchboxComponentObject);
-```
 
-```
-Note: Planned deprecation of rocket.Remove(parent, child) before 1.0.0-final and replacing it with rocket.Remove(componentOne, componentTwo, componentN). This essentially means you'll be able to remove multiple Components at the same time. Relying on this syntax now will result in both the parent Component and child Component being removed upon 1.0.
+/* Remove multiple components with a single call */
+rocket.Remove(toggleButtonComponentObject, searchboxComponentObject);
 ```
