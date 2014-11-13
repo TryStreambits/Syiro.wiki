@@ -58,7 +58,7 @@ content | string
 
 ### Dropdown ###
 
-```rocket.dropdown.InternalListComponentFetcher``` - While we do not naturally promote the use of this function, it is available for easily fetching a Dropdown's inner List component. When calling this function, it will return the List's Component Object so you can use it elsewhere.
+```rocket.dropdown.InnerListComponentFetcher``` - While we do not naturally promote the use of this function, it is available for easily fetching a Dropdown's inner List component. When calling this function, it will return the List's Component Object so you can use it elsewhere.
 
 ```rocket.dropdown.SetIcon``` - This function allows you to set the icon of the Dropdown's Label.
 
@@ -113,7 +113,19 @@ List Item Component | Object
 
 ### List Item ###
 
-**Warning**: There is technically a ```rocket.listitem.Set``` function, however due to the upcoming change to it by 1.0.0-final, please do not rely on this function or at least be prepared to change it. Don't worry, once we change it, we theoretically won't ever have to change it again. As such, we have decided to **not** show details about this function.
+```rocket.listitem.SetControl``` - This function allows you to set the secondary control of a List Item. Worth noting that the secondary control must be a Button or a Toggle Button Component. Upon adding the secondary Component, any existing Listeners on the List Item Component will be removed.
+
+Arguments (In Order)| Type
+--------------- | ------
+Component | Object
+control | Object
+
+```rocket.listitem.SetLabel``` This function allows you to set the List Item label.
+
+Arguments (In Order)| Type
+--------------- | ------
+Component | Object
+content | string
 
 ### Searchbox ###
 
