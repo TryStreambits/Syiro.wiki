@@ -16,6 +16,7 @@ These planned releases and details of such releases are subject to change.
 * Audio Player Component (Leveraging HTML5 audio tag and JavaScript controls)
 * Video Player Component (Leveraging HTML5 video tag and JavaScript controls)
 * Investigate the possibility of simplifying Rocket "compiled" code to a further extent by having it replace repeated querySelector strings in the minified code with reference to a static variable.
+* Drop Component-specific AddListeners functions and change to having rocket.component.AddListeners() detect arguments passed and when only a Component and Handler function are passed, it will set the listeners to a particular set.
 
 #### 1.0.0 (Planned for November 30th, 2014) ####
 * No more release candidates for 1.0.
