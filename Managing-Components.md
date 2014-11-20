@@ -1,6 +1,6 @@
 ### Definitions ###
 
-**Dynamically Defined Component**: A dynamically defined Component is a Component that is generated using Rocket's generator functionality, which can be called via ```rocket.generate.X()``` or the less vernacular friendly ```rocket.generator.X()```.
+**Dynamically Defined Component**: A dynamically defined Component is a Component that is generated using Rocket's generator functionality, which can be called via ```rocket.x.Generate()```.
 
 **Syntactically Defined Component**: A syntactically defined Component is a Component that is manually "generated" by the developer in the form of writing HTML syntax to achieve the same syntax that our generation system would.
 
@@ -65,7 +65,7 @@ That will provide me a Component Object specific to the **second** Dropdown on t
 ###### Dynamically Defined ######
 
 ``` JS
-var headerComponentObject = rocket.generate.Header(
+var headerComponentObject = rocket.header.Generate(
     {
         "logo" : "logo.png", /* Header logo */
         "items" : [ /* Items you want to add */
@@ -99,7 +99,7 @@ var headerComponentObject = rocket.generate.Header(
 ###### Dynamically Defined ######
 
 ``` JS
-var footerComponentObject = rocket.generate.Footer(
+var footerComponentObject = rocket.footer.Generate(
     {
         "content" : "Disclaimer Stuff", /* Disclaimer Stuff, could be copyright info */
         items : [ /* Items you want to add */
@@ -129,7 +129,7 @@ var footerComponentObject = rocket.generate.Footer(
 ###### Dynamically Defined ######
 
 ``` JS
-var basicButtonComponentObject = rocket.generate.Button(
+var basicButtonComponentObject = rocket.button.Generate(
     {
         "type" : "basic", /* Basic Button */
         "icon" : "optional_icon", /* Optional Icon For Button */
@@ -153,7 +153,7 @@ var basicButtonComponentObject = rocket.generate.Button(
 ###### Dynamically Defined ######
 
 ``` JS
-var toggleButtonComponentObject = rocket.generate.Button(
+var toggleButtonComponentObject = rocket.button.Generate(
     {
         "type" : "toggle" /* Toggle Button */
     }
@@ -175,7 +175,7 @@ var toggleButtonComponentObject = rocket.generate.Button(
 ###### Dynamically Defined ######
 
 ``` JS
-var dropdownComponentObject = rocket.generate.Dropdown(
+var dropdownComponentObject = rocket.dropdown.Generate(
     {
         "label" : { /* Dropdown Label "Object" */
             "image" : "avatar.png" /* Avatar image */
@@ -205,7 +205,7 @@ var dropdownComponentObject = rocket.generate.Dropdown(
 ###### Dynamically Defined ######
 
 ``` JS
-var listComponentObject = rocket.generate.List(
+var listComponentObject = rocket.list.Generate(
     items : [ /* List Items */
         listItemComponentOne, listItemComponentTwo,
         { /* We can also add an Object of the same properties of a List Item. This will dynamically create a List Item for us. */
@@ -231,7 +231,7 @@ var listComponentObject = rocket.generate.List(
 ###### Dynamically Defined ######
 
 ``` JS
-var listItemComponentObject = rocket.generate.ListItem(
+var listItemComponentObject = rocket.listitem.Generate(
     {
         "label" : "Our Dynamically Creating List Item", /* List Item Label */
         "control" : toggleButtonComponentObject /* Secondary Control */
@@ -262,7 +262,7 @@ var listItemComponentObject = rocket.generate.ListItem(
 ###### Dynamically Defined ######
 
 ``` JS
-var searchboxComponentObject = rocket.generate.Searchbox(
+var searchboxComponentObject = rocket.searchbox.Generate(
     {
         "icon" : "optional_icon", /* Optional Icon to replace default Searchbox icon */
         "content" : "Search here..." /* Placeholder text as "content" */
