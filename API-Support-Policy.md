@@ -1,10 +1,31 @@
 This document highlights the policy for API support / backwards compatibility for Rocket, clarifying any questions regarding how Rocket will balance the natural evolution of its functionality and stability for developers.
 
-### Pre-1.0 Policy
+### Browser Support ###
+
+We are committed to supporting a vast range of browsers on a multitude of devices. However, to keep our code "lean and mean", as performant as possible, and leverage modern web technology, that does mean we are more strict with what browsers we support, as we do **not** allow polyfills.
+
+**Currently known supported browsers:**
+
+Browsers | Version | Regularly Tested
+---------|--------|------------
+AOSP Browser | Android 4.4+ | Yes
+Chrome (Including Android) | 30+ | Yes
+Firefox | 30+ | Yes
+GNOME Web | Web in Gnome 3.14+ | Yes
+Internet Explorer (Including Windows Phone)| 11+ | No
+Opera | 20+ | Yes
+Safari (Including iOS) | 5.1+ | No
+Sailfish OS Browser | Sailfish 1.0+ | Yes
+
+**Note regarding Internet Explorer:**
+
+We recognize that there is a vast segment of end users that are not capable of upgrading to a newer version of Internet Explorer (`11 or greater`), such as those using Windows Phone. We have an officially supported plugin to enable Rocket to work on those devices. This plugin is merely an alternative init system (not a polyfill) as `11` was the first version to support MutationObserver. You can get the plugin [here](https://github.com/StroblIndustries/Rocket/blob/master/src/typescript/plugins/alternatveInit.min.js).
+
+### Pre-1.0 Policy ###
 
 Even though we are nearing a 1.0 release, we want to note that there is no support policy for release candidates of 1.0.
 
-### Post-1.0 Release
+### Post-1.0 Release ###
 
 Rocket will maintain API backwards compatibility in releases that are:
 
