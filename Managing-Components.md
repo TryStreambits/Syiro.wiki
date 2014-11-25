@@ -9,7 +9,8 @@
 To help keep Rocket Components clean as well as finely focused on a particular function or use-case, we sometimes restrict what sub-Components we allow inside a parent Component. Below is a table that outlines, per-Component, what is allowed within it.
 
 ```
-Worth noting that we do not obviously control what you add in with direct syntax changing, merely what we permit when you dynamically generate a Component.
+Worth noting that we do not obviously control what you add in with direct syntax
+changing, merely what we permit when you dynamically generate a Component.
 ```
 
 Component | Sub-Components or Content Allowed
@@ -255,6 +256,43 @@ var listItemComponentObject = rocket.listitem.Generate(
 </div>
 ```
 
+##### Players #####
+
+Note: We only show the dynamically defined Audio Player and Video Player Components due to the end complexity of the syntax.
+
+###### Audio Player ######
+
+[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#audio-player)
+
+####### Dynamically Defined #######
+
+``` JS
+var audioComponentObject = rocket.audioplayer.Generate(
+    {
+        "art" : "art.png",
+        "title" : "audio name",
+        "artist" : "audio artist",
+        "album" : "audio album",
+        "sources" : [ "our.mp3", "our.ogg" ]
+    }
+)
+```
+
+###### Video Player ######
+
+[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#video-player)
+
+####### Dynamically Defined #######
+
+``` JS
+var videoComponentObject = rocket.videoplayer.Generate(
+    {
+        "art" : "the video Element equivelant to poster attribute"
+        "sources" : [ "our.mp4", "our.ogv", "our.webm" ]
+    }
+)
+```
+
 ##### Searchbox #####
 
 [Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#searchbox)
@@ -282,6 +320,8 @@ var searchboxComponentObject = rocket.searchbox.Generate(
 
 #### Fetching ####
 
+##### Component Elements #####
+
 When you generate a Rocket Component, we store the HTMLElement in rocket.component.storedComponents with the associated ID and HTMLElement until you decide to fetch it. When you call **rocket.Fetch()** or **rocket.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from rocket.component.storedComponents.
 
 After fetching the first time and adding it to the DOM, future fetching will get the HTMLElement from the DOM itself.
@@ -290,6 +330,16 @@ Example:
 
 ``` JS
 var searchboxElement = rocket.Fetch(searchboxComponentObject);
+```
+
+##### Component Objects #####
+
+In the event you manage to lose track of the Component Object throughout your JavaScript code, you can easily get the Component Object back by calling **rocket.FetchComponentObject()** or **rocket.component.FetchComponentObject()**.
+
+Example:
+
+``` JS
+var searchboxComponent = rocket.FetchComponentObject(thisSearchboxElementSomewhereInCode);
 ```
 
 #### Adding ####
