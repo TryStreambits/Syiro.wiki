@@ -66,6 +66,22 @@ A List Item `type: list-item` is a Rocket Component utilizing `div` to display t
 
 In the event that there is no nested Button, a List Item can act as a clickable item using Rocket's [Component Listeners](Using-Component-Listeners). In the event that there **is** a nested Button, the ability to add a Component Listener to the List Item is disabled to prevent issues with either Component.
 
+### Players ###
+
+#### Player Control ####
+
+The Player Control `type: player-control` is a Rocket Component utilizing `div` to provide media playback buttons, an `input[type="range"]` used as a unified slider for seeking as well as changing volume. The media playback buttons are merely Basic Buttons that are "icon only".
+
+The Player Control Component is used in both the Audio Player and Video Player, allowing for both vast code reuse as well as consistency.
+
+#### Audio Player ####
+
+The Audio Player `type: audio-player` is a Rocket Component utilizing `div` to allow for the obvious playing of audio. It differs from just a plain ```audio``` HTML5 Element (which is does leverage), in that it has custom controls and allows you to define cover art as well as audio information like the name of the audio (like a song title), artist, and album information. The Audio Player also makes adding multiple sources easier and is more mobile friendly thank a plain ```audio``` HTML5 Element.
+
+#### Video Player ####
+
+The Video Player `type: video-player` is a Rocket Component utilizing `div` to  allow for the obvious playing of videos. It differs from just a plain ```video``` HTML5 Element (which it does leverage), in that it has custom controls (the same as the Audio Player), makes adding multiple sources easier, and is more mobile friendly.
+
 ### Searchbox ###
 
 A Searchbox `type: searchbox`is a Rocket Component utilizing `input` to provide an easily definable (or generated) input mechanism that is recognized as search functionality, as it sets the `background-image` to a search icon.
