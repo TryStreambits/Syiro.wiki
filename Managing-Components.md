@@ -264,7 +264,7 @@ Note: We only show the dynamically defined Audio Player and Video Player Compone
 
 [Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#audio-player)
 
-####### Dynamically Defined #######
+**Dynamically Defined**
 
 ``` JS
 var audioComponentObject = rocket.audioplayer.Generate(
@@ -282,7 +282,7 @@ var audioComponentObject = rocket.audioplayer.Generate(
 
 [Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#video-player)
 
-####### Dynamically Defined #######
+**Dynamically Defined**
 
 ``` JS
 var videoComponentObject = rocket.videoplayer.Generate(
@@ -339,7 +339,7 @@ In the event you manage to lose track of the Component Object throughout your Ja
 Example:
 
 ``` JS
-var searchboxComponent = rocket.FetchComponentObject(thisSearchboxElementSomewhereInCode);
+var componentObject = rocket.FetchComponentObject(componentElement);
 ```
 
 #### Adding ####
