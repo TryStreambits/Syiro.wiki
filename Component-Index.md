@@ -36,21 +36,18 @@ Both Basic and Toggle Buttons accept a single-function. The difference is that t
 
 ### Dropdowns ###
 
-A Dropdown `type: dropdown` is a Rocket Component utilizing `div` to show inner Dropdown information. Examples of the usefulness of the Dropdown are:
+A Dropdown `type: dropdown` is a Rocket Component utilizing `div` to provide additional functionality or bring forth information that may be pertinent to the user.
 
 1. Nested links within a particular section of the [Header](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#header). This is particularly useful if you are wanting to provide quick links to product information while encompassing it in a section defining for that product.
   - Say you had a product called "Premium Burger". Now, a lot of users like getting information like the ingredients, preparation, etc. Rather than having multiple links in the Header, you could put them into the Dropdown. All the user would need to do is click the "Premium Burger" dropdown and get a list of places they can go for different information about it.
 2.  A User Menu showing the user's avatar and name. When they click the Dropdown, they get access to quick settings like toggles, links, etc.
+3. A mobile app needs a Dropdown for condensed functionality. You can have the Dropdown be "icon only", save room and create a predictable user experience.
 
 Note: Dropdowns are not intended to replace `select` & `option`, though we get into how you **could** treat it as such on the [Using Component Listeners](https://github.com/StroblIndustries/Rocket/wiki/Using-Component-Listeners) page.
 
-#### Dropdown Label ####
-
-A Dropdown shows initial information in the form of a Dropdown Label, which is a minor type `data-rocket-minor-component="dropdown-label"`. The Dropdown Label is capable of showing an image (such as an avatar) as well as textual information like a name.
-
 #### Misc. Information About Dropdowns ####
 
-The inner content of a Dropdown besides the Dropdown Label is actual the reusing of our [List](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#lists) component and List Items.
+The associated content with Dropdowns actually reuse our [List](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#lists) component and List Items.
 
 ---
 
@@ -62,11 +59,15 @@ A List `type: list` is a Rocket Component utilizing `div` to display List Items.
 
 #### List Items ####
 
-A List Item `type: list-item` is a Rocket Component utilizing `div` to display textual information as well as a permitted [Button](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#buttons) as a nested control.
+A List Item `type: list-item` is a Rocket Component utilizing `div` to display textual information as well either an image or a [Button](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#buttons) as a nested control.
 
 In the event that there is no nested Button, a List Item can act as a clickable item using Rocket's [Component Listeners](Using-Component-Listeners). In the event that there **is** a nested Button, the ability to add a Component Listener to the List Item is disabled to prevent issues with either Component.
 
 ### Players ###
+
+#### Common Functionality ####
+
+Both the Audio Player and Video Player components below allow a "Share Dialog", which is a List with List Items that you can create and manage to help your users easily share your content. The Player Share dialog isn't a component itself, you simply pass a List during the JavaScript generation of the Component, which we get into in the Managing Components document.
 
 #### Player Control ####
 
@@ -76,7 +77,7 @@ The Player Control Component is used in both the Audio Player and Video Player, 
 
 #### Audio Player ####
 
-The Audio Player `type: audio-player` is a Rocket Component utilizing `div` to allow for the obvious playing of audio. It differs from just a plain ```audio``` HTML5 Element (which is does leverage), in that it has custom controls and allows you to define cover art as well as audio information like the name of the audio (like a song title), artist, and album information. The Audio Player also makes adding multiple sources easier and is more mobile friendly thank a plain ```audio``` HTML5 Element.
+The Audio Player `type: audio-player` is a Rocket Component utilizing `div` to allow for the obvious playing of audio. It differs from just a plain ```audio``` HTML5 Element (which is does leverage), in that it has custom controls and allows you to define cover art as well as audio information like the name of the audio (like a song title), artist, and album information. The Audio Player also makes adding multiple sources easier and is more mobile friendly.
 
 #### Video Player ####
 

@@ -19,9 +19,11 @@ Header         | Generic Links - `<a> tags`<br />Logo - `data-rocket-minor-compo
 Footer            | Generic Links - `<a> tags`<br />Disclaimer Information - `label`
 Basic Button | Text
 Toggle Button | Button Toggle - `data-rocket-minor-component="buttonToggle"`
-Dropdown     | Dropdown Label - `data-rocket-minor-component="dropdown-label"`<br />List - `data-rocket-component="list"`
+Dropdown     | Dropdown "Label" information: An image, text, icon.<br />List - `data-rocket-component="list"`
 List                 | List Items - `data-rocket-component="list-item"`
 List Item       | Link (Disables "Text" and "Secondary Control")- `<a> tags`<br />Text<br />Basic Button - `data-rocket-component="button"` and `data-rocket-component-type="basic"`<br />Toggle Button - `data-rocket-component="button"` and `data-rocket-component-type="toggle"`
+Audio Player | List (Share Dialog) - `data-rocket-component="list"`
+Video Player | List (Share Dialog) - `data-rocket-component="list"`
 Searchbox    | Text (in the form of the `placeholder` attribute)
 
 ---
@@ -178,11 +180,9 @@ var toggleButtonComponentObject = rocket.button.Generate(
 ``` JS
 var dropdownComponentObject = rocket.dropdown.Generate(
     {
-        "label" : { /* Dropdown Label "Object" */
-            "image" : "avatar.png" /* Avatar image */
-            "icon" : "optional_icon", /* Optional Icon to replace default Dropdown Icon */
-            "content" : "My Name" /* Content of the label aside from the image */
-        },
+        "image" : "avatar.png" /* Avatar image */
+        "icon" : "optional_icon", /* Optional Icon to replace default Dropdown Icon */
+        "content" : "My Name", /* Content of the label aside from the image */
         "list" : listComponentObject /* A Rocket List Component Object */
     }
 );
@@ -191,12 +191,11 @@ var dropdownComponentObject = rocket.dropdown.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<div data-rocket-component="dropdown">
-    <div data-rocket-minor-component="dropdown-label">
-        <img src="avatar.png" />My Name
-    </div>
-    <!-- List Goes Here -->
+<div data-rocket-component="dropdown" style="background-image url(icon.png)">
+    <img src="avatar.png" />
+    <label>My Name</label>
 </div>
+<!-- List is elsewhere in the DOM and simply linked -->
 ```
 
 ##### List #####
@@ -234,6 +233,13 @@ var listComponentObject = rocket.list.Generate(
 ``` JS
 var listItemComponentObject = rocket.listitem.Generate(
     {
+        "icon" : "Our Dynamically Creating List Item", /* List Item Label */
+        "image" : "src/to/icon.png" /* Image */
+    }
+);
+
+var listItemComponentObject = rocket.listitem.Generate(
+    {
         "label" : "Our Dynamically Creating List Item", /* List Item Label */
         "control" : toggleButtonComponentObject /* Secondary Control */
     }
@@ -244,15 +250,15 @@ var listItemComponentObject = rocket.listitem.Generate(
 
 ``` HTML
 <div data-rocket-component="list-item">
-    <a href="place">Unnecessary Link, just use a Component Listener on the List Item</a>
+    You can treat this like a Link.
 </div>
 <div data-rocket-component="list-item">
     Launch Rocket
     <!-- Basic Button -->
 </div>
 <div data-rocket-component="list-item">
+    <img src="src/path/grid.png" />
     Grid Mode
-    <!-- Toggle Button Goes Here -->
 </div>
 ```
 
@@ -273,7 +279,8 @@ var audioComponentObject = rocket.audioplayer.Generate(
         "title" : "audio name",
         "artist" : "audio artist",
         "album" : "audio album",
-        "sources" : [ "our.mp3", "our.ogg" ]
+        "share" : ListComponentObject , /* List Component with List Items for Share Dialog */
+        "sources" : [ "our.mp3", "our.ogg" ] /* Multiple Sources */
     }
 )
 ```
@@ -288,7 +295,8 @@ var audioComponentObject = rocket.audioplayer.Generate(
 var videoComponentObject = rocket.videoplayer.Generate(
     {
         "art" : "the video Element equivelant to poster attribute"
-        "sources" : [ "our.mp4", "our.ogv", "our.webm" ]
+        "share" : ListComponentObject , /* List Component with List Items for Share Dialog */
+        "sources" : [ "our.mp4", "our.ogv", "our.webm", "our.mov" ] /* Multiple Sources */
     }
 )
 ```
@@ -364,5 +372,5 @@ Example:
 rocket.Remove(searchboxComponentObject);
 
 /* Remove multiple components with a single call */
-rocket.Remove(toggleButtonComponentObject, searchboxComponentObject);
+rocket.Remove([ toggleButtonComponentObject, searchboxComponentObject ]);
 ```

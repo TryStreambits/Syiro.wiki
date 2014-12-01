@@ -23,29 +23,32 @@ Colors make all the difference during theming. What good is a web framework if e
 ```@rocketWhite``` can be found in:
  - button.less
  - header.less
- - list.less
- - searchbox.less
+ - players.less
 
 ```@rocketGrey``` can be found in:
 - dropdown.less
 - footer.less
 - header.less
+- list.less
+- players.less
 
 ```@rocketPrimaryColor``` is your primary color and is the cyan in the default theme. It can be found in:
 - button.less
-- header.less
+- dropdown.less
 - list.less
+- players.less
 
 ```@rocketSecondaryColor``` is the secondary color, typically found as the font coloring. It can be found in:
--  button.less
+- button.less
 - dropdown.less
 - footer.less
+- players.less
 - searchbox.less
 
 ```@rocketBorderColor``` is the border color, usually used for the Searchbox, division between the Dropdown Label and Dropdown's Internal List, etc. It can be found in:
 - button.less
-- dropdown.less
 - header.less
+- list.less
 - searchbox.less
 
 #### Fonts ####
@@ -72,7 +75,7 @@ You also need to change our selector section in core.less that sets the font acr
 ``` LESS
 // #region Multi-component font utilization
 
-div[data-rocket-component="button"], div[data-rocket-component="dropdown"],  header[data-rocket-component="header"], footer[data-rocket-component="footer"], input[data-rocket-component="searchbox"]{
+*[data-rocket-component]{
     font-family: 'Source Sans Pro', 'Droid Sans', 'Segoe UI', Calibri, sans-serif !important;
 }
 
@@ -91,11 +94,11 @@ lessc --no-js --no-color --no-ie-compat --clean-css src/less/rocket.less build/r
 
 ### Dynamic Theming ###
 
-You can dynamically apply, remove, and modify styling of Components via our JavaScript function, ```rocket.CSS()```. The ```rocket.CSS()``` function accepts the following arguments and applies it to the HTML "style" attribute:
+You can dynamically apply, remove, and modify styling of Rocket Components as well as any arbitrary Element via our JavaScript function, ```rocket.CSS()```. The ```rocket.CSS()``` function accepts the following arguments and applies it to the HTML "style" attribute:
 
 Argument (In Order)| Type
 --------------|-------
-Component | Object
+Component | Element or Object
 property | string
 value | string or Boolean FALSE
 
@@ -103,6 +106,7 @@ Example #1:
 ``` JS
 /* . . . */
 rocket.CSS(searchboxComponentObject, "color", "red"); // Sets color to red
+rocket.CSS(document.querySelector("input:first-of-type"), "color", "red"); // Finds the first Element (input) and sets the color to red
 ```
 
 Example #2:
