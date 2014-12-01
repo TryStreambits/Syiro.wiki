@@ -1,5 +1,60 @@
 ### Current Release ###
 
+#### 1.0.0 (Released on November 30th, 2014) ####
+* First major release of Rocket.
+* Includes the features in 1.0.0 RC1-3.
+* Implemented use of img for Video Player Component cover art instead of the Video Player Component's inner video element `poster` attribute, which helps when the image may not fill the entire Player.
+* Implemented height and width dimensions defining for the Video Player. The Video Player will ensure it maintains a 16:9 aspect ratio.
+* You can click on the video image / poster or the video itself to play / pause the video instead of just the play button.
+* You can now define a width for the Audio Player.
+* The Audio Player and Video Player Component will now scale down for low-resolution devices.
+* A Menu is now available for use in both the Audio Player and Video Player components that serves as a place to easily share the content. The Player Share section uses List and List Item Components, so the API is familiar.
+* Completely rewrote how Dropdowns work in Rocket. Dropdowns no longer have an inner list, are more flexible in that they now allow icon-only view (great for mobile devices), and the List associated with it will not clip outside the page (happened in the process of the rewrite in certain instances on mobile devices).
+* The `rocket.Init()` has gotten some performance improvements. The `rocket.plugin.alternativeInit` system also was modified as a result of Rocket changes.
+* Tweak Dropdown code to enable icon-only Dropdown Label. May need to break Dropdown syntax in order to get it working.
+* Lots of code cleanup, performance gains, ```rocket.Init()``` improvements.
+* `rocket.component.AddListeners()` was changed significantly and now works on any arbitrary Element, instead of just Rocket Components.
+* `rocket.component.CSS` was rewritten to be more reliable and performant. It also now works on any arbitrary Element, instead of just Rocket Components.
+* The core Player functionality has been refactored. You can now programmatically set the volume (`rocket.player.SetVolume()`), set the time (location) of the content (`rocket.player.SetTime()`), set sources for the video after it has been generated (handy for using the Audio Player or Video Player Components in playlists - `rocket.player.SetSources()`), completely reset the player to default state (`rocket.player.Reset()`) and toggle the showing of the share dialog (`rocket.player.ToggleShareDialog`). These functions accompany existing functions from `1.0.0-rc3`.
+* Another result of the refactoring of core Player functionality is that the functionality for easily calculating hours, minutes, and seconds based on seconds provided was turned into a utility. It is the first function of our new `rocket.utilities` module and calling `rocket.utilities.SecondsToTimeObject()` will return an Object with the applicable Object key / vals.
+* There has been significant reductions in LESS code with the introduction of JavaScript-based scaling for Audio Players and Video Players. Fixes were implemented to fix issues with IE11.
+
+**Known Issues:**
+
+* There is no easy way of telling if a browser supports codecs provided by you. This will be fixed in 1.0.5.
+* Livestreaming remains untested. Livestream functionality will be ensured in 1.0.5.
+* When a browser attempts to loads content, it can possibly return `NaN` for the `audio` or `video` `duration` property. This will be fixed in 1.0.5.
+* Sometimes when playing a video that is 2 hours long (or mote), the Video Player `time` will be long enough to cause the buttons to overflow. Once again, will be fixed in 1.0.5.
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.0.5-rc1 (Planned for December 7th, 2014) ####
+* Implement an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
+* Implement OpenGraph metadata into particular Rocket Components, such as the Audio Player, Video Player, Header, etc.
+* Move `rocket.component.Animate()` into a new module, most likely `rocket.animation` and support fade in and fade out.
+* Bug fixes noted from "Known Issues" in 1.0.0.
+
+#### 1.0.5-rc2 (Planned for December 14th, 2014) ####
+* Ensure livestreaming video and audio works properly **on mobile devices**.
+* Have Rocket understand orientation changing and have that understanding be fleshed out in the automatic scaling of the Audio Player and Video Player.
+* Completely revamp how listeners work with Rocket, allowing multiple functions to be tied to a single event on a per-Component (or Element) basis. This will enable us to use `rocket.component.RemoveListeners()` without "wiping out" any child Node event handlers of the Node we are removing an Event Listener from.
+
+#### 1.0.5 (Planned for December 21st, 2014) ####
+* Purely focus on IE11 support, code refactoring, stability and performance. Ensuring it is solid for release.
+
+#### 1.1.0-rc1 (Planned for January 11th, 2014) ####
+* Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
+
+#### 1.1.0-rc2 (Planned for January 18th, 2014) ####
+* "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
+
+#### 1.1.0 (Planned for January 25th, 2014) ####
+* Implement aria accessibility into Components, making it easier for individuals with disabilities to use Rocket Components.
+
+## Past Releases ##
+
 #### 1.0.0-rc3 (Released on November 23rd, 2014) ####
 * Audio Player Component (Leveraging HTML5 audio tag and JavaScript controls)
 * Video Player Component (Leveraging HTML5 video tag and JavaScript controls)
@@ -9,21 +64,6 @@
 * Switched from Google Closure Compiler to UglifyJS2 due to issues with Closure Compiler "simple optimizations" interfering with rocket.player functionality.
 * Dropped Component-specific AddListeners functions. rocket.component.AddListeners() detects arguments passed and when only a Component and Handler function are passed, it sets the listeners to a particular set based on the Component type.
 * Addition of a "disabled" effect that gives the illusion that a component is disabled by dropping opacity. You can apply this by using the ```data-rocket-component-disabled``` attribute.
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.0.0 (Planned for November 30th, 2014) ####
-* No more release candidates for 1.0.
-* Tweak Dropdown code to enable icon-only Dropdown Label. May need to break Dropdown syntax in order to get it working.
-* Lots of code cleanup, performance gains, ```rocket.Init()``` improvements.
-* Implement `click` listener on `video` so you can quickly play / pause video without having to click Play / Pause Button.
-* Investigate adding an extensible section after a video has finished playing that provides developers the ability to enable users to share the video or do other developer-defined functionality.
-* Review possibility of adding `wheel` event support for changing time location and volume levels in the `input[type="range"]` in the Player Control component.
-* Switch to using an `img` tag instead of leveraging `video`'s `poster` attribute. Should help with situations where the image doesn't fill the entire Player.
-
-## Past Releases ##
 
 #### 1.0.0-rc2 (Released on November 12th, 2014) ####
 * Deprecation of ```rocket.listitem.Set``` and breaking it out into more specific functionality like ```rocket.listitem.SetControl```.
