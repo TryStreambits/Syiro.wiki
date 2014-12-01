@@ -21,11 +21,7 @@ Sailfish OS Browser | Sailfish 1.0+ | Yes
 
 We recognize that there is a vast segment of end users that are not capable of upgrading to a newer version of Internet Explorer (`11 or greater`), such as those using Windows Phone. We have an officially supported plugin to enable Rocket to work on those devices. This plugin is merely an alternative init system (not a polyfill) as `11` was the first version to support MutationObserver. You can get the plugin [here](https://github.com/StroblIndustries/Rocket/blob/master/src/typescript/plugins/alternativeInit.min.js).
 
-### Pre-1.0 Policy ###
-
-Even though we are nearing a 1.0 release, we want to note that there is no support policy for release candidates of 1.0.
-
-### Post-1.0 Release ###
+---
 
 Rocket will maintain API backwards compatibility in releases that are:
 

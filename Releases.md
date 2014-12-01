@@ -35,11 +35,12 @@ These planned releases and details of such releases are subject to change.
 * Implement OpenGraph metadata into particular Rocket Components, such as the Audio Player, Video Player, Header, etc.
 * Move `rocket.component.Animate()` into a new module, most likely `rocket.animation` and support fade in and fade out.
 * Bug fixes noted from "Known Issues" in 1.0.0.
+* Implement ```rocket.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
 
 #### 1.0.5-rc2 (Planned for December 14th, 2014) ####
 * Ensure livestreaming video and audio works properly **on mobile devices**.
 * Have Rocket understand orientation changing and have that understanding be fleshed out in the automatic scaling of the Audio Player and Video Player.
-* Completely revamp how listeners work with Rocket, allowing multiple functions to be tied to a single event on a per-Component (or Element) basis. This will enable us to use `rocket.component.RemoveListeners()` without "wiping out" any child Node event handlers of the Node we are removing an Event Listener from.
+* Completely revamp how listeners work with Rocket, allowing multiple functions to be tied to a single event on a per-Component (or Element) basis. This will enable us to use `rocket.component.RemoveListeners()` without "wiping out" any child Node event handlers of the Node we are removing an Event Listener from. We will also be updating ```rocket.component.RemoveListeners()``` during this time to work on any arbitrary Element.
 
 #### 1.0.5 (Planned for December 21st, 2014) ####
 * Purely focus on IE11 support, code refactoring, stability and performance. Ensuring it is solid for release.

@@ -58,7 +58,7 @@ content | string
 
 ### Dropdown ###
 
-```rocket.dropdown.InnerListComponentFetcher``` - While we do not naturally promote the use of this function, it is available for easily fetching a Dropdown's inner List component. When calling this function, it will return the List's Component Object so you can use it elsewhere.
+```rocket.dropdown.FetchLinkedListComponentObject``` - You can easily fetch the Component Object of the List Component that is "linked" to the Dropdown by using this function.
 
 ```rocket.dropdown.SetIcon``` - This function allows you to set the icon of the Dropdown's Label.
 
@@ -81,12 +81,18 @@ Arguments (In Order)| Type
 Component | Object
 text | string
 
-```rocket.dropdown.AddItem``` - This function allows you to add a List Item Component to the Dropdown's inner List Component. This is no different than calling ```rocket.dropdown.InternalListComponentFetcher``` then ```rocket.list.AddItem```.
+```rocket.dropdown.AddItem``` - This function allows you to add a List Item Component to the Dropdown's inner List Component. This is no different than calling ```rocket.dropdown.FetchLinkedListComponentObject``` then ```rocket.list.AddItem```.
 
 Arguments (In Order)| Type
 --------------- | ------
 Component | Object
 List Item Component | Object
+
+```rocket.dropdown.Toggle``` - This function allows you to toggle showing / hiding the linked List Component of the Dropdown.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
 
 ```rocket.dropdown.RemoveItem``` - This function allows you to remove a List Item Component from the Dropdown's inner List Component. This is no different than calling ```rocket.dropdown.InternalListComponentFetcher``` then ```rocket.list.RemoveItem```.
 
@@ -126,6 +132,63 @@ Arguments (In Order)| Type
 --------------- | ------
 Component | Object
 content | string
+
+### Players ###
+
+These functions apply to **both** the Audio Player and Video Player Components.
+
+```rocket.player.FetchInnerContentElement``` - This function fetches the inner `audio` or `video` Element from the Audio Player or Video Player.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
+
+```rocket.player.IsPlaying``` - This function returns a boolean true / false value as to whether or not the Audio Player or Video Player is playing.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
+
+```rocket.player.PlayOrPause``` - This function will play or pause the Audio Player or Video Player depending on the current playing state.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
+
+```rocket.player.Reset``` - This function resets the Audio Player or Video Player Component to the default state (aside from sources, if they are changed). Essentially, it will untoggle all the buttons, ensure the slider / input range is reset to updating the time and not the volume, and set the `audio` or `video` currentTime to zero seconds.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component |Object
+
+```rocket.player.SetSources``` - This function will change the source(s) of the Audio Player or Video Player Component as well as the **current** source. This is particularly useful if you want to use the players with a playlist functionality.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
+Sources | Array of strings or string
+
+For sources, you can define multiple at once (good for ensuring codec support) by applying an array of strings. If you only want to apply a single source, you can opt for just putting that as a string and not passing an array with a single item.
+
+```rocket.player.SetTime``` - This function will set the current time (seeking) of the Audio Player or Video Player.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
+Time | Number (In Seconds)
+
+```rocket.player.SetVolume``` - This function will change the volume of the Audio Player or Video Player Component passed.
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
+Volume | Number (0.0 to 1.0)
+
+```rocket.player.ToggleShareDialog``` - This function will toggle showing / hiding the Audio Player or Video Player Component's Share Dialog (if there is one).
+
+Arguments (In Order) | Type
+--------------- | ------
+Component | Object
 
 ### Searchbox ###
 
