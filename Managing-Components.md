@@ -1,12 +1,12 @@
 ### Definitions ###
 
-**Dynamically Defined Component**: A dynamically defined Component is a Component that is generated using Rocket's generator functionality, which can be called via ```rocket.x.Generate()```.
+**Dynamically Defined Component**: A dynamically defined Component is a Component that is generated using Syiro's generator functionality, which can be called via ```syiro.x.Generate()```.
 
 **Syntactically Defined Component**: A syntactically defined Component is a Component that is manually "generated" by the developer in the form of writing HTML syntax to achieve the same syntax that our generation system would.
 
 ### Components and Allowed Sub-Component ###
 
-To help keep Rocket Components clean as well as finely focused on a particular function or use-case, we sometimes restrict what sub-Components we allow inside a parent Component. Below is a table that outlines, per-Component, what is allowed within it.
+To help keep Syiro Components clean as well as finely focused on a particular function or use-case, we sometimes restrict what sub-Components we allow inside a parent Component. Below is a table that outlines, per-Component, what is allowed within it.
 
 ```
 Worth noting that we do not obviously control what you add in with direct syntax
@@ -15,22 +15,22 @@ changing, merely what we permit when you dynamically generate a Component.
 
 Component | Sub-Components or Content Allowed
 ---------------- | --------------------------------------------------
-Header         | Generic Links - `<a> tags`<br />Logo - `data-rocket-minor-component="logo"`<br />Dropdown - `data-rocket-component="dropdown"`<br />Searchbox - `data-rocket-component="searchbox"`
+Header         | Generic Links - `<a> tags`<br />Logo - `data-syiro-minor-component="logo"`<br />Dropdown - `data-syiro-component="dropdown"`<br />Searchbox - `data-syiro-component="searchbox"`
 Footer            | Generic Links - `<a> tags`<br />Disclaimer Information - `label`
 Basic Button | Text
-Toggle Button | Button Toggle - `data-rocket-minor-component="buttonToggle"`
-Dropdown     | Dropdown "Label" information: An image, text, icon.<br />List - `data-rocket-component="list"`
-List                 | List Items - `data-rocket-component="list-item"`
-List Item       | Link (Disables "Text" and "Secondary Control")- `<a> tags`<br />Text<br />Basic Button - `data-rocket-component="button"` and `data-rocket-component-type="basic"`<br />Toggle Button - `data-rocket-component="button"` and `data-rocket-component-type="toggle"`
-Audio Player | List (Share Dialog) - `data-rocket-component="list"`
-Video Player | List (Share Dialog) - `data-rocket-component="list"`
+Toggle Button | Button Toggle - `data-syiro-minor-component="buttonToggle"`
+Dropdown     | Dropdown "Label" information: An image, text, icon.<br />List - `data-syiro-component="list"`
+List                 | List Items - `data-syiro-component="list-item"`
+List Item       | Link (Disables "Text" and "Secondary Control")- `<a> tags`<br />Text<br />Basic Button - `data-syiro-component="button"` and `data-syiro-component-type="basic"`<br />Toggle Button - `data-syiro-component="button"` and `data-syiro-component-type="toggle"`
+Audio Player | List (Share Dialog) - `data-syiro-component="list"`
+Video Player | List (Share Dialog) - `data-syiro-component="list"`
 Searchbox    | Text (in the form of the `placeholder` attribute)
 
 ---
 
 ### Defining ###
 
-When you syntactically create a Rocket Component, in order to leverage Rocket functionality you need to create a Rocket Component Object for it. This is done be leveraging the ```rocket.Define()``` function, where you define the following:
+When you syntactically create a Syiro Component, in order to leverage Syiro functionality you need to create a Syiro Component Object for it. This is done be leveraging the ```syiro.Define()``` function, where you define the following:
 
 Arguments (In Order)| Type
 ---------------------- | -------
@@ -40,22 +40,22 @@ selector | string
 Example: Say I was to create a header syntactically and it looked something like this:
 
 ```HTML
-<header data-rocket-component="header"></header>
+<header data-syiro-component="header"></header>
 ```
 
 In order to get a Component Object, I'd do something like this:
 
 ```JS
-var headerComponent = rocket.Define("header", 'header');
+var headerComponent = syiro.Define("header", 'header');
 ```
 
 Now, this isn't problematic when you only have one of a particular type of a Component, but you need to be more granular if you have something like multiple Dropdowns on a single page.
 
 ```JS
-var secondDropdownComponent = rocket.Define("dropdown", 'div[data-rocket-component="header"]:nth-of-type(2)');
+var secondDropdownComponent = syiro.Define("dropdown", 'div[data-syiro-component="header"]:nth-of-type(2)');
 ```
 
-That will provide me a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Header" and such, but we really recommend you just dynamically create Rocket Components to help with more complex pages.
+That will provide me a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Header" and such, but we really recommend you just dynamically create Syiro Components to help with more complex pages.
 
 ### Creation ###
 
@@ -63,12 +63,12 @@ That will provide me a Component Object specific to the **second** Dropdown on t
 
 ##### Header #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#header)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#header)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var headerComponentObject = rocket.header.Generate(
+var headerComponentObject = syiro.header.Generate(
     {
         "logo" : "logo.png", /* Header logo */
         "items" : [ /* Items you want to add */
@@ -87,8 +87,8 @@ var headerComponentObject = rocket.header.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<header data-rocket-component="header">
-    <img data-rocket-minor-component="logo" src="logo.png" />
+<header data-syiro-component="header">
+    <img data-syiro-minor-component="logo" src="logo.png" />
     <a href="https://stroblindustries.com">Strobl Industries</a>
     <!-- The Dropdown Component -->
     <!-- The Searchbox Component -->
@@ -97,12 +97,12 @@ var headerComponentObject = rocket.header.Generate(
 
 ##### Footer #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#footer)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#footer)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var footerComponentObject = rocket.footer.Generate(
+var footerComponentObject = syiro.footer.Generate(
     {
         "content" : "Disclaimer Stuff", /* Disclaimer Stuff, could be copyright info */
         items : [ /* Items you want to add */
@@ -119,7 +119,7 @@ var footerComponentObject = rocket.footer.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<footer data-rocket-component="footer">
+<footer data-syiro-component="footer">
     <label>Disclaimer Stuff</label>
     <a href="link">Somewhere</a>
 </footer>
@@ -127,12 +127,12 @@ var footerComponentObject = rocket.footer.Generate(
 
 ##### Basic Button #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#basic-button)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#basic-button)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var basicButtonComponentObject = rocket.button.Generate(
+var basicButtonComponentObject = syiro.button.Generate(
     {
         "type" : "basic", /* Basic Button */
         "icon" : "optional_icon", /* Optional Icon For Button */
@@ -144,19 +144,19 @@ var basicButtonComponentObject = rocket.button.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<div data-rocket-component="button" data-rocket-component-type="basic">
+<div data-syiro-component="button" data-syiro-component-type="basic">
     Button Label
 </div>
 ```
 
 ##### Toggle Button #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#toggle-button)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#toggle-button)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var toggleButtonComponentObject = rocket.button.Generate(
+var toggleButtonComponentObject = syiro.button.Generate(
     {
         "type" : "toggle" /* Toggle Button */
     }
@@ -166,24 +166,24 @@ var toggleButtonComponentObject = rocket.button.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<div data-rocket-component="button" data-rocket-component-type="toggle">
-    <div data-rocket-minor-component="buttonToggle"></div>
+<div data-syiro-component="button" data-syiro-component-type="toggle">
+    <div data-syiro-minor-component="buttonToggle"></div>
 </div>
 ```
 
 ##### Dropdown #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#dropdown)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#dropdown)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var dropdownComponentObject = rocket.dropdown.Generate(
+var dropdownComponentObject = syiro.dropdown.Generate(
     {
         "image" : "avatar.png" /* Avatar image */
         "icon" : "optional_icon", /* Optional Icon to replace default Dropdown Icon */
         "content" : "My Name", /* Content of the label aside from the image */
-        "list" : listComponentObject /* A Rocket List Component Object */
+        "list" : listComponentObject /* A Syiro List Component Object */
     }
 );
 ```
@@ -191,7 +191,7 @@ var dropdownComponentObject = rocket.dropdown.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<div data-rocket-component="dropdown" style="background-image url(icon.png)">
+<div data-syiro-component="dropdown" style="background-image url(icon.png)">
     <img src="avatar.png" />
     <label>My Name</label>
 </div>
@@ -200,12 +200,12 @@ var dropdownComponentObject = rocket.dropdown.Generate(
 
 ##### List #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#list)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#list)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var listComponentObject = rocket.list.Generate(
+var listComponentObject = syiro.list.Generate(
     items : [ /* List Items */
         listItemComponentOne, listItemComponentTwo,
         { /* We can also add an Object of the same properties of a List Item. This will dynamically create a List Item for us. */
@@ -219,26 +219,26 @@ var listComponentObject = rocket.list.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<div data-rocket-component="list">
+<div data-syiro-component="list">
     <!-- List Items Go Here -->
 </div>
 ```
 
 ##### List Item #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#list-item)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#list-item)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var listItemComponentObject = rocket.listitem.Generate(
+var listItemComponentObject = syiro.listitem.Generate(
     {
         "icon" : "Our Dynamically Creating List Item", /* List Item Label */
         "image" : "src/to/icon.png" /* Image */
     }
 );
 
-var listItemComponentObject = rocket.listitem.Generate(
+var listItemComponentObject = syiro.listitem.Generate(
     {
         "label" : "Our Dynamically Creating List Item", /* List Item Label */
         "control" : toggleButtonComponentObject /* Secondary Control */
@@ -249,14 +249,14 @@ var listItemComponentObject = rocket.listitem.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<div data-rocket-component="list-item">
+<div data-syiro-component="list-item">
     You can treat this like a Link.
 </div>
-<div data-rocket-component="list-item">
-    Launch Rocket
+<div data-syiro-component="list-item">
+    Launch Syiro
     <!-- Basic Button -->
 </div>
-<div data-rocket-component="list-item">
+<div data-syiro-component="list-item">
     <img src="src/path/grid.png" />
     Grid Mode
 </div>
@@ -268,12 +268,12 @@ Note: We only show the dynamically defined Audio Player and Video Player Compone
 
 ###### Audio Player ######
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#audio-player)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#audio-player)
 
 **Dynamically Defined**
 
 ``` JS
-var audioComponentObject = rocket.audioplayer.Generate(
+var audioComponentObject = syiro.audioplayer.Generate(
     {
         "art" : "art.png",
         "title" : "audio name",
@@ -287,12 +287,12 @@ var audioComponentObject = rocket.audioplayer.Generate(
 
 ###### Video Player ######
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#video-player)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#video-player)
 
 **Dynamically Defined**
 
 ``` JS
-var videoComponentObject = rocket.videoplayer.Generate(
+var videoComponentObject = syiro.videoplayer.Generate(
     {
         "art" : "the video Element equivelant to poster attribute"
         "share" : ListComponentObject , /* List Component with List Items for Share Dialog */
@@ -303,12 +303,12 @@ var videoComponentObject = rocket.videoplayer.Generate(
 
 ##### Searchbox #####
 
-[Component Index Reference](https://github.com/StroblIndustries/Rocket/wiki/Component-Index#searchbox)
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#searchbox)
 
 ###### Dynamically Defined ######
 
 ``` JS
-var searchboxComponentObject = rocket.searchbox.Generate(
+var searchboxComponentObject = syiro.searchbox.Generate(
     {
         "icon" : "optional_icon", /* Optional Icon to replace default Searchbox icon */
         "content" : "Search here..." /* Placeholder text as "content" */
@@ -319,7 +319,7 @@ var searchboxComponentObject = rocket.searchbox.Generate(
 ###### Syntactically Defined ######
 
 ``` HTML
-<input data-rocket-component="searchbox" placeholder="Search here..." />
+<input data-syiro-component="searchbox" placeholder="Search here..." />
 ```
 
 ---
@@ -330,47 +330,47 @@ var searchboxComponentObject = rocket.searchbox.Generate(
 
 ##### Component Elements #####
 
-When you generate a Rocket Component, we store the HTMLElement in rocket.component.storedComponents with the associated ID and HTMLElement until you decide to fetch it. When you call **rocket.Fetch()** or **rocket.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from rocket.component.storedComponents.
+When you generate a Syiro Component, we store the HTMLElement in syiro.component.storedComponents with the associated ID and HTMLElement until you decide to fetch it. When you call **syiro.Fetch()** or **syiro.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from syiro.component.storedComponents.
 
 After fetching the first time and adding it to the DOM, future fetching will get the HTMLElement from the DOM itself.
 
 Example:
 
 ``` JS
-var searchboxElement = rocket.Fetch(searchboxComponentObject);
+var searchboxElement = syiro.Fetch(searchboxComponentObject);
 ```
 
 ##### Component Objects #####
 
-In the event you manage to lose track of the Component Object throughout your JavaScript code, you can easily get the Component Object back by calling **rocket.FetchComponentObject()** or **rocket.component.FetchComponentObject()**.
+In the event you manage to lose track of the Component Object throughout your JavaScript code, you can easily get the Component Object back by calling **syiro.FetchComponentObject()** or **syiro.component.FetchComponentObject()**.
 
 Example:
 
 ``` JS
-var componentObject = rocket.FetchComponentObject(componentElement);
+var componentObject = syiro.FetchComponentObject(componentElement);
 ```
 
 #### Adding ####
 
-You can add a Rocket Component to another by using **rocket.Add()** or **rocket.component.Add()** with the first variable being the boolean value of **if you want to append or not** (false will prepend, true will append), second variable being parent Component and the third variable being the child Component.
+You can add a Syiro Component to another by using **syiro.Add()** or **syiro.component.Add()** with the first variable being the boolean value of **if you want to append or not** (false will prepend, true will append), second variable being parent Component and the third variable being the child Component.
 
 Example:
 
 ``` JS
 /* Append the Searchbox to the Header */
-rocket.Add(true, headerComponentObject, searchboxComponentObject);
+syiro.Add(true, headerComponentObject, searchboxComponentObject);
 ```
 
 #### Removing ####
 
-You can remove a Rocket Component from the DOM by calling **rocket.Remove()** or **rocket.component.Remove()**.
+You can remove a Syiro Component from the DOM by calling **syiro.Remove()** or **syiro.component.Remove()**.
 
 Example:
 
 ``` JS
 /* Remove a single Component from the DOM or storedComponents */
-rocket.Remove(searchboxComponentObject);
+syiro.Remove(searchboxComponentObject);
 
 /* Remove multiple components with a single call */
-rocket.Remove([ toggleButtonComponentObject, searchboxComponentObject ]);
+syiro.Remove([ toggleButtonComponentObject, searchboxComponentObject ]);
 ```

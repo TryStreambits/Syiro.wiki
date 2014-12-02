@@ -2,10 +2,10 @@ Listening to Component's Events is a fairly straight-forward process. The essent
 
 ### Premade Listener Arrays ###
 
-Rocket uses a particular set of listeners commonly throughout the code. To both have convenience as well as consistency, we have put these listener strings into an Object that you can easily fetch from. Check it out below:
+Syiro uses a particular set of listeners commonly throughout the code. To both have convenience as well as consistency, we have put these listener strings into an Object that you can easily fetch from. Check it out below:
 
 ``` JSON
-rocket.component.listenerStrings =
+syiro.component.listenerStrings =
 {
     "down" : ["mousedown", "touchstart", "MSPointerDown"],
     "up" : ["mouseup", "touchend", "MSPointerUp"],
@@ -17,12 +17,12 @@ rocket.component.listenerStrings =
 
 Adding an Event Listener can be done in multiple ways and **can** also depend on the Component, though the methods for Components are 100% optional.
 
-The generic Add Listener Event is `rocket.AddListeners()` (also referred to as `rocket.component.AddListeners()`), which has the following arguments:
+The generic Add Listener Event is `syiro.AddListeners()` (also referred to as `syiro.component.AddListeners()`), which has the following arguments:
 
 Argument (In Order)| Type
 ------------- | -------
 listeners (optional)  | array of strings or string
-Component | Rocket Component Object or Element
+Component | Syiro Component Object or Element
 handler   | Function
 
 When using the AddListener functionality, note that the Component Object or Element is **always passed** as **argument[0]** and the relevant value (like value of a Searchbox) is passed as **argument[1]** to the Handler.
@@ -31,21 +31,21 @@ Example:
 
 ``` JS
 /* . . . */
-rocket.AddListeners(searchboxComponentObject,
+syiro.AddListeners(searchboxComponentObject,
     function(){
         var searchboxComponentObject = arguments[0];
         var searchboxInput = arguments[1];
         console.log(searchboxInput);
     }
 );
-rocket.AddListeners("keydown", searchboxComponentObject,
+syiro.AddListeners("keydown", searchboxComponentObject,
     function(){
         var searchboxComponentObject = arguments[0];
         var searchboxInput = arguments[1];
         console.log(searchboxInput);
     }
 );
-rocket.AddListeners(["mouseup", "touchend", "MSPointerUp"], document.querySelector("button"),
+syiro.AddListeners(["mouseup", "touchend", "MSPointerUp"], document.querySelector("button"),
     function(){
         var buttonElement = arguments[0];
         console.log("Hello World");
@@ -59,13 +59,13 @@ As you can see in the second AddListeners(), we used three arguments instead of 
 
 #### Removing Event Listeners ####
 
-You can remove the Event Listeners from a Component by calling ```rocket.RemoveListeners()``` or ```rocket.component.RemoveListeners()``` with the following argument:
+You can remove the Event Listeners from a Component by calling ```syiro.RemoveListeners()``` or ```syiro.component.RemoveListeners()``` with the following argument:
 
 Argument (In Order)| type
 ------------- | --------
 Component Object | Object
 
 ```
-Note: rocket.component.RemoveListeners currently doesn't support removing
+Note: syiro.component.RemoveListeners currently doesn't support removing
 from Elements. This will be resolved in 1.0.5.
 ```

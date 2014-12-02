@@ -1,1 +1,1 @@
-Welcome to the Rocket wiki!
+Welcome to the Syiro wiki!
