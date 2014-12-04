@@ -1,7 +1,9 @@
 Unlike other web frameworks, Syiro isn't about creating and enforcing a design principle. Syiro is about enabling the ability to create a smooth experience using a granular set of UI components while providing the tools to create an experience unique to any platform.
 
 Syiro does this in two critical ways:
+
 1. Making it easy to change core design choices throughout our LESS code to reflect the experience you want your platform to provide.
+
 2. Provide a mechanism to dynamically change the style of an individual component via JavaScript.
 
 ### LESS Is More ###

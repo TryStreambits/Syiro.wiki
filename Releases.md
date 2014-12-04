@@ -32,7 +32,6 @@ These planned releases and details of such releases are subject to change.
 
 #### 1.0.5-rc1 (Planned for December 7th, 2014) ####
 * Implement an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
-* Implement OpenGraph metadata into particular Syiro Components, such as the Audio Player, Video Player, Header, etc.
 * Move `syiro.component.Animate()` into a new module, most likely `syiro.animation` and support fade in and fade out.
 * Bug fixes noted from "Known Issues" in 1.0.0.
 * Implement ```syiro.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
