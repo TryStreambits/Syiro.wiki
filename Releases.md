@@ -1,4 +1,6 @@
-### Current Release ###
+### Current Releases ###
+
+#### Stable ####
 
 #### 1.0.0 (Released on November 30th, 2014) ####
 * First major release of Syiro.
@@ -19,22 +21,28 @@
 * Another result of the refactoring of core Player functionality is that the functionality for easily calculating hours, minutes, and seconds based on seconds provided was turned into a utility. It is the first function of our new `syiro.utilities` module and calling `syiro.utilities.SecondsToTimeObject()` will return an Object with the applicable Object key / vals.
 * There has been significant reductions in LESS code with the introduction of JavaScript-based scaling for Audio Players and Video Players. Fixes were implemented to fix issues with IE11.
 
-**Known Issues:**
+**Known Issues (Will be resolved in 1.0.5-rc2):**
+
+* Livestreaming remains untested. Livestream functionality will be ensured in 1.0.5.
+
+**Known Issues (Fixed in 1.0.5-rc1):**
 
 * There is no easy way of telling if a browser supports codecs provided by you. This will be fixed in 1.0.5.
-* Livestreaming remains untested. Livestream functionality will be ensured in 1.0.5.
 * When a browser attempts to loads content, it can possibly return `NaN` for the `audio` or `video` `duration` property. This will be fixed in 1.0.5.
 * Sometimes when playing a video that is 2 hours long (or mote), the Video Player `time` will be long enough to cause the buttons to overflow. Once again, will be fixed in 1.0.5.
+
+#### Devel ####
+
+#### 1.0.5-rc1 (Released on December 5th, 2014) ####
+* Implemented an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
+* Bug fixes regarding not properly handling NaN and Inf. (streaming) values returned from the Audio Player and Video Player's innerContentElement (`audio` or `video`) duration property. Also fixed a UI overflow bug where if the duration was over two hours, the `time` in Audio Player and Video Player components would be too long and force the volume button and menu button to overflow outside the Player.
+* Move `syiro.component.Animate()` into a new module, most likely `syiro.animation` and support fade in and fade out.
+* Bug fixes noted from "Known Issues" in 1.0.0.
+* Implement ```syiro.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
-
-#### 1.0.5-rc1 (Planned for December 7th, 2014) ####
-* Implement an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
-* Move `syiro.component.Animate()` into a new module, most likely `syiro.animation` and support fade in and fade out.
-* Bug fixes noted from "Known Issues" in 1.0.0.
-* Implement ```syiro.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
 
 #### 1.0.5-rc2 (Planned for December 14th, 2014) ####
 * Ensure livestreaming video and audio works properly **on mobile devices**.
@@ -53,7 +61,7 @@ These planned releases and details of such releases are subject to change.
 #### 1.1.0 (Planned for January 25th, 2014) ####
 * Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
 
-## Past Releases ##
+### Past Releases ###
 
 #### 1.0.0-rc3 (Released on November 23rd, 2014) ####
 * Audio Player Component (Leveraging HTML5 audio tag and JavaScript controls)
