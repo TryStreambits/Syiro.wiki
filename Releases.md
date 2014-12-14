@@ -44,13 +44,11 @@
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.0.5-rc2 (Planned for December 14th, 2014) ####
+#### 1.0.5-rc2 (Planned for December 21st, 2014) ####
 * Ensure livestreaming video and audio works properly **on mobile devices**.
 * Have Syiro understand orientation changing and have that understanding be fleshed out in the automatic scaling of the Audio Player and Video Player.
 * Completely revamp how listeners work with Syiro, allowing multiple functions to be tied to a single event on a per-Component (or Element) basis. This will enable us to use `syiro.component.RemoveListeners()` without "wiping out" any child Node event handlers of the Node we are removing an Event Listener from. We will also be updating ```syiro.component.RemoveListeners()``` during this time to work on any arbitrary Element.
-
-#### 1.0.5 (Planned for December 21st, 2014) ####
-* Purely focus on IE11 support, code refactoring, stability and performance. Ensuring it is solid for release.
+* Ensure Internet Explorer 11 is supported.
 
 #### 1.1.0-rc1 (Planned for January 11th, 2014) ####
 * Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
