@@ -2,6 +2,57 @@
 
 #### Stable ####
 
+#### 1.0.5 (Released on December 21st, 2014) ####
+
+* Major changes to Animation system. The LESS code has been drastically simplified, fade in/out animations have been fully implemented and tested. The Typescript code has been tweaked to only create a generate a `setTimeout` timer if a `postAnimationFunction` is called. This eliminates unnecessary allocation of timers. The Typescript code also introduces `FadeIn` and `FadeOut`functions, dynamically changes the timer delay (and therefore the postAnimationFunction call delay) based on how long the animation should be (like 250ms).
+* Complete overhaul of the Events system, which was moved outside the `component` module and into its own `events` module. The changes allow for multiple functions to be called and associated with a single listener. This Events system takes advantage of our new detection of touch support and intelligently determines whether to use mouse or touch events, rather than both. We also, as a result, implement a phantom / ghost click prevention that prevents touch events from bubbling to click / mouse events.
+ - The Events system now supports any Element, the `document`, or the `window`, alongside Syiro Components.
+* Major changes to Player(s) code across all player-related modules, such as `syiro.player`.
+ - To make scaling the players easier as well for general aesthetics, the Player Control's slider design has changed. It now sits "above" the buttons, rather than being squashed between them. As a result, we no longer have to do slider width calculation nor worry about having enough room for the slider when more functionality is added.
+ - The Video Player is drastically more mobile friendly. The Player Control is no longer always showing for the Video Player. Until the video is played, the Player Control will be shown. On mobile, once you click the video poster, video, or play button, the Player Control will fade away so the user can focus on the content. They can simply tap the Video Player anywhere to bring back the Player Control. For desktop, it will fade in when you mouseover and fade out when your mouse leaves the Video Player.
+   - You can manually toggle, force show, or force hide the Player Control by calling `syiro.playercontrol.Toggle`.
+  - All instances of `Share Dialog` has been changed to `Menu Dialog` to make its use case more generic. This does mean that the function `ToggleShareDialog` has been changed to `ToggleMenuDialog`, however to keep in line with our API Support Policy, you can still use the prior function.
+* Scaling has been implemented. It is specific to the Audio Player and Video Player Components, is quirky, and is marked for improvement in v1.0.6.
+* `syiro.component.Define` functionality has been merged with `syiro.component.FetchComponentObject`. You can now specify the `type` and `selector`, `type` and `Element`, or just an `Element` and will be returned a Component Object. If it is not a Syiro Component, or is and hasn't been defined yet, we will create a Component Object and unique Id for it.
+* Implemented `syiro.device.SupportsTouch`, which we check by looking for the validity of `ontouchend` on the `window` or has `maxTouchPoints`.
+* Bug fixes and code refactoring thanks to improvements we've made to multiple systems.
+
+** Known Issues (to be fixed in 1.0.6): **
+
+* Some backwards compatibility **may** be missing.
+* Fix to orientationchange to enable scaling on when device orientation changes.
+
+#### Devel ####
+
+**1.0.5 is the current devel release, alongside being stable.**
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.0.6 (Planned for December 24th, 2014) ####
+* Tweaks to Scaling system to make defining what should scale drastically easier and open to being more granular.
+* Fix to orientationchange to enable scaling on when device orientation changes.
+* Any backwards compatibility that may be necessary.
+
+#### 1.1.0-rc1 (Planned for January 11th, 2014) ####
+* Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
+
+#### 1.1.0-rc2 (Planned for January 18th, 2014) ####
+* "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
+
+#### 1.1.0 (Planned for January 25th, 2014) ####
+* Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
+
+### Past Releases ###
+
+#### 1.0.5-rc1 (Released on December 5th, 2014) ####
+* Implemented an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
+* Bug fixes regarding not properly handling NaN and Inf. (streaming) values returned from the Audio Player and Video Player's innerContentElement (`audio` or `video`) duration property. Also fixed a UI overflow bug where if the duration was over two hours, the `time` in Audio Player and Video Player components would be too long and force the volume button and menu button to overflow outside the Player.
+* Move `syiro.component.Animate()` into a new module, most likely `syiro.animation` and support fade in and fade out.
+* Bug fixes noted from "Known Issues" in 1.0.0.
+* Implement ```syiro.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
+
 #### 1.0.0 (Released on November 30th, 2014) ####
 * First major release of Syiro.
 * Includes the features in 1.0.0 RC1-3.
@@ -20,46 +71,6 @@
 * The core Player functionality has been refactored. You can now programmatically set the volume (`syiro.player.SetVolume()`), set the time (location) of the content (`syiro.player.SetTime()`), set sources for the video after it has been generated (handy for using the Audio Player or Video Player Components in playlists - `syiro.player.SetSources()`), completely reset the player to default state (`syiro.player.Reset()`) and toggle the showing of the share dialog (`syiro.player.ToggleShareDialog`). These functions accompany existing functions from `1.0.0-rc3`.
 * Another result of the refactoring of core Player functionality is that the functionality for easily calculating hours, minutes, and seconds based on seconds provided was turned into a utility. It is the first function of our new `syiro.utilities` module and calling `syiro.utilities.SecondsToTimeObject()` will return an Object with the applicable Object key / vals.
 * There has been significant reductions in LESS code with the introduction of JavaScript-based scaling for Audio Players and Video Players. Fixes were implemented to fix issues with IE11.
-
-**Known Issues (Will be resolved in 1.0.5-rc2):**
-
-* Livestreaming remains untested. Livestream functionality will be ensured in 1.0.5.
-
-**Known Issues (Fixed in 1.0.5-rc1):**
-
-* There is no easy way of telling if a browser supports codecs provided by you. This will be fixed in 1.0.5.
-* When a browser attempts to loads content, it can possibly return `NaN` for the `audio` or `video` `duration` property. This will be fixed in 1.0.5.
-* Sometimes when playing a video that is 2 hours long (or mote), the Video Player `time` will be long enough to cause the buttons to overflow. Once again, will be fixed in 1.0.5.
-
-#### Devel ####
-
-#### 1.0.5-rc1 (Released on December 5th, 2014) ####
-* Implemented an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
-* Bug fixes regarding not properly handling NaN and Inf. (streaming) values returned from the Audio Player and Video Player's innerContentElement (`audio` or `video`) duration property. Also fixed a UI overflow bug where if the duration was over two hours, the `time` in Audio Player and Video Player components would be too long and force the volume button and menu button to overflow outside the Player.
-* Move `syiro.component.Animate()` into a new module, most likely `syiro.animation` and support fade in and fade out.
-* Bug fixes noted from "Known Issues" in 1.0.0.
-* Implement ```syiro.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.0.5 (Planned for December 21st, 2014) ####
-* Ensure livestreaming video and audio works properly **on mobile devices**.
-* Have Syiro understand orientation changing and have that understanding be fleshed out in the automatic scaling of the Audio Player and Video Player.
-* Completely revamp how listeners work with Syiro, allowing multiple functions to be tied to a single event on a per-Component (or Element) basis. This will enable us to use `syiro.component.RemoveListeners()` without "wiping out" any child Node event handlers of the Node we are removing an Event Listener from. We will also be updating ```syiro.component.RemoveListeners()``` during this time to work on any arbitrary Element.
-* Ensure Internet Explorer 11 is supported.
-
-#### 1.1.0-rc1 (Planned for January 11th, 2014) ####
-* Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
-
-#### 1.1.0-rc2 (Planned for January 18th, 2014) ####
-* "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
-
-#### 1.1.0 (Planned for January 25th, 2014) ####
-* Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
-
-### Past Releases ###
 
 #### 1.0.0-rc3 (Released on November 23rd, 2014) ####
 * Audio Player Component (Leveraging HTML5 audio tag and JavaScript controls)

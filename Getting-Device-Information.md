@@ -20,13 +20,7 @@ We provide multiple variables relating to if the browser supports a particular s
 - ```syiro.device.HasGeoLocation```: This is set to true if the browser supports HTML5 [GeoLocation APIs](http://www.w3.org/TR/geolocation-API/).
 - ```syiro.device.HasIndexedDB```: This is set to true if the browser supports [IndexedDB](http://www.w3.org/TR/IndexedDB/).
 - ```syiro.device.HasLocalStorage```: This is set to true if the browser supports [LocalStorage](http://www.w3.org/TR/webstorage/#the-localstorage-attribute).
-
-var DoNotTrack: boolean;
-var HasCryptography: boolean;
-var HasGeolocation: boolean;
-var HasIndexedDB: boolean;
-var HasLocalStorage: boolean;
-var IsOnline: boolean;
+- ```syiro.device.SupportsTouch```: This is set to true if the device supports touch.
 
 ### Other Notable Variables ###
 

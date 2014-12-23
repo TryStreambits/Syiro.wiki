@@ -67,7 +67,7 @@ In the event that there is no nested Button, a List Item can act as a clickable 
 
 #### Common Functionality ####
 
-Both the Audio Player and Video Player components below allow a "Share Dialog", which is a List with List Items that you can create and manage to help your users easily share your content. The Player Share dialog isn't a component itself, you simply pass a List during the JavaScript generation of the Component, which we get into in the Managing Components document.
+Both the Audio Player and Video Player components below allow a menu, which is a List with List Items that you can create and manage to help your users easily share your content alongside other functionality. The Menu isn't a component itself, you simply pass a List during the JavaScript generation of the Component, which we get into in the Managing Components document.
 
 #### Player Control ####
 
