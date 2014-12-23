@@ -17,7 +17,7 @@
 * Implemented `syiro.device.SupportsTouch`, which we check by looking for the validity of `ontouchend` on the `window` or has `maxTouchPoints`.
 * Bug fixes and code refactoring thanks to improvements we've made to multiple systems.
 
-** Known Issues (to be fixed in 1.0.6): **
+**Known Issues (to be fixed in 1.0.6):**
 
 * Some backwards compatibility **may** be missing.
 * Fix to orientationchange to enable scaling on when device orientation changes.
