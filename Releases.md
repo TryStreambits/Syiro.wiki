@@ -37,7 +37,7 @@ These planned releases and details of such releases are subject to change.
 
 * Tweaks to Scaling system to make defining what should scale drastically easier and open to being more granular.
 * Fix to orientationchange to enable scaling on when device orientation changes.
-* Any backwards compatibility that may be necessary.
+* Any backwards compatibility that may be necessary. This includes updating the alternativeInit plugin for Android < 4.4 and IE < 11 compatibility.
 
 #### 1.1.0-rc1 ####
 **Planned for January 11th, 2014**

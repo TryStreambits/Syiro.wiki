@@ -17,20 +17,26 @@ Component | Sub-Components or Content Allowed
 ---------------- | --------------------------------------------------
 Header         | Generic Links - `<a> tags`<br />Logo - `data-syiro-minor-component="logo"`<br />Dropdown - `data-syiro-component="dropdown"`<br />Searchbox - `data-syiro-component="searchbox"`
 Footer            | Generic Links - `<a> tags`<br />Disclaimer Information - `label`
-Basic Button | Text
+Basic Button | Text <br /> Image (*for icon-only button*)
 Toggle Button | Button Toggle - `data-syiro-minor-component="buttonToggle"`
 Dropdown     | Dropdown "Label" information: An image, text, icon.<br />List - `data-syiro-component="list"`
 List                 | List Items - `data-syiro-component="list-item"`
-List Item       | Link (Disables "Text" and "Secondary Control")- `<a> tags`<br />Text<br />Basic Button - `data-syiro-component="button"` and `data-syiro-component-type="basic"`<br />Toggle Button - `data-syiro-component="button"` and `data-syiro-component-type="toggle"`
-Audio Player | List (Share Dialog) - `data-syiro-component="list"`
-Video Player | List (Share Dialog) - `data-syiro-component="list"`
+List Item       | Link (Disables "Text" and "Secondary Control")- `<a> tags`<br />Text<br />Basic Button - `data-syiro-component="button"` and `data-syiro-component-type="basic"`<br />Toggle Button - `data-syiro-component="button"` and `data-syiro-component-type="toggle"`<br /> Image (Disables "Secondary Control")
+Audio Player | List (Menu Dialog) - `data-syiro-component="list"`
+Video Player | List (Menu Dialog) - `data-syiro-component="list"`
 Searchbox    | Text (in the form of the `placeholder` attribute)
 
 ---
 
-### Defining ###
+### Defining and Fetching ###
 
-When you syntactically create a Syiro Component, in order to leverage Syiro functionality you need to create a Syiro Component Object for it. This is done be leveraging the ```syiro.Define()``` function, where you define the following:
+#### Fetching Component Object ####
+
+When you syntactically create a Syiro Component and/or want to leverage Syiro functionality meant for Syiro Components and not typical Elements (*although the instances of such restrictions are twindling quickly*), you'll need to define the Element as a Syiro Component, which will return a Component Object.
+
+There are multiple ways to do this, all using the function `syiro.component.FetchComponentObject`:
+
+**Type + Selector**
 
 Arguments (In Order)| Type
 ---------------------- | -------
@@ -55,7 +61,38 @@ Now, this isn't problematic when you only have one of a particular type of a Com
 var secondDropdownComponent = syiro.Define("dropdown", 'div[data-syiro-component="header"]:nth-of-type(2)');
 ```
 
-That will provide me a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Header" and such, but we really recommend you just dynamically create Syiro Components to help with more complex pages.
+That will provide a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Header" and such, but we really recommend you just dynamically create Syiro Components to help with more complex pages.
+
+**Type + Element**
+
+Arguments (In Order)| Type
+---------------------- | -------
+type | string
+element | Element
+
+In this example, you have an existing Element in the DOM, which you've already assigned to a variable. You specify the "type", like "searchbox" and it will return a Component Object for the Searchbox Component Element.
+
+**Element**
+
+Arguments (In Order)| Type
+---------------------- | -------
+element | Element
+
+In this example, you have an existing Element in the DOM, like an `img`, that you want a Component Object for (*not particularly useful outside the core Syiro code, but the functionality is available if you need it*). If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
+
+##### Fetching Component Elements #####
+
+When you generate a Syiro Component, we store the HTMLElement in syiro.component.componentData with the associated ID and HTMLElement until you decide to fetch it. When you call **syiro.Fetch()** or **syiro.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from syiro.component.storedComponents.
+
+After fetching the first time and adding it to the DOM, future fetching will get the HTMLElement from the DOM itself.
+
+Example:
+
+``` JS
+var searchboxElement = syiro.Fetch(searchboxComponentObject);
+```
+
+---
 
 ### Creation ###
 
@@ -325,30 +362,6 @@ var searchboxComponentObject = syiro.searchbox.Generate(
 ---
 
 ### Add, Removing, and Fetching Components ###
-
-#### Fetching ####
-
-##### Component Elements #####
-
-When you generate a Syiro Component, we store the HTMLElement in syiro.component.storedComponents with the associated ID and HTMLElement until you decide to fetch it. When you call **syiro.Fetch()** or **syiro.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from syiro.component.storedComponents.
-
-After fetching the first time and adding it to the DOM, future fetching will get the HTMLElement from the DOM itself.
-
-Example:
-
-``` JS
-var searchboxElement = syiro.Fetch(searchboxComponentObject);
-```
-
-##### Component Objects #####
-
-In the event you manage to lose track of the Component Object throughout your JavaScript code, you can easily get the Component Object back by calling **syiro.FetchComponentObject()** or **syiro.component.FetchComponentObject()**.
-
-Example:
-
-``` JS
-var componentObject = syiro.FetchComponentObject(componentElement);
-```
 
 #### Adding ####
 

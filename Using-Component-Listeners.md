@@ -1,15 +1,14 @@
-Listening to Component's Events is a fairly straight-forward process. The essential thing to note is you can only listen to Components that actually provide a reason to listen to them. The best way of explaining is really to just give an example of what you probably wouldn't do, which is listen for a "online" Event on something like a Searchbox.
+Using Syiro's Event system is a fairly straight-forward process and works not just on Syiro Components, but any Element, as well as the document and window Objects. The key reason to use Syiro's Event system is that it allows you to easily call **multiple** functions for a single listener. This is helpful if you want to call multiple functions on a window resize, button press, so forth.
 
 ### Premade Listener Arrays ###
 
 Syiro uses a particular set of listeners commonly throughout the code. To both have convenience as well as consistency, we have put these listener strings into an Object that you can easily fetch from. Check it out below:
 
 ``` JSON
-syiro.component.listenerStrings =
+syiro.events.eventStrings =
 {
-    "down" : ["mousedown", "touchstart", "MSPointerDown"],
-    "up" : ["mouseup", "touchend", "MSPointerUp"],
-    "press" : ["click"]
+    "down" : ["mousedown", "touchstart"],
+    "up" : ["mouseup", "touchend"]
 }
 ```
 
@@ -17,15 +16,15 @@ syiro.component.listenerStrings =
 
 Adding an Event Listener can be done in multiple ways and **can** also depend on the Component, though the methods for Components are 100% optional.
 
-The generic Add Listener Event is `syiro.AddListeners()` (also referred to as `syiro.component.AddListeners()`), which has the following arguments:
+The generic Add Listener Event is `syiro.AddListeners()` (also referred to as `syiro.events.Add()`), which has the following arguments:
 
 Argument (In Order)| Type
 ------------- | -------
-listeners (optional)  | array of strings or string
-Component | Syiro Component Object or Element
+listeners (optional for Syiro Components)  | array of strings or string
+Component | Component Object, Component Element, document, Element, window
 handler   | Function
 
-When using the AddListener functionality, note that the Component Object or Element is **always passed** as **argument[0]** and the relevant value (like value of a Searchbox) is passed as **argument[1]** to the Handler.
+When using the AddListener functionality, note that the Component Object or Element is **always passed** as **argument[0]** and the relevant value (like value of a Searchbox) is passed as **argument[1]** to the Handler. In the event there is no value, we pass the Event data.
 
 Example:
 
@@ -38,14 +37,14 @@ syiro.AddListeners(searchboxComponentObject,
         console.log(searchboxInput);
     }
 );
-syiro.AddListeners("keydown", searchboxComponentObject,
+syiro.AddListeners("click", randomElement,
     function(){
-        var searchboxComponentObject = arguments[0];
-        var searchboxInput = arguments[1];
-        console.log(searchboxInput);
+        var randomElement = arguments[0];
+        var eventData = arguments[1];
+        console.log(randomElement);
     }
 );
-syiro.AddListeners(["mouseup", "touchend", "MSPointerUp"], document.querySelector("button"),
+syiro.events.Add(syiro.events.eventStrings["up"], document.querySelector("button"),
     function(){
         var buttonElement = arguments[0];
         console.log("Hello World");
@@ -53,19 +52,16 @@ syiro.AddListeners(["mouseup", "touchend", "MSPointerUp"], document.querySelecto
 );
 ```
 
-Note that on the first use of the AddListeners(), we automatically detect that a Searchbox needs to use the keyup input. If you pass any other Component besides the Searchbox, it will automatically set the listeners to "click MSPointerUp" unless you've specified otherwise.
-
-As you can see in the second AddListeners(), we used three arguments instead of two, where the first argument is the listeners. In that example, we opted to use ```keydown``` instead of ```keyup```.
+Note that on the first use of the AddListeners(), we automatically detect that a Searchbox needs to use the keyup input. If you pass any other Component besides the Searchbox, it will automatically set the listeners to `syiro.events.eventStrings["up"]` unless you've specified otherwise.
 
 #### Removing Event Listeners ####
 
-You can remove the Event Listeners from a Component by calling ```syiro.RemoveListeners()``` or ```syiro.component.RemoveListeners()``` with the following argument:
+You can remove the Event Listeners from a Component or Element by calling ```syiro.RemoveListeners()``` or ```syiro.events.Remove()``` with the following argument:
 
 Argument (In Order)| type
 ------------- | --------
-Component Object | Object
+listeners (optional) | String or Array
+Component | Component Object, Component Element, document, Element, window
+specificFunction (optional) | Function
 
-```
-Note: syiro.component.RemoveListeners currently doesn't support removing
-from Elements. This will be resolved in 1.0.5.
-```
+You can use this function to remove all event listeners (*no specificFunction provided*) or a specific function from being called (in the event multiple functions are called for the function).
