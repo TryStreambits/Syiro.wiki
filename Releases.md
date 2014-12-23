@@ -33,7 +33,7 @@
 These planned releases and details of such releases are subject to change.
 
 #### 1.0.6 ####
-**Planned for December 24th, 2014**
+**Planned for December 31st, 2014**
 
 * Tweaks to Scaling system to make defining what should scale drastically easier and open to being more granular.
 * Fix to orientationchange to enable scaling on when device orientation changes.
