@@ -80,7 +80,7 @@ element | Element
 
 In this example, you have an existing Element in the DOM, like an `img`, that you want a Component Object for (*not particularly useful outside the core Syiro code, but the functionality is available if you need it*). If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
 
-##### Fetching Component Elements #####
+#### Fetching Component Elements ####
 
 When you generate a Syiro Component, we store the HTMLElement in syiro.component.componentData with the associated ID and HTMLElement until you decide to fetch it. When you call **syiro.Fetch()** or **syiro.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from syiro.component.storedComponents.
 
