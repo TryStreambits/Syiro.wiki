@@ -2,7 +2,9 @@
 
 #### Stable ####
 
-#### 1.0.5 (Released on December 21st, 2014) ####
+#### 1.0.5 ####
+
+**Released on December 21st, 2014**
 
 * Major changes to Animation system. The LESS code has been drastically simplified, fade in/out animations have been fully implemented and tested. The Typescript code has been tweaked to only create a generate a `setTimeout` timer if a `postAnimationFunction` is called. This eliminates unnecessary allocation of timers. The Typescript code also introduces `FadeIn` and `FadeOut`functions, dynamically changes the timer delay (and therefore the postAnimationFunction call delay) based on how long the animation should be (like 250ms).
 * Complete overhaul of the Events system, which was moved outside the `component` module and into its own `events` module. The changes allow for multiple functions to be called and associated with a single listener. This Events system takes advantage of our new detection of touch support and intelligently determines whether to use mouse or touch events, rather than both. We also, as a result, implement a phantom / ghost click prevention that prevents touch events from bubbling to click / mouse events.
@@ -30,30 +32,42 @@
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.0.6 (Planned for December 24th, 2014) ####
+#### 1.0.6 ####
+**Planned for December 24th, 2014**
+
 * Tweaks to Scaling system to make defining what should scale drastically easier and open to being more granular.
 * Fix to orientationchange to enable scaling on when device orientation changes.
 * Any backwards compatibility that may be necessary.
 
-#### 1.1.0-rc1 (Planned for January 11th, 2014) ####
+#### 1.1.0-rc1 ####
+**Planned for January 11th, 2014**
+
 * Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
 
-#### 1.1.0-rc2 (Planned for January 18th, 2014) ####
+#### 1.1.0-rc2 ####
+**Planned for January 18th, 2014**
+
 * "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
 
-#### 1.1.0 (Planned for January 25th, 2014) ####
+#### 1.1.0 ####
+**Planned for January 25th, 2014**
+
 * Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
 
 ### Past Releases ###
 
-#### 1.0.5-rc1 (Released on December 5th, 2014) ####
+#### 1.0.5-rc1 ####
+**Released on December 5th, 2014**
+
 * Implemented an Audio Player and Video Player message regarding a lack of codec support (since the browser will simply fail to get the duration of a video if the codec isn't supported).
 * Bug fixes regarding not properly handling NaN and Inf. (streaming) values returned from the Audio Player and Video Player's innerContentElement (`audio` or `video`) duration property. Also fixed a UI overflow bug where if the duration was over two hours, the `time` in Audio Player and Video Player components would be too long and force the volume button and menu button to overflow outside the Player.
 * Move `syiro.component.Animate()` into a new module, most likely `syiro.animation` and support fade in and fade out.
 * Bug fixes noted from "Known Issues" in 1.0.0.
 * Implement ```syiro.listitem.SetImage``` so you can set an image for the List Item (takes the place of a Control, but floats to the left and not right).
 
-#### 1.0.0 (Released on November 30th, 2014) ####
+#### 1.0.0 ####
+**Released on November 30th, 2014**
+
 * First major release of Syiro.
 * Includes the features in 1.0.0 RC1-3.
 * Implemented use of img for Video Player Component cover art instead of the Video Player Component's inner video element `poster` attribute, which helps when the image may not fill the entire Player.
@@ -72,7 +86,9 @@ These planned releases and details of such releases are subject to change.
 * Another result of the refactoring of core Player functionality is that the functionality for easily calculating hours, minutes, and seconds based on seconds provided was turned into a utility. It is the first function of our new `syiro.utilities` module and calling `syiro.utilities.SecondsToTimeObject()` will return an Object with the applicable Object key / vals.
 * There has been significant reductions in LESS code with the introduction of JavaScript-based scaling for Audio Players and Video Players. Fixes were implemented to fix issues with IE11.
 
-#### 1.0.0-rc3 (Released on November 23rd, 2014) ####
+#### 1.0.0-rc3 ####
+**Released on November 23rd, 2014**
+
 * Audio Player Component (Leveraging HTML5 audio tag and JavaScript controls)
 * Video Player Component (Leveraging HTML5 video tag and JavaScript controls)
 * A new function, syiro.component.FetchComponentObject, has been added that allows you to get the Component Object of an Element in the DOM. No longer do you have to manually keep track of Component Objects.
@@ -82,7 +98,9 @@ These planned releases and details of such releases are subject to change.
 * Dropped Component-specific AddListeners functions. syiro.component.AddListeners() detects arguments passed and when only a Component and Handler function are passed, it sets the listeners to a particular set based on the Component type.
 * Addition of a "disabled" effect that gives the illusion that a component is disabled by dropping opacity. You can apply this by using the ```data-syiro-component-disabled``` attribute.
 
-#### 1.0.0-rc2 (Released on November 12th, 2014) ####
+#### 1.0.0-rc2 ####
+**Released on November 12th, 2014**
+
 * Deprecation of ```syiro.listitem.Set``` and breaking it out into more specific functionality like ```syiro.listitem.SetControl```.
 * Change ```syiro.dropdown.InternalListComponentFetcher``` to ```syiro.dropdown.InnerListComponentFetcher```.
 * Eliminated linkPropertiesInterface interface and simply applied those properties to the existing Object interface that we have already begun modifying.
@@ -90,7 +108,9 @@ These planned releases and details of such releases are subject to change.
 * Dropped the parent + child arguments in ```syiro.component.Remove``` and simply accept multiple Component Object arguments, where **each** argument is a Component that should be removed. This means you can remove multiple Components at once by putting them into an array that you pass to the function.
 * Stripped out the storage of the type key / val in ```syiro.component.storedComponents``` so now it is literally a key / val store where the key is the Component ```id``` and the value is the temporarily stored ```HTMLElement```. Should make the ```syiro.component.storedComponents``` as light as possible.
 
-#### 1.0.0-rc1 (Released on November 9th, 2014) ####
+#### 1.0.0-rc1 ####
+**Released on November 9th, 2014**
+
 * The first public release candidate of version 1.0 of Syiro, featuring core Components like Header, Footer, Buttons, Searchbox, Dropdowns, Lists & List Items, etc. * Syiro Component Generator code with methods to dynamically generate Syiro Components as well as a method of storing Component Elements that are generated but not in DOM yet.
 * Functionality to manage Component Listening (event listening on Components) as well as some handy Component-specific Listener functions.
 * Essential Device / Browser Information
