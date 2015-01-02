@@ -2,31 +2,19 @@
 
 #### Stable ####
 
-#### 1.0.5 ####
+#### 1.0.6 ####
 
-**Released on December 21st, 2014**
-
-* Major changes to Animation system. The LESS code has been drastically simplified, fade in/out animations have been fully implemented and tested. The Typescript code has been tweaked to only create a generate a `setTimeout` timer if a `postAnimationFunction` is called. This eliminates unnecessary allocation of timers. The Typescript code also introduces `FadeIn` and `FadeOut`functions, dynamically changes the timer delay (and therefore the postAnimationFunction call delay) based on how long the animation should be (like 250ms).
-* Complete overhaul of the Events system, which was moved outside the `component` module and into its own `events` module. The changes allow for multiple functions to be called and associated with a single listener. This Events system takes advantage of our new detection of touch support and intelligently determines whether to use mouse or touch events, rather than both. We also, as a result, implement a phantom / ghost click prevention that prevents touch events from bubbling to click / mouse events.
- - The Events system now supports any Element, the `document`, or the `window`, alongside Syiro Components.
-* Major changes to Player(s) code across all player-related modules, such as `syiro.player`.
- - To make scaling the players easier as well for general aesthetics, the Player Control's slider design has changed. It now sits "above" the buttons, rather than being squashed between them. As a result, we no longer have to do slider width calculation nor worry about having enough room for the slider when more functionality is added.
- - The Video Player is drastically more mobile friendly. The Player Control is no longer always showing for the Video Player. Until the video is played, the Player Control will be shown. On mobile, once you click the video poster, video, or play button, the Player Control will fade away so the user can focus on the content. They can simply tap the Video Player anywhere to bring back the Player Control. For desktop, it will fade in when you mouseover and fade out when your mouse leaves the Video Player.
-   - You can manually toggle, force show, or force hide the Player Control by calling `syiro.playercontrol.Toggle`.
-  - All instances of `Share Dialog` has been changed to `Menu Dialog` to make its use case more generic. This does mean that the function `ToggleShareDialog` has been changed to `ToggleMenuDialog`, however to keep in line with our API Support Policy, you can still use the prior function.
-* Scaling has been implemented. It is specific to the Audio Player and Video Player Components, is quirky, and is marked for improvement in v1.0.6.
-* `syiro.component.Define` functionality has been merged with `syiro.component.FetchComponentObject`. You can now specify the `type` and `selector`, `type` and `Element`, or just an `Element` and will be returned a Component Object. If it is not a Syiro Component, or is and hasn't been defined yet, we will create a Component Object and unique Id for it.
-* Implemented `syiro.device.SupportsTouch`, which we check by looking for the validity of `ontouchend` on the `window` or has `maxTouchPoints`.
-* Bug fixes and code refactoring thanks to improvements we've made to multiple systems.
-
-**Known Issues (to be fixed in 1.0.6):**
-
-* Some backwards compatibility **may** be missing.
-* Fix to orientationchange to enable scaling on when device orientation changes.
+* Reworked how syiro.component.Scale works, enabling the ability to provide ratio information or fill information.
+ * Component children that need to scale now have their scaling data stored to their specific key/val store in componentData. Modified how we determine if we should scale a Component or not, to ensure the Audio and Video Players do a proper initial scaling.
+* Implement device orientation detection. Due to the lack of standardized orientationchange event (most browsers simply lacking it), alongside the vendor prefixed (and simply inaccurate data) of screen.orientation, we are simply doing a window timer every two seconds, updating our new variable syiro.device.orientation with "portrait" or "landscape", which is determined by screen.height to screen.width comparison.
+ * Note: This does not seem to update for Sailfish OS, this is an issue with their version of Gecko in their browser it seems.
+ * Tweaked syiro.events.Add to have a more accurate and cleaner way of determining a passed Component type, which as a result now allows us to listen to a wider variety of objects, like screen.
+* Did major changes to Video Dimension defining. We no longer do on-the-fly ratio calculation, since that is handled by syiro.component.Scale(). Also stripped out posterImageElement CSS setting.
+* Updated alternativeInit plugin.
 
 #### Devel ####
 
-**1.0.5 is the current devel release, alongside being stable.**
+**1.0.6 is the current devel release, alongside being stable.**
 
 ### Planned Releases ###
 
@@ -55,6 +43,23 @@ These planned releases and details of such releases are subject to change.
 * Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
 
 ### Past Releases ###
+
+#### 1.0.5 ####
+
+**Released on December 21st, 2014**
+
+* Major changes to Animation system. The LESS code has been drastically simplified, fade in/out animations have been fully implemented and tested. The Typescript code has been tweaked to only create a generate a `setTimeout` timer if a `postAnimationFunction` is called. This eliminates unnecessary allocation of timers. The Typescript code also introduces `FadeIn` and `FadeOut`functions, dynamically changes the timer delay (and therefore the postAnimationFunction call delay) based on how long the animation should be (like 250ms).
+* Complete overhaul of the Events system, which was moved outside the `component` module and into its own `events` module. The changes allow for multiple functions to be called and associated with a single listener. This Events system takes advantage of our new detection of touch support and intelligently determines whether to use mouse or touch events, rather than both. We also, as a result, implement a phantom / ghost click prevention that prevents touch events from bubbling to click / mouse events.
+- The Events system now supports any Element, the `document`, or the `window`, alongside Syiro Components.
+* Major changes to Player(s) code across all player-related modules, such as `syiro.player`.
+- To make scaling the players easier as well for general aesthetics, the Player Control's slider design has changed. It now sits "above" the buttons, rather than being squashed between them. As a result, we no longer have to do slider width calculation nor worry about having enough room for the slider when more functionality is added.
+- The Video Player is drastically more mobile friendly. The Player Control is no longer always showing for the Video Player. Until the video is played, the Player Control will be shown. On mobile, once you click the video poster, video, or play button, the Player Control will fade away so the user can focus on the content. They can simply tap the Video Player anywhere to bring back the Player Control. For desktop, it will fade in when you mouseover and fade out when your mouse leaves the Video Player.
+- You can manually toggle, force show, or force hide the Player Control by calling `syiro.playercontrol.Toggle`.
+- All instances of `Share Dialog` has been changed to `Menu Dialog` to make its use case more generic. This does mean that the function `ToggleShareDialog` has been changed to `ToggleMenuDialog`, however to keep in line with our API Support Policy, you can still use the prior function.
+* Scaling has been implemented. It is specific to the Audio Player and Video Player Components, is quirky, and is marked for improvement in v1.0.6.
+* `syiro.component.Define` functionality has been merged with `syiro.component.FetchComponentObject`. You can now specify the `type` and `selector`, `type` and `Element`, or just an `Element` and will be returned a Component Object. If it is not a Syiro Component, or is and hasn't been defined yet, we will create a Component Object and unique Id for it.
+* Implemented `syiro.device.SupportsTouch`, which we check by looking for the validity of `ontouchend` on the `window` or has `maxTouchPoints`.
+* Bug fixes and code refactoring thanks to improvements we've made to multiple systems.
 
 #### 1.0.5-rc1 ####
 **Released on December 5th, 2014**
