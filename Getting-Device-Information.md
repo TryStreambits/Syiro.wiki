@@ -4,13 +4,21 @@ When you initialize Syiro, we get information about the user's device / browser 
 
 ### Screen Details ###
 
-We provide multiple variables relating to the device's screen, particularly regarding the screen resolution.
+We provide multiple variables relating to the device's screen.
+
+**Screen Resolution:**
 
 - ```syiro.device.IsSubHD```: This is set to true if the device has a resolution of **less** than 720p.
 - ```syiro.device.IsHD```: This is set to trueif the device supports 720p content.
 - ```syiro.device.IsFullHDOrAbove```: This is set to true if the device has a resolution that is "full HD" (1080p) or higher.
 
 If ```syiro.device.IsHD``` is set to **true**, then ```syiro.device.IsHD``` will also be set as true, since it technically supports 720p. We do not apply the same logic when comparing ```syiro.device.IsHD``` to ```syiro.device.IsSubHD```.
+
+**Orientation:**
+
+ - `screen.device.orientation`: This is set to "portrait" or "landscape" based on the orientation of the screen. We do this by doing a comparison between the `screen.height` and `screen.width`, rather than `screen.orientation` data since the Screen Orientation API is still a W3C Working Draft.
+  - Note: Orientation value is checked every **2** seconds.
+  - Known Issue: Fails to update properly for Sailfish OS's Browser. This is a [reported issue](https://together.jolla.com/question/74701/browser-does-not-change-screen-data-on-device-orientation-change/).
 
 ### Feature Support ###
 
