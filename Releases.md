@@ -4,7 +4,7 @@
 
 #### 1.0.6 ####
 
-**Released on January 2nd, 2015.*
+**Released on January 2nd, 2015.**
 
 * Reworked how syiro.component.Scale works, enabling the ability to provide ratio information or fill information.
  * Component children that need to scale now have their scaling data stored to their specific key/val store in componentData. Modified how we determine if we should scale a Component or not, to ensure the Audio and Video Players do a proper initial scaling.
@@ -26,6 +26,7 @@ These planned releases and details of such releases are subject to change.
 **Planned for January 16th, 2015**
 
 * Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
+* Implement support for listening to orientation changes without the browser needing to support any of the Screen Orientation API spec.
 
 #### 1.1.0-rc2 ####
 **Planned for January 30th, 2015**
