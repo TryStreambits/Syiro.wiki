@@ -4,6 +4,8 @@
 
 #### 1.0.6 ####
 
+**Released on January 2nd, 2015.*
+
 * Reworked how syiro.component.Scale works, enabling the ability to provide ratio information or fill information.
  * Component children that need to scale now have their scaling data stored to their specific key/val store in componentData. Modified how we determine if we should scale a Component or not, to ensure the Audio and Video Players do a proper initial scaling.
 * Implement device orientation detection. Due to the lack of standardized orientationchange event (most browsers simply lacking it), alongside the vendor prefixed (and simply inaccurate data) of screen.orientation, we are simply doing a window timer every two seconds, updating our new variable syiro.device.orientation with "portrait" or "landscape", which is determined by screen.height to screen.width comparison.
@@ -20,32 +22,24 @@
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.0.6 ####
-**Planned for January 2nd, 2014**
-
-* Tweaks to Scaling system to make defining what should scale drastically easier and open to being more granular.
-* Fix to orientationchange to enable scaling on when device orientation changes.
-* Any backwards compatibility that may be necessary. This includes updating the alternativeInit plugin for Android < 4.4 and IE < 11 compatibility.
-
 #### 1.1.0-rc1 ####
-**Planned for January 11th, 2014**
+**Planned for January 16th, 2015**
 
 * Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
 
 #### 1.1.0-rc2 ####
-**Planned for January 18th, 2014**
+**Planned for January 30th, 2015**
 
 * "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
 
 #### 1.1.0 ####
-**Planned for January 25th, 2014**
+**Planned for February 13th, 2015**
 
 * Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
 
 ### Past Releases ###
 
 #### 1.0.5 ####
-
 **Released on December 21st, 2014**
 
 * Major changes to Animation system. The LESS code has been drastically simplified, fade in/out animations have been fully implemented and tested. The Typescript code has been tweaked to only create a generate a `setTimeout` timer if a `postAnimationFunction` is called. This eliminates unnecessary allocation of timers. The Typescript code also introduces `FadeIn` and `FadeOut`functions, dynamically changes the timer delay (and therefore the postAnimationFunction call delay) based on how long the animation should be (like 250ms).
