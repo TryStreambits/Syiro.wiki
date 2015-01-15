@@ -23,10 +23,11 @@
 These planned releases and details of such releases are subject to change.
 
 #### 1.1.0-rc1 ####
-**Planned for January 16th, 2015**
+**Planned for January 17th, 2015**
 
 * Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
 * Implement support for listening to orientation changes without the browser needing to support any of the Screen Orientation API spec.
+* Implement Component positioning system and use it in the Dropdown's Linked List positioning as well as the Searchbox Linked List positioning.
 
 #### 1.1.0-rc2 ####
 **Planned for January 30th, 2015**
