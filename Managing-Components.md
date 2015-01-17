@@ -316,7 +316,7 @@ var audioComponentObject = syiro.audioplayer.Generate(
         "title" : "audio name",
         "artist" : "audio artist",
         "album" : "audio album",
-        "share" : ListComponentObject , /* List Component with List Items for Share Dialog */
+        "menu" : ListComponentObject , /* List Component with List Items for Menu Dialog */
         "sources" : [ "our.mp3", "our.ogg" ] /* Multiple Sources */
     }
 )
@@ -332,7 +332,7 @@ var audioComponentObject = syiro.audioplayer.Generate(
 var videoComponentObject = syiro.videoplayer.Generate(
     {
         "art" : "the video Element equivelant to poster attribute"
-        "share" : ListComponentObject , /* List Component with List Items for Share Dialog */
+        "menu" : ListComponentObject , /* List Component with List Items for Menu Dialog */
         "sources" : [ "our.mp4", "our.ogv", "our.webm", "our.mov" ] /* Multiple Sources */
     }
 )
@@ -386,4 +386,11 @@ syiro.Remove(searchboxComponentObject);
 
 /* Remove multiple components with a single call */
 syiro.Remove([ toggleButtonComponentObject, searchboxComponentObject ]);
+
+/* Remove a single Element from the DOM */
+syiro.Remove(exampleElement);
+
+/* Remove multiple Elements from the DOM (you can also pass a NodeList) */
+syiro.Remove([exampleElement, exampleTwoElement, exampleThreeElement]);
+
 ```
