@@ -16,23 +16,27 @@
 
 #### Devel ####
 
-**1.0.6 is the current devel release, alongside being stable.**
+#### 1.1.0-rc1 ####
+**Released on January 17th, 2015**
+
+* Changed `syiro.dropdown.FetchLinkedListComponentObject` to `syiro.component.FetchLinkedListComponentObject` since it used by both the Dropdown Component and Searchbox now. However, you can still call `syiro.dropdown.FetchLinkedListComponentObject`.
+* Implemented Intelligent Suggestions in the Searchbox Component, which leverages the List and List Item components to provide interactable suggestions. You can define preseeded suggestions as well provide a function for dynamic suggestions.
+* Changes to `syiro.component.FetchComponentObject` to ensure Component Objects of Elements have data stored in `syiro.component.componentData`.
+* Fixes to `syiro.Init` to prevent TypeError(s) in Firefox where we might attempt to delete componentData of a component that does not exist (if `syiro.component.Remove` is triggered before MutationObserver).
+* Fixes to `syiro.component.Remove` to prevent TypeError(s) in Firefox where we might attempt to delete componentData of a component that has no data.
+* Change to the way `syiro.component.Remove` does recursion to ensure it properly works when we pass a NodeList.
+* Implemented Component Positioning system in a new `syiro.render` module. You can now position a component in relation to another component with `syiro.render.Position`.
+* Implemented `syiro.component.IsComponentObject` function to create a consistent way of checking if a variable is a Syiro Component Object. Started codebase cleanup of any places where Component Object checking occurs.
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.1.0-rc1 ####
-**Planned for January 17th, 2015**
-
-* Implement support in Searchbox Component for auto-suggestions, leveraging List and List Item Components to provide interactable suggestions.
-* Implement support for listening to orientation changes without the browser needing to support any of the Screen Orientation API spec.
-* Implement Component positioning system and use it in the Dropdown's Linked List positioning as well as the Searchbox Linked List positioning.
-
 #### 1.1.0-rc2 ####
 **Planned for January 30th, 2015**
 
 * "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
+* Implement support for listening to orientation changes without the browser needing to support any of the Screen Orientation API spec.
 
 #### 1.1.0 ####
 **Planned for February 13th, 2015**
