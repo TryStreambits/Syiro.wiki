@@ -16,6 +16,37 @@
 
 #### Devel ####
 
+#### 1.1.0-rc2 ####
+
+* Syiro now has a new module and APIs for managing data relating to Components.
+ * All the code that used to utilize componentData now utilizes the clean syiro.data APIs. As a result, there has been a reduction in code and a plethora of performance improvements.
+* The Syiro Player code has also gotten cleaned up and some UX improvements have been done.
+* You can now listen in on screen orientation changes
+* Logic fixes to scaling have been implemented along with a general simplification of the code.
+* List Items are now able to have HTML inside them, making them more flexible in usage.
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.1.0 ####
+**Planned for February 13th, 2015**
+
+* Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
+* Minor fixes to known issues in the Audio Player and Video Player Components, such as:
+ * Issues on mobile with moving the slider
+ * If the player hasn't been started before, changing the slider value won't do anything.
+ * Inconsistencies in the time updating.
+
+#### 1.2.0-rc1 ####
+** Planned for February 27th, 2015**
+
+* Implement Button Group Component.
+* Implement UX improvements and tweaks for when the user is livestreaming content in the Audio Player and Video Player Components.
+* Adding new animations like Pulse (changes border / box shadowing gradually).
+
+### Past Releases ###
+
 #### 1.1.0-rc1 ####
 **Released on January 17th, 2015**
 
@@ -27,23 +58,6 @@
 * Change to the way `syiro.component.Remove` does recursion to ensure it properly works when we pass a NodeList.
 * Implemented Component Positioning system in a new `syiro.render` module. You can now position a component in relation to another component with `syiro.render.Position`.
 * Implemented `syiro.component.IsComponentObject` function to create a consistent way of checking if a variable is a Syiro Component Object. Started codebase cleanup of any places where Component Object checking occurs.
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.1.0-rc2 ####
-**Planned for January 30th, 2015**
-
-* "Open" List Items up to being more generic containers rather than the currently restrictive functionality that is allowed.
-* Implement support for listening to orientation changes without the browser needing to support any of the Screen Orientation API spec.
-
-#### 1.1.0 ####
-**Planned for February 13th, 2015**
-
-* Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
-
-### Past Releases ###
 
 #### 1.0.5 ####
 **Released on December 21st, 2014**
