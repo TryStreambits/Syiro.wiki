@@ -39,11 +39,16 @@ These planned releases and details of such releases are subject to change.
  * Inconsistencies in the time updating.
 
 #### 1.2.0-rc1 ####
-** Planned for February 27th, 2015**
+**Planned for February 27th, 2015**
 
 * Implement Button Group Component.
 * Implement UX improvements and tweaks for when the user is livestreaming content in the Audio Player and Video Player Components.
 * Adding new animations like Pulse (changes border / box shadowing gradually).
+
+#### 1.2.0-rc2 ####
+**Planned for March 13th, 2015**
+
+* Migrate to Typescript 1.4, making use of union types and type aliases.
 
 ### Past Releases ###
 
