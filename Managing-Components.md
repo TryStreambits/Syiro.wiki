@@ -2,29 +2,7 @@
 
 **Dynamically Defined Component**: A dynamically defined Component is a Component that is generated using Syiro's generator functionality, which can be called via ```syiro.x.Generate()```.
 
-**Syntactically Defined Component**: A syntactically defined Component is a Component that is manually "generated" by the developer in the form of writing HTML syntax to achieve the same syntax that our generation system would.
-
-### Components and Allowed Sub-Component ###
-
-To help keep Syiro Components clean as well as finely focused on a particular function or use-case, we sometimes restrict what sub-Components we allow inside a parent Component. Below is a table that outlines, per-Component, what is allowed within it.
-
-```
-Worth noting that we do not obviously control what you add in with direct syntax
-changing, merely what we permit when you dynamically generate a Component.
-```
-
-Component | Sub-Components or Content Allowed
----------------- | --------------------------------------------------
-Header         | Generic Links - `<a> tags`<br />Logo - `data-syiro-minor-component="logo"`<br />Dropdown - `data-syiro-component="dropdown"`<br />Searchbox - `data-syiro-component="searchbox"`
-Footer            | Generic Links - `<a> tags`<br />Disclaimer Information - `label`
-Basic Button | Text <br /> Image (*for icon-only button*)
-Toggle Button | Button Toggle - `data-syiro-minor-component="buttonToggle"`
-Dropdown     | Dropdown "Label" information: An image, text, icon.<br />List - `data-syiro-component="list"`
-List                 | List Items - `data-syiro-component="list-item"`
-List Item       | Link (Disables "Text" and "Secondary Control")- `<a> tags`<br />Text<br />Basic Button - `data-syiro-component="button"` and `data-syiro-component-type="basic"`<br />Toggle Button - `data-syiro-component="button"` and `data-syiro-component-type="toggle"`<br /> Image (Disables "Secondary Control")
-Audio Player | List (Menu Dialog) - `data-syiro-component="list"`
-Video Player | List (Menu Dialog) - `data-syiro-component="list"`
-Searchbox    | Text (in the form of the `placeholder` attribute)
+**Syntactically Defined Component**: A syntactically defined Component is a Component that is manually "generated" by the developer in the form of writing HTML syntax to achieve a relatively similar syntax that our generation system would.
 
 ---
 
@@ -36,55 +14,59 @@ When you syntactically create a Syiro Component and/or want to leverage Syiro fu
 
 There are multiple ways to do this, all using the function `syiro.component.FetchComponentObject`:
 
-**Type + Selector**
-
 Arguments (In Order)| Type
 ---------------------- | -------
-type | string
-selector | string
+type | `string` (Optional)
+element | `Element`
+selector | `string` (*Only applies if element is not defined*)
 
-Example: Say I was to create a header syntactically and it looked something like this:
+Example: We synatically create a Header and it looks something like this:
 
 ```HTML
 <header data-syiro-component="header"></header>
 ```
 
-In order to get a Component Object, I'd do something like this:
+In order to get a Component Object, you'd do something like this:
 
 ```JS
-var headerComponent = syiro.Define("header", 'header');
+var headerComponent = syiro.FetchComponentObject("header", 'header');
 ```
 
 Now, this isn't problematic when you only have one of a particular type of a Component, but you need to be more granular if you have something like multiple Dropdowns on a single page.
 
 ```JS
-var secondDropdownComponent = syiro.Define("dropdown", 'div[data-syiro-component="header"]:nth-of-type(2)');
+var secondDropdownComponent = syiro.FetchComponentObject("dropdown", 'div[data-syiro-component="header"]:nth-of-type(2)');
 ```
 
 That will provide a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Header" and such, but we really recommend you just dynamically create Syiro Components to help with more complex pages.
 
-**Type + Element**
+```JS
+var searchboxComponent = syiro.FetchComponentObject("searchbox", searchboxElementInDOM);
+```
 
-Arguments (In Order)| Type
----------------------- | -------
-type | string
-element | Element
-
-In this example, you have an existing Element in the DOM, which you've already assigned to a variable. You specify the "type", like "searchbox" and it will return a Component Object for the Searchbox Component Element.
+In this example, you have an existing Element in the DOM. You specify the "type", like "searchbox" and it will return a Component Object for the Searchbox Component Element.
 
 **Element**
 
 Arguments (In Order)| Type
 ---------------------- | -------
-element | Element
+element | `Element`
 
-In this example, you have an existing Element in the DOM, like an `img`, that you want a Component Object for (*not particularly useful outside the core Syiro code, but the functionality is available if you need it*). If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
+```JS
+var searchboxComponent = syiro.FetchComponentObject(searchboxElementInDOM);
+```
+
+In this example, you have an existing Searchbox Component Element in the DOM (that has already been defined in the past) and you're needing the Component Object of that Element (*not particularly useful outside the core Syiro code, but the functionality is available if you need it*).
+
+```
+Note regarding returned Component Object "type": If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
+```
 
 #### Fetching Component Elements ####
 
-When you generate a Syiro Component, we store the HTMLElement in syiro.component.componentData with the associated ID and HTMLElement until you decide to fetch it. When you call **syiro.Fetch()** or **syiro.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement and **delete** it from syiro.component.storedComponents.
+When you generate a Syiro Component, we store the HTMLElement in `syiro.data.storage` with the associated ID and HTMLElement until you decide to fetch it. When you call **syiro.Fetch()** or **syiro.component.Fetch()** with the Component Object as the variable, we will return the HTMLElement.
 
-After fetching the first time and adding it to the DOM, future fetching will get the HTMLElement from the DOM itself.
+After fetching the first time and adding it to the DOM, we will remove the stored HTMLElement from `syiro.data.storage` and future fetching will get the HTMLElement from the DOM itself.
 
 Example:
 
@@ -104,18 +86,22 @@ var searchboxElement = syiro.Fetch(searchboxComponentObject);
 
 ###### Dynamically Defined ######
 
+Options | Type
+--------- | --------
+logo | `string`
+items | `Array<Object>`
+
 ``` JS
 var headerComponentObject = syiro.header.Generate(
     {
-        "logo" : "logo.png", /* Header logo */
-        "items" : [ /* Items you want to add */
-            { /* Link "Object" */
-                "type" : "link" /* Define that this is a link */
-                "link" : "https://stroblindustries.com", /* The link */
-                "content" : "Strobl Industries" /* The content of the link tag */
+        "logo" : "logo.png"
+        "items" : [
+            {
+                "link" : "https://stroblindustries.com",
+                "content" : "Strobl Industries"
             },
-            exampleDropdownComponent, /* A Component Object of a Dropdown */
-            searchboxComponent /* A Component Object of a Searchbox */
+            dropdownComponentObject,
+            searchboxComponentObject
         ]
     }
 );
@@ -138,19 +124,34 @@ var headerComponentObject = syiro.header.Generate(
 
 ###### Dynamically Defined ######
 
+Options | Type
+--------- | --------
+content | `string`
+items | `Array<linkPropertiesInterface>`
+
+```
+interface linkPropertiesInterface typeof Object {
+    link : string;
+    title : string;
+}
+```
+
 ``` JS
 var footerComponentObject = syiro.footer.Generate(
     {
-        "content" : "Disclaimer Stuff", /* Disclaimer Stuff, could be copyright info */
-        items : [ /* Items you want to add */
-            { /* Link "Object" */
-                "type" : "link" /* Define that this is a link */
-                "link" : "link", /* The link */
-                "content" : "Somewhere" /* The content of the link tag */
+        "content" : "Copyright or Disclaimer Stuff",
+        "items" : [
+            {
+                "link" : "link",
+                "content" : "Somewhere"
             }
         ]
     }
 );
+```
+
+```
+Note: For the footer, we only allow links to be provided.
 ```
 
 ###### Syntactically Defined ######
@@ -168,15 +169,31 @@ var footerComponentObject = syiro.footer.Generate(
 
 ###### Dynamically Defined ######
 
+Options | Type
+------ | ------
+type | `string``(should be "basic")
+icon |` string`
+content | `string`
+
 ``` JS
 var basicButtonComponentObject = syiro.button.Generate(
     {
-        "type" : "basic", /* Basic Button */
-        "icon" : "optional_icon", /* Optional Icon For Button */
-        "content" : "Button Label" /* Optional Button Content */
+        "type" : "basic",
+        "content" : "Button Label"
     }
 );
 ```
+
+``` JS
+var basicButtonComponentObject = syiro.button.Generate(
+    {
+        "type" : "basic",
+        "icon" : "message.png"
+    }
+);
+```
+
+In the first example, we are generating a Button with a label. In the second example, we are creating an icon-only Basic Button by passing an icon but no "content".
 
 ###### Syntactically Defined ######
 
@@ -191,6 +208,11 @@ var basicButtonComponentObject = syiro.button.Generate(
 [Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#toggle-button)
 
 ###### Dynamically Defined ######
+
+Options | Type
+------ | ------
+type | `string` (should be "basic")
+default | `boolean` (defaults to false state)
 
 ``` JS
 var toggleButtonComponentObject = syiro.button.Generate(
@@ -214,16 +236,33 @@ var toggleButtonComponentObject = syiro.button.Generate(
 
 ###### Dynamically Defined ######
 
+Options | Type
+------ | -------
+image | `string`
+icon | `string` (defaults to `dropdown.png`)
+content | `string`
+list | `Object`
+
 ``` JS
 var dropdownComponentObject = syiro.dropdown.Generate(
     {
-        "image" : "avatar.png" /* Avatar image */
-        "icon" : "optional_icon", /* Optional Icon to replace default Dropdown Icon */
-        "content" : "My Name", /* Content of the label aside from the image */
-        "list" : listComponentObject /* A Syiro List Component Object */
+        "image" : "avatar.png"
+        "content" : "My Name",
+        "list" : listComponentObject
     }
 );
 ```
+
+``` JS
+var dropdownComponentObject = syiro.dropdown.Generate(
+    {
+        "icon" : "menu.png",
+        "list" : listComponentObject
+    }
+);
+```
+
+In the first example, we are creating a Dropdown Component with an avatar image and "My Name", treating this as a sort of user menu. In the second example, we are creating an icon-only Dropdown Component, where we are only defining the icon.
 
 ###### Syntactically Defined ######
 
@@ -241,17 +280,23 @@ var dropdownComponentObject = syiro.dropdown.Generate(
 
 ###### Dynamically Defined ######
 
+Options | Type
+------ | ------
+items | `Array<Object>`
+
 ``` JS
 var listComponentObject = syiro.list.Generate(
-    items : [ /* List Items */
+    items : [
         listItemComponentOne, listItemComponentTwo,
-        { /* We can also add an Object of the same properties of a List Item. This will dynamically create a List Item for us. */
-            "label" : "Our Dynamically Creating List Item", /* List Item Label */
-            "control" : toggleButtonComponentObject /* Secondary Control */
+        {
+            "label" : "Dynamically Creating List Item",
+            "control" : toggleButtonComponentObject
         }
     ]
 );
 ```
+
+In the example above, we are defining two existing List Item Components while dynamically generating a third by providing the same properties we would to a List Item. We will recognize that the Object passed is **not** a List Item Component Object and dynamically generating the List Item, adding it to the List immediately.
 
 ###### Syntactically Defined ######
 
@@ -267,21 +312,44 @@ var listComponentObject = syiro.list.Generate(
 
 ###### Dynamically Defined ######
 
+Options | Type
+------ | -------
+control | `Object` (*Needs to be a Basic Button or Toggle Button Component*)
+image | `string`
+label | `string`
+html | Must be something that inherits or **is** an `Element`
+
 ``` JS
 var listItemComponentObject = syiro.listitem.Generate(
     {
-        "icon" : "Our Dynamically Creating List Item", /* List Item Label */
-        "image" : "src/to/icon.png" /* Image */
-    }
-);
-
-var listItemComponentObject = syiro.listitem.Generate(
-    {
-        "label" : "Our Dynamically Creating List Item", /* List Item Label */
-        "control" : toggleButtonComponentObject /* Secondary Control */
+        "label" : "List Item",
+        "image" : "src/to/icon.png"
     }
 );
 ```
+
+``` JS
+var listItemComponentObject = syiro.listitem.Generate(
+    {
+        "control" : toggleButtonComponentObject,
+        "label" : "List Item"
+    }
+);
+```
+
+``` JS
+var listItemComponentObject = syiro.listitem.Generate(
+    {
+        "html" : htmlElement
+    }
+);
+```
+
+In the first example, we are creating a List Item Component with an image and label.
+
+In the second example, we are creating a List Item Component with a Toggle Button Component "control" and label.
+
+In the third example, we are adding arbitrary html by passing an HTMLElement. We will not apply **any** List Item inner content styling when an (HTML)Element is passed.
 
 ###### Syntactically Defined ######
 
@@ -296,6 +364,9 @@ var listItemComponentObject = syiro.listitem.Generate(
 <div data-syiro-component="list-item">
     <img src="src/path/grid.png" />
     Grid Mode
+</div>
+<div data-syiro-component="list-item">
+    <b>Look, any HTML!</b
 </div>
 ```
 
@@ -331,9 +402,9 @@ var audioComponentObject = syiro.audioplayer.Generate(
 ``` JS
 var videoComponentObject = syiro.videoplayer.Generate(
     {
-        "art" : "the video Element equivelant to poster attribute"
-        "menu" : ListComponentObject , /* List Component with List Items for Menu Dialog */
-        "sources" : [ "our.mp4", "our.ogv", "our.webm", "our.mov" ] /* Multiple Sources */
+        "art" : "poster.png"
+        "menu" : OurMenuListComponentObject ,
+        "sources" : [ "our.mp4", "our.ogv", "our.webm", "our.mov" ]
     }
 )
 ```
@@ -344,6 +415,12 @@ var videoComponentObject = syiro.videoplayer.Generate(
 
 ###### Dynamically Defined ######
 
+Options | Type
+------- | -------
+icon | `string`
+content | `string`
+
+
 ``` JS
 var searchboxComponentObject = syiro.searchbox.Generate(
     {
@@ -352,6 +429,49 @@ var searchboxComponentObject = syiro.searchbox.Generate(
     }
 );
 ```
+
+**Intelligent Suggestions**
+
+The Syiro Searchbox offers the ability to provide realtime results to the user based on the Searchbox input value.
+
+These results can be based on pre-seeded results or dynamically fetched results (like getting search suggestions from a web server).
+
+Options (Passed during Generation)| Type
+-------|-------
+suggestions | `boolean`
+preseed | `Array<string>`
+handler | `function`
+list-item-handler | `function`
+
+``` JS
+var searchboxComponentObject = syiro.searchbox.Generate(
+    {
+	"icon" : "optional_icon", /* Optional Icon to replace default Search icon */
+	"content" : "Search here...", /* Placeholder text as "content" */
+	"suggestions" : true, /* Set to true to enable Intelligent Suggestions */
+	"preseed" : ["hello", "world"], /* Preseeded Intelligent Suggestions Strings */
+	"list-item-handler" : function(){} /* Function that is provided to the List Item content when clicked by the user after being shown during the Intelligent Suggestions result */
+    }
+);
+```
+
+```JS
+var searchboxComponentObject = syiro.searchbox.Generate(
+    {
+        "icon" : "optional_icon", /* Optional Icon to replace default Search icon */
+        "content" : "Search here...", /* Placeholder text as "content" */
+        "suggestions" : true, /* Set to true to enable Intelligent Suggestions */
+        "handler" : function(){}, /* If you want to dynamically generate results, set the handler key and we will pass the Searchbox input */
+        "list-item-handler" : function(){} /* Function that is provided to the List Item content when clicked by the user after being shown during the Intelligent Suggestions result */
+    }
+);
+```
+
+In both examples, we set `suggestions` to `true` to declare that we want Intelligent Suggestions to be enabled. We also set the list-item-handler, which will be the handler for `syiro.events.eventStrings["up"]` events, where the function will be provided the List Item Component.
+
+In the first example, we provide some preseeded suggestions as an `Array<string>`. When we input text into the Searchbox Component, we will search for any array item that contains the inputted text.
+
+In the second example, we provide a function as the `handler` key / val. This function will be called with the Searchbox Component's current value so we may get suggestions (returned as an `Array<String>`) so we can propagate List Items in the linked List and then show the suggestions.
 
 ###### Syntactically Defined ######
 

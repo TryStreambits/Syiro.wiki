@@ -23,14 +23,15 @@ Colors make all the difference during theming. What good is a web framework if e
 ```
 
 ```@syiroWhite``` can be found in:
- - button.less
  - header.less
+ - dropdown.less
+ - button.less
  - players.less
 
 ```@syiroGrey``` can be found in:
-- dropdown.less
-- footer.less
 - header.less
+- footer.less
+- dropdown.less
 - list.less
 - players.less
 
@@ -41,15 +42,15 @@ Colors make all the difference during theming. What good is a web framework if e
 - players.less
 
 ```@syiroSecondaryColor``` is the secondary color, typically found as the font coloring. It can be found in:
+- footer.less
 - button.less
 - dropdown.less
-- footer.less
 - players.less
 - searchbox.less
 
 ```@syiroBorderColor``` is the border color, usually used for the Searchbox, division between the Dropdown Label and Dropdown's Internal List, etc. It can be found in:
-- button.less
 - header.less
+- button.less
 - list.less
 - searchbox.less
 

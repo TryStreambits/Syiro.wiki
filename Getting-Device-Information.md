@@ -16,9 +16,11 @@ If ```syiro.device.IsHD``` is set to **true**, then ```syiro.device.IsHD``` will
 
 **Orientation:**
 
- - `screen.device.orientation`: This is set to "portrait" or "landscape" based on the orientation of the screen. We do this by doing a comparison between the `screen.height` and `screen.width`, rather than `screen.orientation` data since the Screen Orientation API is still a W3C Working Draft.
-  - Note: Orientation value is checked every **2** seconds.
+ - `screen.device.Orientation`: This is set to "portrait" or "landscape" based on the orientation of the device. We get this information via one of two way:
+  - If the device supports Screen Orientation API, we will utilize it and orientation changing events to get the 
+orientation of the device. If the device does not support Screen Orientation API, we get the information by comparing the screen.width and screen.height.
   - Known Issue: Fails to update properly for Sailfish OS's Browser. This is a [reported issue](https://together.jolla.com/question/74701/browser-does-not-change-screen-data-on-device-orientation-change/).
+- `screen.device.OrientationObject` : This variable is defined as Object in which we are listening to orientation change events. If the device supports Screen Orientation API, this will be `screen`. If the device does not support Screen Orientation API, this Object will be `window`.
 
 ### Feature Support ###
 

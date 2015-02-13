@@ -24,7 +24,7 @@ most inner Components of less significance (like the logo) are defined as `data-
 ##### Pros #####
 
 1. Allows for building the core components of the page during upon transit instead of when the browser executes the JavaScript.
-2. Ability to define other attributes not relating to Syiro for Components, like setting an `id`(*though really unnecessary*) or immediate styling changes that you haven't done via LESS or the [syiro.CSS()](https://github.com/StroblIndustries/Syiro/wiki/Theming-Syiro#dynamic-theming) function.
+2. Ability to define other attributes not relating to Syiro for Components, like setting an `id`(*though really unnecessary*) or immediate styling changes that you haven't done via LESS or the [syiro.CSS()](https://github.com/StroblIndustries/Syiro/wiki/Theming#dynamic-theming) function.
 
 ##### Cons #####
 

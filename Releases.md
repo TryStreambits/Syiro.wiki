@@ -2,41 +2,26 @@
 
 #### Stable ####
 
-#### 1.0.6 ####
+#### 1.1.0 ####
 
-**Released on January 2nd, 2015.**
+**Released on February 13th, 2015.**
 
-* Reworked how syiro.component.Scale works, enabling the ability to provide ratio information or fill information.
- * Component children that need to scale now have their scaling data stored to their specific key/val store in componentData. Modified how we determine if we should scale a Component or not, to ensure the Audio and Video Players do a proper initial scaling.
-* Implement device orientation detection. Due to the lack of standardized orientationchange event (most browsers simply lacking it), alongside the vendor prefixed (and simply inaccurate data) of screen.orientation, we are simply doing a window timer every two seconds, updating our new variable syiro.device.orientation with "portrait" or "landscape", which is determined by screen.height to screen.width comparison.
- * Note: This does not seem to update for Sailfish OS, this is an issue with their version of Gecko in their browser it seems.
- * Tweaked syiro.events.Add to have a more accurate and cleaner way of determining a passed Component type, which as a result now allows us to listen to a wider variety of objects, like screen.
-* Did major changes to Video Dimension defining. We no longer do on-the-fly ratio calculation, since that is handled by syiro.component.Scale(). Also stripped out posterImageElement CSS setting.
-* Updated alternativeInit plugin.
-
+* Began implementation aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
+* Minor fixes to known issues in the Audio Player and Video Player Components, such as:
+ * Issues on mobile with moving the slider
+ * If the player hasn't been started before, changing the slider value won't do anything.
+ * Inconsistencies in the time updating.
+* Introduced
+* Tweaked generator code for Buttons.
+*
 #### Devel ####
 
-#### 1.1.0-rc2 ####
-
-* Syiro now has a new module and APIs for managing data relating to Components.
- * All the code that used to utilize componentData now utilizes the clean syiro.data APIs. As a result, there has been a reduction in code and a plethora of performance improvements.
-* The Syiro Player code has also gotten cleaned up and some UX improvements have been done.
-* You can now listen in on screen orientation changes
-* Logic fixes to scaling have been implemented along with a general simplification of the code.
-* List Items are now able to have HTML inside them, making them more flexible in usage.
+The ```devel``` release is the same as the stable release.
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.1.0 ####
-**Planned for February 13th, 2015**
-
-* Implement aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
-* Minor fixes to known issues in the Audio Player and Video Player Components, such as:
- * Issues on mobile with moving the slider
- * If the player hasn't been started before, changing the slider value won't do anything.
- * Inconsistencies in the time updating.
 
 #### 1.2.0-rc1 ####
 **Planned for February 27th, 2015**
@@ -52,6 +37,16 @@ These planned releases and details of such releases are subject to change.
 
 ### Past Releases ###
 
+#### 1.1.0-rc2 ####
+**Released on January 30th, 2015.**
+
+* Syiro now has a new module and APIs for managing data relating to Components.
+ * All the code that used to utilize componentData now utilizes the clean syiro.data APIs. As a result, there has been a reduction in code and a plethora of performance improvements.
+* The Syiro Player code has also gotten cleaned up and some UX improvements have been done.
+* You can now listen in on screen orientation changes
+* Logic fixes to scaling have been implemented along with a general simplification of the code.
+* List Items are now able to have HTML inside them, making them more flexible in usage.
+
 #### 1.1.0-rc1 ####
 **Released on January 17th, 2015**
 
@@ -63,6 +58,18 @@ These planned releases and details of such releases are subject to change.
 * Change to the way `syiro.component.Remove` does recursion to ensure it properly works when we pass a NodeList.
 * Implemented Component Positioning system in a new `syiro.render` module. You can now position a component in relation to another component with `syiro.render.Position`.
 * Implemented `syiro.component.IsComponentObject` function to create a consistent way of checking if a variable is a Syiro Component Object. Started codebase cleanup of any places where Component Object checking occurs.
+
+#### 1.0.6 ####
+
+**Released on January 2nd, 2015.**
+
+* Reworked how syiro.component.Scale works, enabling the ability to provide ratio information or fill information.
+ * Component children that need to scale now have their scaling data stored to their specific key/val store in componentData. Modified how we determine if we should scale a Component or not, to ensure the Audio and Video Players do a proper initial scaling.
+* Implement device orientation detection. Due to the lack of standardized orientationchange event (most browsers simply lacking it), alongside the vendor prefixed (and simply inaccurate data) of screen.orientation, we are simply doing a window timer every two seconds, updating our new variable syiro.device.orientation with "portrait" or "landscape", which is determined by screen.height to screen.width comparison.
+ * Note: This does not seem to update for Sailfish OS, this is an issue with their version of Gecko in their browser it seems.
+ * Tweaked syiro.events.Add to have a more accurate and cleaner way of determining a passed Component type, which as a result now allows us to listen to a wider variety of objects, like screen.
+* Did major changes to Video Dimension defining. We no longer do on-the-fly ratio calculation, since that is handled by syiro.component.Scale(). Also stripped out posterImageElement CSS setting.
+* Updated alternativeInit plugin.
 
 #### 1.0.5 ####
 **Released on December 21st, 2014**

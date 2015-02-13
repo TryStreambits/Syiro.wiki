@@ -5,10 +5,13 @@ Using Syiro's Event system is a fairly straight-forward process and works not ju
 Syiro uses a particular set of listeners commonly throughout the code. To both have convenience as well as consistency, we have put these listener strings into an Object that you can easily fetch from. Check it out below:
 
 ``` JSON
+/* Default values of eventString and subject to change during syiro.device.Detect() */
 syiro.events.eventStrings =
 {
     "down" : ["mousedown", "touchstart"],
-    "up" : ["mouseup", "touchend"]
+    "up" : ["mouseup", "touchend"],
+    "fullscreenchange" : ["fullscreenchange", "mozfullscreenchange", "msfullscreenchange"$
+    "orientationchange" : ["orientationchange", "mozorientationchange", "msorientationcha$
 }
 ```
 

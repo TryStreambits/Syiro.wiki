@@ -1,4 +1,4 @@
-Note: When stating `type: x`, it should be expected that `x` is the value of the `type` key in a [Component Object](https://github.com/StroblIndustries/Syiro/wiki/Understanding-Syiro-Components#component-objects) as well as the Element value of `data-syiro-component` attribute. In the event it is displayed as `data-syiro-minor-component: x`, that means there will be no Component Object for the Element (since it can't be defined nor generated) and the Element's attribute `data-syiro-minor-component` has a value of `x`.
+Note: When stating `type: x`, it should be expected that `x` is the value of the `type` key in a [Component Object](https://github.com/StroblIndustries/Syiro/wiki/Understanding-Syiro-Components#component-objects) as well as the Element value of `data-syiro-component` attribute. It is also worth noting that details on generating the Components listed below can be found on the [Managing Components](https://github.com/StroblIndustries/Syiro/wiki/Managing-Components) page.
 
 ### Header ###
 
@@ -24,7 +24,9 @@ Technically speaking, the Button has two sub-types:
 
 #### Basic Button ####
 
-A Basic Button `data-syiro-component-type : basic` is similar to an actual `button` element in that it does not store any restful information about its status and is typically a single-purpose method of modifying the DOM, changing data, etc.
+A Basic Button `data-syiro-component-type: basic` is similar to an actual `button` element in that it does not store any restful information about its status and is typically a single-purpose method of modifying the DOM, changing data, etc.
+
+You can define a Basic Button with text, an icon, or both.
 
 #### Toggle Button ####
 
@@ -39,11 +41,10 @@ Both Basic and Toggle Buttons accept a single-function. The difference is that t
 A Dropdown `type: dropdown` is a Syiro Component utilizing `div` to provide additional functionality or bring forth information that may be pertinent to the user.
 
 1. Nested links within a particular section of the [Header](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#header). This is particularly useful if you are wanting to provide quick links to product information while encompassing it in a section defining for that product.
-  - Say you had a product called "Premium Burger". Now, a lot of users like getting information like the ingredients, preparation, etc. Rather than having multiple links in the Header, you could put them into the Dropdown. All the user would need to do is click the "Premium Burger" dropdown and get a list of places they can go for different information about it.
 2.  A User Menu showing the user's avatar and name. When they click the Dropdown, they get access to quick settings like toggles, links, etc.
 3. A mobile app needs a Dropdown for condensed functionality. You can have the Dropdown be "icon only", save room and create a predictable user experience.
 
-Note: Dropdowns are not intended to replace `select` & `option`, though we get into how you **could** treat it as such on the [Using Component Listeners](https://github.com/StroblIndustries/Syiro/wiki/Using-Component-Listeners) page.
+Note: Dropdowns are not intended to replace `select` & `option`, though we get into how you **could** treat it as such on the [Event System](https://github.com/StroblIndustries/Syiro/wiki/Event-System) page.
 
 #### Misc. Information About Dropdowns ####
 
@@ -59,15 +60,17 @@ A List `type: list` is a Syiro Component utilizing `div` to display List Items. 
 
 #### List Items ####
 
-A List Item `type: list-item` is a Syiro Component utilizing `div` to display textual information as well either an image or a [Button](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#buttons) as a nested control.
+A List Item `type: list-item` is a Syiro Component utilizing `div` to display:
+1. Textual information in addition to an image or a [Button](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#buttons) as a nested control.
+2. Any HTML by providing as an (HTML)Element (*rather than an HTML string*).
 
-In the event that there is no nested Button, a List Item can act as a clickable item using Syiro's [Component Listeners](Using-Component-Listeners). In the event that there **is** a nested Button, the ability to add a Component Listener to the List Item is disabled to prevent issues with either Component.
+In the event that there is no nested Button, a List Item can act as a clickable item using Syiro's [Event System](https://github.com/StroblIndustries/Syiro/wiki/Event-System). In the event that there **is** a nested Button, the ability to add a Component Listener to the List Item is disabled to prevent issues with either Component.
 
 ### Players ###
 
 #### Common Functionality ####
 
-Both the Audio Player and Video Player components below allow a menu, which is a List with List Items that you can create and manage to help your users easily share your content alongside other functionality. The Menu isn't a component itself, you simply pass a List during the JavaScript generation of the Component, which we get into in the Managing Components document.
+Both the Audio Player and Video Player components below allow a menu, which is a List with List Items that you can create and manage to help your users easily share your content alongside other functionality. The Menu isn't a component itself, you simply pass a List Component during the JavaScript generation of the Component, which we get into in the Managing Components document.
 
 #### Player Control ####
 
@@ -85,6 +88,6 @@ The Video Player `type: video-player` is a Syiro Component utilizing `div` to  a
 
 ### Searchbox ###
 
-A Searchbox `type: searchbox`is a Syiro Component utilizing `input` to provide an easily definable (or generated) input mechanism that is recognized as search functionality, as it sets the `background-image` to a search icon.
+A Searchbox `type: searchbox`is a Syiro Component utilizing `input` to provide an easily definable (or generated) input mechanism that is recognized as search functionality, as it sets the `background-image` to a search icon. The Searchbox Component also supports an "Intelligent Suggestions" capability, offering the capability to provide automatic suggestions, which can be dynamic results or preseeded results.
 
-Feel free to refer to the [Component Listeners](https://github.com/StroblIndustries/Syiro/wiki/Using-Component-Listeners) page on add a Component Listener to track the input value of the Searchbox.
+Feel free to refer to the [Event System](https://github.com/StroblIndustries/Syiro/wiki/Event-System) page on add a Component Listener to track the input value of the Searchbox.
