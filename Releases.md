@@ -13,7 +13,8 @@
  * Inconsistencies in the time updating.
 * Introduced
 * Tweaked generator code for Buttons.
-*
+
+
 #### Devel ####
 
 The ```devel``` release is the same as the stable release.
