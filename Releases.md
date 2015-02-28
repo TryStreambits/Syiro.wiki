@@ -17,24 +17,28 @@
 
 #### Devel ####
 
-The ```devel``` release is the same as the stable release.
+#### 1.2.0-rc1 ####
+**Released on February 28th, 2015**
+
+* Greatly improved the theming engine of Syiro by enabling Components and inner Component content to contrast the theme colors defined in `core.less`. The Syiro Player Controls now have an independent theming color variable so it is not required to use the primary or secondary colors. This will enable more flexibility in how the Players can look in the future.
+* We are now utilizing fontcustom to create a Syiro font pack. This enables us to dynamically change the color of the icons and eliminates the complexity of changing SVG content. Our builds will ship with the font configuration and SVG files in the event it is desired that they be changed.
+* There has been improvements made to the Syiro Players to better support live-streaming. Our player will now appropriately change its UI based on whether we are watching live content or non-live content. For live content, the time label will change to a clean Live label and the input slider will only be shown when changing volume. Alongside those UI changes, we now enable you to skip `canPlayType()` checks so you can utilize dash.js and other libraries if necessary, which provide implementations that do not rely on browser engine support to ensure playback of content like MPEG-DASH.
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
 
-
-#### 1.2.0-rc1 ####
-**Planned for February 27th, 2015**
-
-* Implement Button Group Component.
-* Implement UX improvements and tweaks for when the user is livestreaming content in the Audio Player and Video Player Components.
-* Adding new animations like Pulse (changes border / box shadowing gradually).
-
 #### 1.2.0-rc2 ####
 **Planned for March 13th, 2015**
 
+* Adding new animations like Pulse (changes border / box shadowing gradually).
+* Implement Button Group Component.
+
+#### 1.2.0 ####
+**Planned for March 20th, 2015**
+
 * Migrate to Typescript 1.4, making use of union types and type aliases.
+* Simply argument type checking.
 
 ### Past Releases ###
 
