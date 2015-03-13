@@ -17,30 +17,46 @@
 
 #### Devel ####
 
-#### 1.2.0-rc1 ####
-**Released on February 28th, 2015**
+#### 1.2.0-rc2 ####
 
-* Greatly improved the theming engine of Syiro by enabling Components and inner Component content to contrast the theme colors defined in `core.less`. The Syiro Player Controls now have an independent theming color variable so it is not required to use the primary or secondary colors. This will enable more flexibility in how the Players can look in the future.
-* We are now utilizing fontcustom to create a Syiro font pack. This enables us to dynamically change the color of the icons and eliminates the complexity of changing SVG content. Our builds will ship with the font configuration and SVG files in the event it is desired that they be changed.
-* There has been improvements made to the Syiro Players to better support live-streaming. Our player will now appropriately change its UI based on whether we are watching live content or non-live content. For live content, the time label will change to a clean Live label and the input slider will only be shown when changing volume. Alongside those UI changes, we now enable you to skip `canPlayType()` checks so you can utilize dash.js and other libraries if necessary, which provide implementations that do not rely on browser engine support to ensure playback of content like MPEG-DASH.
+**Released on March 13th, 2015.**
+
+* Introduction of Buttongroup Components and a Pulse animation.
+* LESS
+ * Buttongroup styling
+ * Pulse Animation
+ * internalColorContainer code (refer to TypeScript section)
+ * Disabled text highlighting in Components.
+ * Dropped unnecessary font declaration and mix-width / max-width requirements for Lists.
+* TypeScript
+ * Introduction of Buttongroup component code, enabling the toggling of buttons in a Buttongroup, display which one is the active button.
+ * Introduced capability of determining the set Background Color, Primary Color, and Secondary Color defined from syiro.less, compiled to syiro.css, and available to us by utilized getComputedStyle() and temporarily creating a faux internalColorContainer to obtain the colors from the styling.
+ * Updated alternativeInit plugin to reflect existing functionality and restore compatibility with browsers that do not support MutationObserver.
+ * Applied fixes for rendering Dropdowns and setting the position of Lists.
+ * Fixed orientationchange support
+ * Re-implemented touch support by introducing operating system checking for devices that fail to support Touch Events API. The OS can be seen with syiro.device.FetchOperatingSystem() as well as using the variable syiro.device.OperatingSystem.
+ * On the Player side of things, you can now force show the live UX by adding live-ux property as true. The player time/volume slider color will now abide by the styling from your Syiro spreadsheet file. Reorganized Event system Handler function code to prevent some unnecessary code execution, where the code execution could have been essentially thrown out if ignoreClick was set to true.
+
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.2.0-rc2 ####
-**Planned for March 13th, 2015**
-
-* Adding new animations like Pulse (changes border / box shadowing gradually).
-* Implement Button Group Component.
-
 #### 1.2.0 ####
 **Planned for March 20th, 2015**
 
 * Migrate to Typescript 1.4, making use of union types and type aliases.
-* Simply argument type checking.
+* Simplify argument type checking.
 
 ### Past Releases ###
+
+#### 1.2.0-rc1 ####
+
+**Released on February 28th, 2015**
+
+* Greatly improved the theming engine of Syiro by enabling Components and inner Component content to contrast the theme colors defined in `core.less`. The Syiro Player Controls now have an independent theming color variable so it is not required to use the primary or secondary colors. This will enable more flexibility in how the Players can look in the future.
+* We are now utilizing fontcustom to create a Syiro font pack. This enables us to dynamically change the color of the icons and eliminates the complexity of changing SVG content. Our builds will ship with the font configuration and SVG files in the event it is desired that they be changed.
+* There has been improvements made to the Syiro Players to better support live-streaming. Our player will now appropriately change its UI based on whether we are watching live content or non-live content. For live content, the time label will change to a clean Live label and the input slider will only be shown when changing volume. Alongside those UI changes, we now enable you to skip `canPlayType()` checks so you can utilize dash.js and other libraries if necessary, which provide implementations that do not rely on browser engine support to ensure playback of content like MPEG-DASH.
 
 #### 1.1.0-rc2 ####
 **Released on January 30th, 2015.**
