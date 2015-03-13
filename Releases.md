@@ -47,7 +47,9 @@ These planned releases and details of such releases are subject to change.
 **Planned for March 20th, 2015**
 
 * Migrate to Typescript 1.4, making use of union types and type aliases.
-* Simplify argument type checking.
+* Simplify argument type checking and any performance improvements.
+* Tweak Player code to not render a Player Control in the event we are on iOS (with an iPhone, using Safari). This is due to the fact Safari forces the video to render fullscreen with Safari's controls, therefore rendering our own will just confuse the user.
+* Improve Scaling system by enabling fill to be required to abide by ratio setting and strictly opt-in orientationchange scaling of content.
 
 ### Past Releases ###
 
