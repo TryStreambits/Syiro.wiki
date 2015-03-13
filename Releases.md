@@ -35,7 +35,8 @@
  * Applied fixes for rendering Dropdowns and setting the position of Lists.
  * Fixed orientationchange support
  * Re-implemented touch support by introducing operating system checking for devices that fail to support Touch Events API. The OS can be seen with syiro.device.FetchOperatingSystem() as well as using the variable syiro.device.OperatingSystem.
- * On the Player side of things, you can now force show the live UX by adding live-ux property as true. The player time/volume slider color will now abide by the styling from your Syiro spreadsheet file. Reorganized Event system Handler function code to prevent some unnecessary code execution, where the code execution could have been essentially thrown out if ignoreClick was set to true.
+ * On the Player side of things, you can now force show the live UX by adding live-ux property as true. The player time/volume slider color will now abide by the styling from your Syiro spreadsheet file.
+ * Reorganized Event system Handler function code to prevent some unnecessary code execution, where the code execution could have been essentially thrown out if ignoreClick was set to true.
 
 
 ### Planned Releases ###
