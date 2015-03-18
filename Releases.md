@@ -44,7 +44,7 @@
 These planned releases and details of such releases are subject to change.
 
 #### 1.2.0 ####
-**Planned for March 20th, 2015**
+**Planned for March 27th, 2015**
 
 * Migrate to Typescript 1.4, making use of union types and type aliases.
 * Simplify argument type checking and any performance improvements.
