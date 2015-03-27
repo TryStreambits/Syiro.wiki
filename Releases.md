@@ -2,20 +2,58 @@
 
 #### Stable ####
 
-#### 1.1.0 ####
+#### 1.2.0 ####
+**Released on March 27th, 2015**
 
-**Released on February 13th, 2015.**
-
-* Began implementation aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
-* Minor fixes to known issues in the Audio Player and Video Player Components, such as:
- * Issues on mobile with moving the slider
- * If the player hasn't been started before, changing the slider value won't do anything.
- * Inconsistencies in the time updating.
-* Introduced
-* Tweaked generator code for Buttons.
-
+* Migrated to Typescript 1.4, making use of union types and type aliases.
+* Simplified argument type checking and any performance improvements.
+* Tweaked Player code to not render a Player Control in the event we are on iOS (with an iPhone, using Safari). This is due to the fact Safari forces the video to render fullscreen with Safari's controls, therefore rendering our own will just confuse the user.
+* Improved Scaling system by enabling fill to be required to abide by ratio setting and strictly opt-in orientationchange scaling of content.
+* Changed List Item Component functions to ensure inner Content setting has consistent child Element removal behavior (such as removing image when setting Label and there already being a Control)
+* Footer Component `AddLink()` and `RemoveLink()` improvements. You can now add an Element instead of just an `Object<linkPropertiesInterface>`.
+* Compiler improvements, it will now output LESS errors in the event there are some.
 
 #### Devel ####
+
+1.2.0 is both the current stable and devel release.
+
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.3.0-rc1 ####
+
+**Planned for April 10th, 2015.**
+
+* Improvements to "icon-only" Elements and refinements of associated LESS.
+* Refine Render code.
+* Modifications to `syiro.generator.ElementCreator()` to allow HTML content, sanitizing the code to reduce changes of `<script>` injection. Utilize this change to reduce complexity of Component generator code.
+* Modifications to Syiro LESS to make it more modular and break it into "themes" (with a default theme) in preparation for broader Syiro "native styling" (like implementing "Material Design" theme).
+* Modification of Searchbox Component Generation to re-introduce Searchbox icon, which was dropped when we switched to the new icon font-based system.
+
+#### 1.3.0-rc2 ####
+
+**Planned for April 24th, 2015.**
+
+* Audio Player UX improvements
+* Implement "shared" code for Header and Footer Components to extend the API options for both.
+* Tweaks to `syiro.component.FetchComponentObject()`.
+
+#### 1.3.0 ####
+
+**Planned for May 8th, 2015.**
+
+* Modify all TypeScript necessary to ensure variable dimension handling, no longer assuming a fixed set of dimensions since the theme can be changed.
+* Introduce Material Design theme, providing a `syiro.css` which provides the default Syiro theming, as well as a `syiro-materialdesign.css` which will provide the same core CSS as in `syiro.min.css` but with the Material Design theming.
+
+#### 1.4.0-rc1 ####
+
+**Planned for May 22nd, 2015.**
+
+* Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
+
+### Past Releases ###
 
 #### 1.2.0-rc2 ####
 
@@ -38,21 +76,6 @@
  * On the Player side of things, you can now force show the live UX by adding live-ux property as true. The player time/volume slider color will now abide by the styling from your Syiro spreadsheet file.
  * Reorganized Event system Handler function code to prevent some unnecessary code execution, where the code execution could have been essentially thrown out if ignoreClick was set to true.
 
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.2.0 ####
-**Planned for March 27th, 2015**
-
-* Migrate to Typescript 1.4, making use of union types and type aliases.
-* Simplify argument type checking and any performance improvements.
-* Tweak Player code to not render a Player Control in the event we are on iOS (with an iPhone, using Safari). This is due to the fact Safari forces the video to render fullscreen with Safari's controls, therefore rendering our own will just confuse the user.
-* Improve Scaling system by enabling fill to be required to abide by ratio setting and strictly opt-in orientationchange scaling of content.
-
-### Past Releases ###
-
 #### 1.2.0-rc1 ####
 
 **Released on February 28th, 2015**
@@ -60,6 +83,18 @@ These planned releases and details of such releases are subject to change.
 * Greatly improved the theming engine of Syiro by enabling Components and inner Component content to contrast the theme colors defined in `core.less`. The Syiro Player Controls now have an independent theming color variable so it is not required to use the primary or secondary colors. This will enable more flexibility in how the Players can look in the future.
 * We are now utilizing fontcustom to create a Syiro font pack. This enables us to dynamically change the color of the icons and eliminates the complexity of changing SVG content. Our builds will ship with the font configuration and SVG files in the event it is desired that they be changed.
 * There has been improvements made to the Syiro Players to better support live-streaming. Our player will now appropriately change its UI based on whether we are watching live content or non-live content. For live content, the time label will change to a clean Live label and the input slider will only be shown when changing volume. Alongside those UI changes, we now enable you to skip `canPlayType()` checks so you can utilize dash.js and other libraries if necessary, which provide implementations that do not rely on browser engine support to ensure playback of content like MPEG-DASH.
+
+#### 1.1.0 ####
+
+**Released on February 13th, 2015.**
+
+* Began implementation aria accessibility into Components, making it easier for individuals with disabilities to use Syiro Components.
+* Minor fixes to known issues in the Audio Player and Video Player Components, such as:
+ * Issues on mobile with moving the slider
+ * If the player hasn't been started before, changing the slider value won't do anything.
+ * Inconsistencies in the time updating.
+* Introduced
+* Tweaked generator code for Buttons.
 
 #### 1.1.0-rc2 ####
 **Released on January 30th, 2015.**

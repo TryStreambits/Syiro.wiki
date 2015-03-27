@@ -2,6 +2,18 @@ When you initialize Syiro, we get information about the user's device / browser 
 
 ```Note: Assume each variable returns a boolean value unless specified otherwise.```
 
+### Device Details ###
+
+- ```syiro.device.OperatingSystem```: This variable is set to the device's operating system based on the browser's userAgent. As the userAgent can be spoofed, this should be treated with only a certain level of reliability. Below are the operating systems we will report (for *unknown* we report "Other"):
+ - Android
+ - iOS
+ - Linux
+ - OS X
+ - Sailfish
+ - Ubuntu Touch
+ - Windows Phone
+ - Windows
+
 ### Screen Details ###
 
 We provide multiple variables relating to the device's screen.
@@ -17,7 +29,7 @@ If ```syiro.device.IsHD``` is set to **true**, then ```syiro.device.IsHD``` will
 **Orientation:**
 
  - `screen.device.Orientation`: This is set to "portrait" or "landscape" based on the orientation of the device. We get this information via one of two way:
-  - If the device supports Screen Orientation API, we will utilize it and orientation changing events to get the 
+  - If the device supports Screen Orientation API, we will utilize it and orientation changing events to get the
 orientation of the device. If the device does not support Screen Orientation API, we get the information by comparing the screen.width and screen.height.
   - Known Issue: Fails to update properly for Sailfish OS's Browser. This is a [reported issue](https://together.jolla.com/question/74701/browser-does-not-change-screen-data-on-device-orientation-change/).
 - `screen.device.OrientationObject` : This variable is defined as Object in which we are listening to orientation change events. If the device supports Screen Orientation API, this will be `screen`. If the device does not support Screen Orientation API, this Object will be `window`.

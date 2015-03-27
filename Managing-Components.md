@@ -58,9 +58,8 @@ var searchboxComponent = syiro.FetchComponentObject(searchboxElementInDOM);
 
 In this example, you have an existing Searchbox Component Element in the DOM (that has already been defined in the past) and you're needing the Component Object of that Element (*not particularly useful outside the core Syiro code, but the functionality is available if you need it*).
 
-```
-Note regarding returned Component Object "type": If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
-```
+
+Note: Regarding returned Component Object "type": If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
 
 #### Fetching Component Elements ####
 
@@ -80,6 +79,13 @@ var searchboxElement = syiro.Fetch(searchboxComponentObject);
 
 #### Components ####
 
+```
+interface linkPropertiesInterface typeof Object {
+    link : string;
+    title : string;
+}
+```
+
 ##### Header #####
 
 [Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#header)
@@ -96,10 +102,7 @@ var headerComponentObject = syiro.header.Generate(
     {
         "logo" : "logo.png"
         "items" : [
-            {
-                "link" : "https://stroblindustries.com",
-                "content" : "Strobl Industries"
-            },
+            Object<linkPropertiesInterface>,
             dropdownComponentObject,
             searchboxComponentObject
         ]
@@ -112,7 +115,7 @@ var headerComponentObject = syiro.header.Generate(
 ``` HTML
 <header data-syiro-component="header">
     <img data-syiro-minor-component="logo" src="logo.png" />
-    <a href="https://stroblindustries.com">Strobl Industries</a>
+    <a href="https://stroblindustries.com" title="Strobl Industries">Strobl Industries</a>
     <!-- The Dropdown Component -->
     <!-- The Searchbox Component -->
 </header>
@@ -127,31 +130,18 @@ var headerComponentObject = syiro.header.Generate(
 Options | Type
 --------- | --------
 content | `string`
-items | `Array<linkPropertiesInterface>`
-
-```
-interface linkPropertiesInterface typeof Object {
-    link : string;
-    title : string;
-}
-```
+items | `Array` (Object or Element)
 
 ``` JS
 var footerComponentObject = syiro.footer.Generate(
     {
         "content" : "Copyright or Disclaimer Stuff",
         "items" : [
-            {
-                "link" : "link",
-                "content" : "Somewhere"
-            }
+            Object<linkPropertiesInterface>,
+            linkElement
         ]
     }
 );
-```
-
-```
-Note: For the footer, we only allow links to be provided.
 ```
 
 ###### Syntactically Defined ######
@@ -211,7 +201,7 @@ In the first example, we are generating a Button with a label. In the second exa
 
 Options | Type
 ------ | ------
-type | `string` (should be "basic")
+type | `string` (should be "toggle")
 default | `boolean` (defaults to false state)
 
 ``` JS
@@ -227,6 +217,35 @@ var toggleButtonComponentObject = syiro.button.Generate(
 ``` HTML
 <div data-syiro-component="button" data-syiro-component-type="toggle">
     <div data-syiro-minor-component="buttonToggle"></div>
+</div>
+```
+
+##### Buttongroup #####
+
+[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#buttongroup)
+
+###### Dynamically Defined ######
+
+Options | Type
+----- | -----
+items | `Array<Object>`
+active | `number` (defaults to null)
+
+``` JS
+var buttonGroupComponentObject = syiro.buttongroup.Generate(
+    "items" : [ pregeneratedButtonComponentObject, { "content" : "Button", "type" : "basic"}]
+    "active" : 2
+);
+```
+
+In the example above, we generate a Buttongroup that contains a pre-generated Button Component as well as an Object containing properties so we may generate a second Button Component. We then set the default active item to the second item, which will be indicated on the Buttongroup.
+
+###### Syntactically Defined ######
+
+``` HTML
+<div data-syiro-component="buttongroup">
+    <div data-syiro-component="button" data-syiro-component-type="basic">Option 1</div>
+    <div data-syiro-component="button" data-syiro-component-type="basic">Option 2</div>
 </div>
 ```
 
@@ -366,7 +385,7 @@ In the third example, we are adding arbitrary html by passing an HTMLElement. We
     Grid Mode
 </div>
 <div data-syiro-component="list-item">
-    <b>Look, any HTML!</b
+    <b>Look, any HTML!</b>
 </div>
 ```
 
@@ -377,6 +396,16 @@ Note: We only show the dynamically defined Audio Player and Video Player Compone
 ###### Audio Player ######
 
 [Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#audio-player)
+
+Option | Type
+----- | -----
+art | `string` (cover art)
+title | `string` (Song Name)
+artist | `string`
+album | `string`
+menu | `Object` (List Component Object)
+sources | `Array<String>` or `string`
+UsingExternalLibrary | `boolean` (defaults to false)
 
 **Dynamically Defined**
 
@@ -397,6 +426,14 @@ var audioComponentObject = syiro.audioplayer.Generate(
 
 [Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#video-player)
 
+Option | Type
+----- | -----
+art | `string` (video poster)
+menu | `Object` (List Component Object)
+sources | `Array<String>` or `string`
+ForceLiveUX | `boolean` (defaults to false)
+UsingExternalLibrary | `boolean` (defaults to false)
+
 **Dynamically Defined**
 
 ``` JS
@@ -408,6 +445,29 @@ var videoComponentObject = syiro.videoplayer.Generate(
     }
 )
 ```
+
+**Scaling the Video Player**
+
+Alongside the options provided above, we provide additional options for setting the Video Player dimensions as well as scaling it.
+
+Option | Type
+------ | -----
+height | `number`
+width | `number`
+ratio | `Array<number>`
+fill | `Array<number>`
+
+1. If height and width are defined, we will set the Video Player to not change its dimensions compared to its parent element, nor during orientation change.
+2. If ratio is defined alongside the height/width properties, we will ensure that during scaling, the Video Player maintains the ratios you set.
+3. If fill is defined, it will fill the entire height and width of its parent element.
+
+Note: Both ratio and fill are an `Array` length of 2, where the first item in the index is `vertical` and the second is `horizontal`. Example below:
+
+```
+Ratio: [1, 1.77]
+```
+
+In the above example, we set the vertical ratio to `1`, meaning the vertical height will go unchanged. We set the horizontal ratio to `1.77`, meaning for every `n` number of pixels, defined in the vertical ratio, we will equate that to `1.77` horizontal pixels. In the example above, that means for every `1` vertical pixel, we are using `1.77` horizontal pixels.
 
 ##### Searchbox #####
 
@@ -446,11 +506,11 @@ list-item-handler | `function`
 ``` JS
 var searchboxComponentObject = syiro.searchbox.Generate(
     {
-	"icon" : "optional_icon", /* Optional Icon to replace default Search icon */
-	"content" : "Search here...", /* Placeholder text as "content" */
-	"suggestions" : true, /* Set to true to enable Intelligent Suggestions */
-	"preseed" : ["hello", "world"], /* Preseeded Intelligent Suggestions Strings */
-	"list-item-handler" : function(){} /* Function that is provided to the List Item content when clicked by the user after being shown during the Intelligent Suggestions result */
+        "icon" : "optional_icon", /* Optional Icon to replace default Search icon */
+        "content" : "Search here...", /* Placeholder text as "content" */
+        "suggestions" : true, /* Set to true to enable Intelligent Suggestions */
+        "preseed" : ["hello", "world"], /* Preseeded Intelligent Suggestions Strings */
+        "list-item-handler" : function(){} /* Function that is provided to the List Item content when clicked by the user after being shown during the Intelligent Suggestions result */
     }
 );
 ```
@@ -485,7 +545,7 @@ In the second example, we provide a function as the `handler` key / val. This fu
 
 #### Adding ####
 
-You can add a Syiro Component to another by using **syiro.Add()** or **syiro.component.Add()** with the first variable being the boolean value of **if you want to append or not** (false will prepend, true will append), second variable being parent Component and the third variable being the child Component.
+You can add a Syiro Component or an Element to a Syiro Component by using **syiro.Add()** or **syiro.component.Add()** with the first variable being the boolean value of **if you want to append or not** (false will prepend, true will append), second variable being a Syiro Component and the third variable being another Component or Element.
 
 Example:
 
