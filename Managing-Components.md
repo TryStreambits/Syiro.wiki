@@ -1,3 +1,9 @@
+### Initialization ###
+
+You will need to call `syiro.Init()` before interacting with Components or using the APIs of said Components.
+
+`syiro.Init()` will do some initial variable definition, call `syiro.device.Init()`, set up a MutationObserver for DOM watching or call the `alternativeInit.min.js` plugin in the event MutationObserver is not supported.
+
 ### Definitions ###
 
 **Dynamically Defined Component**: A dynamically defined Component is a Component that is generated using Syiro's generator functionality, which can be called via ```syiro.x.Generate()```.
