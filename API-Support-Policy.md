@@ -13,13 +13,14 @@ Chrome (Including Android) | 30+ | Yes
 Firefox | 30+ | Yes
 GNOME Web | Web in Gnome 3.14+ | Yes
 Internet Explorer (Including Windows Phone)| 11+ | No
-Opera | 20+ | Yes
+Opera | 20+ | No
 Safari (Including iOS) | 5.1+ | No
 Sailfish OS Browser | Sailfish 1.0+ | Yes
+Vivaldi | 1.0.138.4 | Yes
 
-**Note regarding Internet Explorer:**
+**Note regarding IE 10 and below, Android below 4.4, etc:**
 
-We recognize that there is a vast segment of end users that are not capable of upgrading to a newer version of Internet Explorer (`11 or greater`), such as those using Windows Phone. We have an officially supported plugin to enable Syiro to work on those devices. This plugin is merely an alternative init system (not a polyfill) as `11` was the first version to support MutationObserver. You can get the plugin [here](https://github.com/StroblIndustries/Syiro/blob/master/src/typescript/plugins/alternativeInit.min.js).
+We recognize that there is a vast segment of end users that are not capable of upgrading to newer browsers or operating systems. We have an officially supported plugin to enable Syiro to work on those devices. This plugin is merely an alternative init system (not a polyfill) as `11` was the first version to support MutationObserver. You can get the plugin [here](https://github.com/StroblIndustries/Syiro/blob/master/src/typescript/plugins/alternativeInit.min.js) that enables most of the Syiro functionality (not all due lack of browser / OS support of certain features).
 
 ---
 
