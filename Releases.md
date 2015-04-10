@@ -15,22 +15,20 @@
 
 #### Devel ####
 
-1.2.0 is both the current stable and devel release.
-
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
 #### 1.3.0-rc1 ####
 
-**Planned for April 10th, 2015.**
+**Released on April 10th, 2015.**
 
-* Improvements to "icon-only" Elements and refinements of associated LESS.
+* Improvements to "icon-only" Dropdown rendering.
 * Refine Render code.
 * Modifications to `syiro.generator.ElementCreator()` to allow HTML content, sanitizing the code to reduce changes of `<script>` injection. Utilize this change to reduce complexity of Component generator code.
 * Modifications to Syiro LESS to make it more modular and break it into "themes" (with a default theme) in preparation for broader Syiro "native styling" (like implementing "Material Design" theme).
 * Modification of Searchbox Component Generation to re-introduce Searchbox icon, which was dropped when we switched to the new icon font-based system.
+* Fixes to Buttongroup Component rendering on mobile
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
 
 #### 1.3.0-rc2 ####
 
