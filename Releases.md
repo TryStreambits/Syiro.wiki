@@ -15,28 +15,19 @@
 
 #### Devel ####
 
-#### 1.3.0-rc1 ####
+#### 1.3.0-rc2 ####
 
-**Released on April 10th, 2015.**
+**Released April 23th, 2015.**
 
-* Improvements to "icon-only" Dropdown rendering.
-* Refine Render code.
-* Modifications to `syiro.generator.ElementCreator()` to allow HTML content, sanitizing the code to reduce changes of `<script>` injection. Utilize this change to reduce complexity of Component generator code.
-* Modifications to Syiro LESS to make it more modular and break it into "themes" (with a default theme) in preparation for broader Syiro "native styling" (like implementing "Material Design" theme).
-* Modification of Searchbox Component Generation to re-introduce Searchbox icon, which was dropped when we switched to the new icon font-based system.
-* Fixes to Buttongroup Component rendering on mobile
+* Audio Player UX improvements. It no longer looks awful. Album art acts as a background for the Audio Player, creating a more pleasant experience. The Audio Player can also be "minified", though we won't be documenting that until 1.3.0.
+* Merged Header and Footer Components into Navbar Component. There is no API breakage, we have implemented meta-functions to ensure calls to Header and Footer functions work as expected. Navbar is at `syiro.navbar`.
+* As a result of this merge, the `AddLink()` and `RemoveLink()` functions previously only available to the Footer are now available to the entirety of the Navbar Component, including "top" positioned Navbar (prevously Header). We have also landed `RemoveLabel()` meta-function, which will remove the label from a "bottom" positioned Navbar. It is the same as called `SetLabel()` with no label text content.
+* Bug fix to `syiro.component.FetchComponentObject()` regarding definition.
+* Refactored LESS as a result of Navbar.
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
-
-#### 1.3.0-rc2 ####
-
-**Planned for April 24th, 2015.**
-
-* Audio Player UX improvements
-* Implement "shared" code for Header and Footer Components to extend the API options for both.
-* Tweaks to `syiro.component.FetchComponentObject()`.
 
 #### 1.3.0 ####
 
@@ -51,7 +42,27 @@ These planned releases and details of such releases are subject to change.
 
 * Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
 
+#### 1.4.0-rc2 ####
+
+**Planned for June 5th, 2015.**
+
+* Land Swipe gestures (for the Sidepane Component we'll be introducing, Toggle Button, etc.).
+* Introduce Sidepane Component.
+
+#### 1.4.0-rc3 ####
+
 ### Past Releases ###
+
+#### 1.3.0-rc1 ####
+
+**Released on April 10th, 2015.**
+
+* Improvements to "icon-only" Dropdown rendering.
+* Refine Render code.
+* Modifications to `syiro.generator.ElementCreator()` to allow HTML content, sanitizing the code to reduce changes of `<script>` injection. Utilize this change to reduce complexity of Component generator code.
+* Modifications to Syiro LESS to make it more modular and break it into "themes" (with a default theme) in preparation for broader Syiro "native styling" (like implementing "Material Design" theme).
+* Modification of Searchbox Component Generation to re-introduce Searchbox icon, which was dropped when we switched to the new icon font-based system.
+* Fixes to Buttongroup Component rendering on mobile
 
 #### 1.2.0-rc2 ####
 
