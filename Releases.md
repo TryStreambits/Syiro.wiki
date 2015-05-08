@@ -2,20 +2,56 @@
 
 #### Stable ####
 
-#### 1.2.0 ####
-**Released on March 27th, 2015**
+#### 1.3.0 ####
 
-* Migrated to Typescript 1.4, making use of union types and type aliases.
-* Simplified argument type checking and any performance improvements.
-* Tweaked Player code to not render a Player Control in the event we are on iOS (with an iPhone, using Safari). This is due to the fact Safari forces the video to render fullscreen with Safari's controls, therefore rendering our own will just confuse the user.
-* Improved Scaling system by enabling fill to be required to abide by ratio setting and strictly opt-in orientationchange scaling of content.
-* Changed List Item Component functions to ensure inner Content setting has consistent child Element removal behavior (such as removing image when setting Label and there already being a Control)
-* Footer Component `AddLink()` and `RemoveLink()` improvements. You can now add an Element instead of just an `Object<linkPropertiesInterface>`.
-* Compiler improvements, it will now output LESS errors in the event there are some.
+**Released on May 8th, 2015.**
+
+* Bug fixes, includes those for older versions of Android and the stock AOSP browser.
+ * Touch events will work on older version of AOSP browser.
+ * Sailfish should no longer report itself as Linux.
+  * MP3 should now properly play for older versions of AOSP browser.
+* Implemented Material Design theme.
+ * As a result of implementing Material Design, there has been significant improvements to the core Syiro theme as well as the default theme. New Toggle Button Component design as been implemented, major refactoring has occurred.
+* In part thanks to us making things more flexible in LESS, the Player scaling is much more reliable, especially in fullscreen mode.
 
 #### Devel ####
 
-#### 1.3.0-rc2 ####
+Devel release is currently the same as devel release.
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.3.1 ####
+
+**Planned for May 15th, 2015.**
+
+* Finally do round of API deprecation and meta-function removal.
+* Ensure alternativeInit is updated.
+* Planned move of `ElementCreator` to `utilities`.
+* Rewrite dynamicTest to actually act like an actual app rather than..well a test page.
+* Rewrite compiler to no longer do sha1sum checking. Instead implement optional argument to specify exactly what should be compiled (`less` or `typescript`) with default being both.
+ * Compiler will also automatically do Material Design buildings.
+
+#### 1.4.0-rc1 ####
+
+**Planned for May 22nd, 2015.**
+
+* Land Swipe gestures (for the Sidepane Component we'll be introducing, Navbar, Toggle Button, etc.).
+* Introduce Sidepane Component.
+ * While implementing Sidepane Component, ensure Material Design Sidepane design is implemented
+
+#### 1.4.0-rc2 ####
+
+**Planned for June 5th, 2015.**
+
+* Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
+
+#### 1.4.0-rc3 ####
+
+* Probably something really awesome. We'll update as things progress.
+
+### Past Releases ###
 
 **Released April 23th, 2015.**
 
@@ -24,34 +60,6 @@
 * As a result of this merge, the `AddLink()` and `RemoveLink()` functions previously only available to the Footer are now available to the entirety of the Navbar Component, including "top" positioned Navbar (prevously Header). We have also landed `RemoveLabel()` meta-function, which will remove the label from a "bottom" positioned Navbar. It is the same as called `SetLabel()` with no label text content.
 * Bug fix to `syiro.component.FetchComponentObject()` regarding definition.
 * Refactored LESS as a result of Navbar.
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.3.0 ####
-
-**Planned for May 8th, 2015.**
-
-* Modify all TypeScript necessary to ensure variable dimension handling, no longer assuming a fixed set of dimensions since the theme can be changed.
-* Introduce Material Design theme, providing a `syiro.css` which provides the default Syiro theming, as well as a `syiro-materialdesign.css` which will provide the same core CSS as in `syiro.min.css` but with the Material Design theming.
-
-#### 1.4.0-rc1 ####
-
-**Planned for May 22nd, 2015.**
-
-* Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
-
-#### 1.4.0-rc2 ####
-
-**Planned for June 5th, 2015.**
-
-* Land Swipe gestures (for the Sidepane Component we'll be introducing, Toggle Button, etc.).
-* Introduce Sidepane Component.
-
-#### 1.4.0-rc3 ####
-
-### Past Releases ###
 
 #### 1.3.0-rc1 ####
 
@@ -63,6 +71,17 @@ These planned releases and details of such releases are subject to change.
 * Modifications to Syiro LESS to make it more modular and break it into "themes" (with a default theme) in preparation for broader Syiro "native styling" (like implementing "Material Design" theme).
 * Modification of Searchbox Component Generation to re-introduce Searchbox icon, which was dropped when we switched to the new icon font-based system.
 * Fixes to Buttongroup Component rendering on mobile
+
+#### 1.2.0 ####
+**Released on March 27th, 2015**
+
+* Migrated to Typescript 1.4, making use of union types and type aliases.
+* Simplified argument type checking and any performance improvements.
+* Tweaked Player code to not render a Player Control in the event we are on iOS (with an iPhone, using Safari). This is due to the fact Safari forces the video to render fullscreen with Safari's controls, therefore rendering our own will just confuse the user.
+* Improved Scaling system by enabling fill to be required to abide by ratio setting and strictly opt-in orientationchange scaling of content.
+* Changed List Item Component functions to ensure inner Content setting has consistent child Element removal behavior (such as removing image when setting Label and there already being a Control)
+* Footer Component `AddLink()` and `RemoveLink()` improvements. You can now add an Element instead of just an `Object<linkPropertiesInterface>`.
+* Compiler improvements, it will now output LESS errors in the event there are some.
 
 #### 1.2.0-rc2 ####
 
