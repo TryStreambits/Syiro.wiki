@@ -53,6 +53,8 @@ These planned releases and details of such releases are subject to change.
 
 ### Past Releases ###
 
+#### 1.3.0-rc2 ####
+
 **Released April 23th, 2015.**
 
 * Audio Player UX improvements. It no longer looks awful. Album art acts as a background for the Audio Player, creating a more pleasant experience. The Audio Player can also be "minified", though we won't be documenting that until 1.3.0.
