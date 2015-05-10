@@ -16,7 +16,7 @@
 
 #### Devel ####
 
-Devel release is currently the same as devel release.
+Devel release is currently the same as stable release.
 
 ### Planned Releases ###
 
