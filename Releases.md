@@ -24,7 +24,7 @@ These planned releases and details of such releases are subject to change.
 
 #### 1.3.1 ####
 
-**Planned for May 15th, 2015.**
+**Planned for May 16th, 2015.**
 
 * Finally do round of API deprecation and meta-function removal.
 * Ensure alternativeInit is updated.
