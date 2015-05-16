@@ -2,17 +2,20 @@
 
 #### Stable ####
 
-#### 1.3.0 ####
+#### 1.3.1 ####
 
-**Released on May 8th, 2015.**
+**Released on May 16th, 2015.**
 
-* Bug fixes, includes those for older versions of Android and the stock AOSP browser.
- * Touch events will work on older version of AOSP browser.
- * Sailfish should no longer report itself as Linux.
-  * MP3 should now properly play for older versions of AOSP browser.
-* Implemented Material Design theme.
- * As a result of implementing Material Design, there has been significant improvements to the core Syiro theme as well as the default theme. New Toggle Button Component design as been implemented, major refactoring has occurred.
-* In part thanks to us making things more flexible in LESS, the Player scaling is much more reliable, especially in fullscreen mode.
+* Deprecated backwards-compatibility APIs.
+* Updated alternativeInit plugin.
+* Moved ElementCreator to `utilities` module.
+* Rewrote aspects of compiler so sha1sum checking no longer occurs. Instead implemented optional argument to specify exactly what should be compiled (`less` or `typescript`) with default being both. The compiler also now does Material Design CSS building automatically.
+* Animations can now be applied to Elements, not just Syiro Components.
+* Brand new dynamicTest page!
+
+Known Issues:
+
+* Gecko-based browsers (like Sailfish OS and Firefox) do not correctly render the Video Poster. This will be resolved in 1.4-rc1.
 
 #### Devel ####
 
@@ -22,21 +25,11 @@ Devel release is currently the same as stable release.
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.3.1 ####
-
-**Planned for May 16th, 2015.**
-
-* Finally do round of API deprecation and meta-function removal.
-* Ensure alternativeInit is updated.
-* Planned move of `ElementCreator` to `utilities`.
-* Rewrite dynamicTest to actually act like an actual app rather than..well a test page.
-* Rewrite compiler to no longer do sha1sum checking. Instead implement optional argument to specify exactly what should be compiled (`less` or `typescript`) with default being both.
- * Compiler will also automatically do Material Design buildings.
-
 #### 1.4.0-rc1 ####
 
-**Planned for May 22nd, 2015.**
+**Planned for May 23rd, 2015.**
 
+* Fix Gecko-based browser issue regarding Video Player Component that occurred in `1.3.1`.
 * Land Swipe gestures (for the Sidepane Component we'll be introducing, Navbar, Toggle Button, etc.).
 * Introduce Sidepane Component.
  * While implementing Sidepane Component, ensure Material Design Sidepane design is implemented
@@ -52,6 +45,18 @@ These planned releases and details of such releases are subject to change.
 * Probably something really awesome. We'll update as things progress.
 
 ### Past Releases ###
+
+#### 1.3.0 ####
+
+**Released on May 8th, 2015.**
+
+* Bug fixes, includes those for older versions of Android and the stock AOSP browser.
+ * Touch events will work on older version of AOSP browser.
+ * Sailfish should no longer report itself as Linux.
+  * MP3 should now properly play for older versions of AOSP browser.
+* Implemented Material Design theme.
+ * As a result of implementing Material Design, there has been significant improvements to the core Syiro theme as well as the default theme. New Toggle Button Component design as been implemented, major refactoring has occurred.
+* In part thanks to us making things more flexible in LESS, the Player scaling is much more reliable, especially in fullscreen mode.
 
 #### 1.3.0-rc2 ####
 
