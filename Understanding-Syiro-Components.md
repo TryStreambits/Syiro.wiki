@@ -49,7 +49,7 @@ To summarize, it really is up to you to decide when to use syntactically defined
 
 Component Objects are literal Javascript [Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) that carry with it information regarding a Component, such as it's ID (which we use as the identifier when fetching the Component from syiro.components.componentData) and its "type".
 
-Component Objects are returned when [creating a Component](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#creation) as well as [defining](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#defining) a syntactically defined Component and is necessary and/or recommending in the majority of Syiro functions.
+Component Objects are returned when [creating a Component](https://github.com/StroblIndustries/Syiro/wiki/Managing-Components#creation) as well as [defining](https://github.com/StroblIndustries/Syiro/wiki/Managing-Components#defining-and-fetching) a syntactically defined Component and is necessary and/or recommending in the majority of Syiro functions.
 
 Structure:
 ``` JSON
