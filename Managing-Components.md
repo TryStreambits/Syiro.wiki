@@ -92,7 +92,7 @@ var searchboxElement = syiro.Fetch(searchboxComponentObject);
 
 Options | Type
 ------ | ------
-type | `string``(should be "basic")
+type | `string` (should be "basic")
 icon |` string`
 content | `string`
 
@@ -343,7 +343,7 @@ interface linkPropertiesInterface typeof Object {
 ```
 
 ``` JS
-var headerComponentObject = syiro.header.Generate(
+var navbarComponentObject = syiro.navbar.Generate(
     {
         "fixed" : true,
         "position" : "bottom",
