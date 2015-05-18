@@ -1,19 +1,19 @@
 ### What is a Syiro Component? ###
 
-A Syiro Component is a UI element that is directly functional or facilitates functionality via nested Components. Syiro Components leverage HTML5 capabilities and attributes rather than creating "custom elements" like [other frameworks do](https://www.polymer-project.org/platform/custom-elements.html), allowing for broader compatibility with mobile and desktop web browsers and compliance with the W3C.
+A Syiro Component is a UI element that is directly functional or facilitates functionality via nested Components. Syiro Components leverage HTML5 capabilities and attributes, allowing for broader compatibility with mobile and desktop web browsers and compliance with the W3C.
 
 ### How do I define a Syiro Component? ###
 
 A Syiro Component can be defined both statically as well as being generated dynamically. Statically defined Components simply utilize HTML tags and data-* attributes. An example can be found below:
 
 ``` HTML
-<header data-syiro-component="header">
+<div data-syiro-component="navbar" data-syiro-component-type="top">
     <img data-syiro-minor-component="logo" src="yourCompanyLogo.png" />
     <input data-syiro-component="searchbox" />
 </header>
 ```
 
-Above, we showcase how to easily define a Syiro header Component, an inner logo, as well as
+Above, we showcase how to easily define a Syiro Navbar Component, an inner logo, as well as
 a Searchbox Component, which is simply an input tag with the `data-syiro-component` set to `searchbox`.
 
 As you may notice, `data-syiro-component` is the standard way of defining a Component and
@@ -28,7 +28,7 @@ most inner Components of less significance (like the logo) are defined as `data-
 
 ##### Cons #####
 
-1. You still need to use [syiro.Define()](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#defining) on syntactically defined Components such as [Dropdowns](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#dropdowns), [Buttons](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#buttons), sometimes [List Items](), and [Searchbox](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#searchbox). Worth noting that upon syiro.Define(), [Dropdowns](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#dropdowns) will automatically "drop down".
+1. You still need to use [syiro.FetchComponentObject()](https://github.com/StroblIndustries/Syiro/wiki/Managing-Components#fetching-component-object) on syntactically defined Components such as [Dropdowns](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#dropdowns), [Buttons](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#buttons), sometimes [List Items](), and [Searchbox](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#searchbox). Worth noting that upon syiro.FetchComponentObject(), [Dropdowns](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#dropdowns) will automatically "drop down".
 
 #### Pros / Cons of dynamically defining Components ####
 
@@ -49,12 +49,12 @@ To summarize, it really is up to you to decide when to use syntactically defined
 
 Component Objects are literal Javascript [Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object) that carry with it information regarding a Component, such as it's ID (which we use as the identifier when fetching the Component from syiro.components.componentData) and its "type".
 
-Component Objects are returned when [creating a Component](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#creation) as well as [defining](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#defining) a syntactically defined Component and is necessary is the majority of Syiro functions.
+Component Objects are returned when [creating a Component](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#creation) as well as [defining](https://github.com/StroblIndustries/Syiro/wiki/Managing-Syiro-Components#defining) a syntactically defined Component and is necessary and/or recommending in the majority of Syiro functions.
 
 Structure:
 ``` JSON
 {
-    "id" : "header1",
-    "type" : "header"
+    "id" : "navbar1",
+    "type" : "navbar"
 }
 ```

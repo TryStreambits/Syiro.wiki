@@ -1,21 +1,5 @@
 Note: When stating `type: x`, it should be expected that `x` is the value of the `type` key in a [Component Object](https://github.com/StroblIndustries/Syiro/wiki/Understanding-Syiro-Components#component-objects) as well as the Element value of `data-syiro-component` attribute. It is also worth noting that details on generating the Components listed below can be found on the [Managing Components](https://github.com/StroblIndustries/Syiro/wiki/Managing-Components) page.
 
-### Header ###
-
-A Header `type: header` is a Syiro Component that utilizes the HTML5 `header` tag to display branding information (a.k.a logo), links, [Dropdowns](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#dropdowns), and a [Searchbox](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#searchbox).
-
-The Header dynamically scales based on the resolution of the display. Resolutions of 1280 in width and below (typically accompanied by 1024 and below) use a shorter Header (60px compared to 80px) to maximize screen real estate for actual Content. All Components within the Header dynamically scale as well.
-
-#### Header Logo ####
-
-A Header Logo is a minor Component `data-syiro-minor-component: logo` that utilizes the obvious `img` tag to display a logo on the left side of the Header. The Header Logo scales to be approximately 20px less than the Header height and a non-strict width.
-
-### Footer ###
-
-A Footer `type: footer` is a Syiro Component that utilizes the HTML5 `footer` tag to display "disclaimer information" (like copyright information) as well as links (to information such as a Privacy Policy).
-
-The Footer also dynamically scales based on the resolution of the display in the exact same fashion as the Header.
-
 ### Buttons ###
 
 A Button `type: button` is a Syiro Component utilizing `div` to obviously do whatever the heck you want the button to do.
@@ -70,6 +54,12 @@ A List Item `type: list-item` is a Syiro Component used to display:
 
 In the event that there is no nested Button, a List Item can act as a clickable item using Syiro's [Event System](https://github.com/StroblIndustries/Syiro/wiki/Event-System). In the event that there **is** a nested Button, the ability to add a Component Listener to the List Item is disabled to prevent issues with either Component.
 
+### Navbar ###
+
+A Navbar `type: navbar` is, as the name implies, a navigation bar. Syiro Navbars replace previous `Header` and `Footer` Syiro Components (prior to 1.3.0). They are synonymous with toolbars and can act in the same fashion, you can define a position (top or bottom) for a Navbar, thus acting as either a top toolbar or bottom toolbar (*useful on mobile UXs*).
+
+The Navbar gives you the options of defining a logo, links, Dropdowns, and a Searchbox. Future releases will support icon-only buttons.
+
 ### Players ###
 
 #### Common Functionality ####
@@ -96,7 +86,7 @@ The Video Player `type: video-player` is a Syiro Component used for the obvious 
 
 Notes:
 
-1. On iOS for iPhones, we will not render video player controls nor the typical Video Player functionality due to limitations imposed by Safari. It will render a `video` Element inside our container, you can still use the majority of Syiro Player functions to manipulate the Video Player.
+1. On iOS for iPhones, we will not render video player controls nor the typical Video Player functionality due to limitations imposed by Safari. It will render a `video` Element inside our container and you can still use the majority of Syiro Player functions to manipulate the Video Player.
 2. On iOS for iPads, we will render the Video Player normally, however not display the volume button since Apple limits Safari's `HTMLMediaElement.volume` property to read-only and requires the use of the hardware button.
 
 ### Searchbox ###

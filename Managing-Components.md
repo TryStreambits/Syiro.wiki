@@ -2,7 +2,7 @@
 
 You will need to call `syiro.Init()` before interacting with Components or using the APIs of said Components.
 
-`syiro.Init()` will do some initial variable definition, call `syiro.device.Init()`, set up a MutationObserver for DOM watching or call the `alternativeInit.min.js` plugin in the event MutationObserver is not supported.
+`syiro.Init()` will do some initial variable definition, call `syiro.device.Detect()`, set up a MutationObserver for DOM watching or call the `alternativeInit.min.js` plugin in the event MutationObserver is not supported.
 
 ### Definitions ###
 
@@ -26,25 +26,25 @@ type | `string` (Optional)
 element | `Element`
 selector | `string` (*Only applies if element is not defined*)
 
-Example: We synatically create a Header and it looks something like this:
+Example: We synatically create a Navbar and it looks something like this:
 
 ```HTML
-<header data-syiro-component="header"></header>
+<div data-syiro-component="navbar"></header>
 ```
 
 In order to get a Component Object, you'd do something like this:
 
 ```JS
-var headerComponent = syiro.FetchComponentObject("header", 'header');
+var navbarComponentObject = syiro.FetchComponentObject("navbar", 'div[data-syiro-component="navbar"]');
 ```
 
 Now, this isn't problematic when you only have one of a particular type of a Component, but you need to be more granular if you have something like multiple Dropdowns on a single page.
 
 ```JS
-var secondDropdownComponent = syiro.FetchComponentObject("dropdown", 'div[data-syiro-component="header"]:nth-of-type(2)');
+var secondDropdownComponent = syiro.FetchComponentObject("dropdown", 'div[data-syiro-component="dropdown"]:nth-of-type(2)');
 ```
 
-That will provide a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Header" and such, but we really recommend you just dynamically create Syiro Components to help with more complex pages.
+That will provide a Component Object specific to the **second** Dropdown on the page. You can of course get more granular by stating "hey, look for the third component within the Navbar" and such, but we really recommend you just dynamically create Syiro Components to help with more complex pages.
 
 ```JS
 var searchboxComponent = syiro.FetchComponentObject("searchbox", searchboxElementInDOM);
@@ -63,7 +63,6 @@ var searchboxComponent = syiro.FetchComponentObject(searchboxElementInDOM);
 ```
 
 In this example, you have an existing Searchbox Component Element in the DOM (that has already been defined in the past) and you're needing the Component Object of that Element (*not particularly useful outside the core Syiro code, but the functionality is available if you need it*).
-
 
 Note: Regarding returned Component Object "type": If the Element has a Syiro Component type defined, we will use that as the Component Object type, otherwise we will use the Element's tagName.
 
@@ -84,80 +83,6 @@ var searchboxElement = syiro.Fetch(searchboxComponentObject);
 ### Creation ###
 
 #### Components ####
-
-```
-interface linkPropertiesInterface typeof Object {
-    link : string;
-    title : string;
-}
-```
-
-##### Header #####
-
-[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#header)
-
-###### Dynamically Defined ######
-
-Options | Type
---------- | --------
-logo | `string`
-items | `Array<Object>`
-
-``` JS
-var headerComponentObject = syiro.header.Generate(
-    {
-        "logo" : "logo.png"
-        "items" : [
-            Object<linkPropertiesInterface>,
-            dropdownComponentObject,
-            searchboxComponentObject
-        ]
-    }
-);
-```
-
-###### Syntactically Defined ######
-
-``` HTML
-<header data-syiro-component="header">
-    <img data-syiro-minor-component="logo" src="logo.png" />
-    <a href="https://stroblindustries.com" title="Strobl Industries">Strobl Industries</a>
-    <!-- The Dropdown Component -->
-    <!-- The Searchbox Component -->
-</header>
-```
-
-##### Footer #####
-
-[Component Index Reference](https://github.com/StroblIndustries/Syiro/wiki/Component-Index#footer)
-
-###### Dynamically Defined ######
-
-Options | Type
---------- | --------
-content | `string`
-items | `Array` (Object or Element)
-
-``` JS
-var footerComponentObject = syiro.footer.Generate(
-    {
-        "content" : "Copyright or Disclaimer Stuff",
-        "items" : [
-            Object<linkPropertiesInterface>,
-            linkElement
-        ]
-    }
-);
-```
-
-###### Syntactically Defined ######
-
-``` HTML
-<footer data-syiro-component="footer">
-    <label>Disclaimer Stuff</label>
-    <a href="link">Somewhere</a>
-</footer>
-```
 
 ##### Basic Button #####
 
@@ -395,6 +320,55 @@ In the third example, we are adding arbitrary html by passing an HTMLElement. We
 </div>
 ```
 
+##### Navbar #####
+
+[Component Index Reference](https.//github.com/StroblIndustries/Syiro/wiki/Component-Index#navbar)
+
+**General Options**
+
+Option | Type
+----- | -----
+items | `Array<Object>`
+position | `string` ("top" or "bottom")
+fixed | `boolean` (default is `false`)
+
+1. `items` provided must either be `Syiro Component Objects` (specifically `Dropdowns` or `Searchbox`) or a `linkPropertiesInterface`.
+2. `position` defines whether this Navbar is at the top or bottom of the page, however both are fairly meaningless currently as we do not currently move the Navbar to the appropriate locations in the DOM automatically. `position` matters only when you use the `fixed` boolean currently.
+3. `fixed` boolean will set the CSS `position` to `fixed` and depending on the `position`, it will either float at the top or bottom of page.
+```
+interface linkPropertiesInterface typeof Object {
+    link : string;
+    title : string;
+}
+```
+
+``` JS
+var headerComponentObject = syiro.header.Generate(
+    {
+        "fixed" : true,
+        "position" : "bottom",
+        "items" : [ Object<linkPropertiesInterface>, Object<linkPropertiesInterface> ]
+    }
+);
+```
+
+###### Syntactically Defined ######
+
+``` HTML
+<div data-syiro-component="navbar" data-syiro-component-type="bottom" data-syiro-position="fixed">
+    <a href="http://stroblindustries.com" title="Strobl Industries">Strobl Industries</a>
+    <a href="http://syiro.com" title="Syiro">Syiro</a>
+</div>
+```
+
+**If "Top" Navbar**
+
+Option | Type
+----- | -----
+logo | `string`
+
+If the `position` is set to `top`, you will be able to provide Syiro Component Objects in the `items` array (specifically `Dropdown` and `Searchbox` Components) and those will render accordingly. You will also be able to provide a URL (as a `string`) with the `logo` key and it will be rendered at the beginning (left edge) of the Navbar.
+
 ##### Players #####
 
 Note: We only show the dynamically defined Audio Player and Video Player Components due to the end complexity of the syntax.
@@ -483,15 +457,13 @@ In the above example, we set the vertical ratio to `1`, meaning the vertical hei
 
 Options | Type
 ------- | -------
-icon | `string`
 content | `string`
 
 
 ``` JS
 var searchboxComponentObject = syiro.searchbox.Generate(
     {
-        "icon" : "optional_icon", /* Optional Icon to replace default Searchbox icon */
-        "content" : "Search here..." /* Placeholder text as "content" */
+        "content" : "Search here..."
     }
 );
 ```
@@ -512,7 +484,6 @@ list-item-handler | `function`
 ``` JS
 var searchboxComponentObject = syiro.searchbox.Generate(
     {
-        "icon" : "optional_icon", /* Optional Icon to replace default Search icon */
         "content" : "Search here...", /* Placeholder text as "content" */
         "suggestions" : true, /* Set to true to enable Intelligent Suggestions */
         "preseed" : ["hello", "world"], /* Preseeded Intelligent Suggestions Strings */
@@ -524,7 +495,6 @@ var searchboxComponentObject = syiro.searchbox.Generate(
 ```JS
 var searchboxComponentObject = syiro.searchbox.Generate(
     {
-        "icon" : "optional_icon", /* Optional Icon to replace default Search icon */
         "content" : "Search here...", /* Placeholder text as "content" */
         "suggestions" : true, /* Set to true to enable Intelligent Suggestions */
         "handler" : function(){}, /* If you want to dynamically generate results, set the handler key and we will pass the Searchbox input */
@@ -542,7 +512,9 @@ In the second example, we provide a function as the `handler` key / val. This fu
 ###### Syntactically Defined ######
 
 ``` HTML
-<input data-syiro-component="searchbox" placeholder="Search here..." />
+<div data-syiro-component="searchbox">
+        <input  placeholder="Search here..." />
+</div>
 ```
 
 ---
@@ -551,13 +523,19 @@ In the second example, we provide a function as the `handler` key / val. This fu
 
 #### Adding ####
 
-You can add a Syiro Component or an Element to a Syiro Component by using **syiro.Add()** or **syiro.component.Add()** with the first variable being the boolean value of **if you want to append or not** (false will prepend, true will append), second variable being a Syiro Component and the third variable being another Component or Element.
+You can add a Syiro Component or an Element to a Syiro Component by using **syiro.Add()** or **syiro.component.Add()**.
+
+Options | Type
+------- | -------
+append | `boolean`
+parentComponent | `Object`
+child | `Element` or `Object`
 
 Example:
 
 ``` JS
-/* Append the Searchbox to the Header */
-syiro.Add(true, headerComponentObject, searchboxComponentObject);
+/* Append the Searchbox to the Navbar */
+syiro.Add(true, navbarComponentObject, searchboxComponentObject);
 ```
 
 #### Removing ####
