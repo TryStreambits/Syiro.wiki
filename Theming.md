@@ -12,62 +12,29 @@ We are going to be merely skirting the surface of what you're able to do with [L
 
 #### Colors ####
 
-Colors make all the difference during theming. What good is a web framework if every use of it across the web makes everything look the same? With Syiro, colors are easily changeable in the [core.less]() file, which we provide a segment of below.
+Colors make all the difference during theming. What good is a web framework if every use of it across the web makes everything look the same? With Syiro, colors are easily changeable in the core.less file, which we provide a segment of below.
 
 ``` LESS
-@syiroWhite: #fafafa;
-@syiroGrey: #f6f6f6;
+@syiroBackground: #fafafa;
 @syiroPrimaryColor: #0099ff;
 @syiroSecondaryColor: #333333;
-@syiroBorderColor: #cccccc;
+@syiroPlayerControlColor : @syiroSecondaryColor;
 ```
-
-```@syiroWhite``` can be found in:
- - header.less
- - dropdown.less
- - button.less
- - players.less
-
-```@syiroGrey``` can be found in:
-- header.less
-- footer.less
-- dropdown.less
-- list.less
-- players.less
-
-```@syiroPrimaryColor``` is your primary color and is the cyan in the default theme. It can be found in:
-- button.less
-- dropdown.less
-- list.less
-- players.less
-
-```@syiroSecondaryColor``` is the secondary color, typically found as the font coloring. It can be found in:
-- footer.less
-- button.less
-- dropdown.less
-- players.less
-- searchbox.less
-
-```@syiroBorderColor``` is the border color, usually used for the Searchbox, division between the Dropdown Label and Dropdown's Internal List, etc. It can be found in:
-- header.less
-- button.less
-- list.less
-- searchbox.less
 
 #### Fonts ####
 
-We use the [Source Sans Pro font](https://www.google.com/fonts/specimen/Source+Sans+Pro), with the fallback to [Droid Sans](https://www.google.com/fonts/specimen/Droid+Sans). However, as the Source Sans Pro font file is [freely distributable](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL) (and therefore packaged with Syiro), it should never have to fallback to Droid Sans or other fonts.
+We use the [Fira Sans font](https://www.google.com/fonts/specimen/Fira+Sans), with the fallback to [Droid Sans](https://www.google.com/fonts/specimen/Droid+Sans). However, as the necessary font file is [freely distributable](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL) and therefore packaged with Syiro, it should never have to fallback to Droid Sans or other fonts.
 
-If you don't like Source Sans Pro or simply want to change it to something else to fit your platform experience, change the following sections in core.less:
+If you don't like Fira or simply want to change it to something else to fit your platform experience, change the following sections in core.less:
 
 ``` LESS
 // #region Required Fonts
 
 @font-face {
-    font-family: 'Source Sans Pro';
-    font-style: normal;
-    font-weight: 400;
-    src: local('Source Sans Pro'), local('SourceSansPro-Regular'), local('SourceSansPro'), url(fonts/ssp.woff) format('woff');
+	font-family: 'Fira Sans';
+	font-style: normal;
+	font-weight: 400;
+	src: local('Fira Sans'), local('fira'), local('Fira'), url(fonts/fira.woff) format('woff');
 }
 
 // #endregion
@@ -78,8 +45,12 @@ You also need to change our selector section in core.less that sets the font acr
 ``` LESS
 // #region Multi-component font utilization
 
-*[data-syiro-component]{
-    font-family: 'Source Sans Pro', 'Droid Sans', 'Segoe UI', Calibri, sans-serif !important;
+&, &[data-syiro-component] > input {
+	font-family: 'Fira Sans', 'Droid Sans', 'Segoe UI', Calibri, sans-serif !important;
+	font-smoothing: antialiased; // Ensure font-smoothing
+	-moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 }
 
 // #endregion
@@ -87,11 +58,17 @@ You also need to change our selector section in core.less that sets the font acr
 
 #### Compiling ####
 
-When you change the content of the Syiro LESS files, you need to run the LESS' compiler, like the following command, in order to create a new ```syiro.css```:
+When you change the content of the Syiro LESS files, you need to run the compiler found in ` build` folder from the parent Syiro directory. You'll need to be running a Linux-based system with the following installed via [NPM](https://www.npmjs.com) (preferrably globally): `less`, `less-plugin-clean-css` , and `less-plugin-glob`. 
 
 ``` Bash
-lessc --no-js --no-color --no-ie-compat --clean-css src/less/syiro.less build/syiro.css
+$ build/compiler less
 ```
+
+---
+
+### Material Design ###
+
+We have been working on ensuring Syiro feels at home on any platform. As a result of work done to make it feel at home on Android, we have released a `syiro-materialdesign.css` file, which is already available in the downloadable builds of Syiro. You only need the `syiro-materialdesign.css` file in order to make your app feel at home on Android.
 
 ---
 
@@ -107,21 +84,18 @@ value | string or Boolean FALSE
 
 Example #1:
 ``` JS
-/* . . . */
 syiro.CSS(searchboxComponentObject, "color", "red"); // Sets color to red
 syiro.CSS(document.querySelector("input:first-of-type"), "color", "red"); // Finds the first Element (input) and sets the color to red
 ```
 
 Example #2:
 ``` JS
-/* . . . */
 syiro.CSS(searchboxComponentObject, "color", "white"); // Changes color to white
 syiro.CSS(searchboxComponentObject, "background-color", "green"); // Changes background-color to green while maintaining the font-color you just set before.
 ```
 
 Example #3:
 ``` JS
-/* . . . */
 // Removes the color styling from the Component.
 syiro.CSS(searchboxComponentObject, "color", false);
 ```
