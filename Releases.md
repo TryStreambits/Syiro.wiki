@@ -40,7 +40,7 @@ These planned releases and details of such releases are subject to change.
 
 * Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
 
-#### 1.4.0-rc3 ####
+#### 1.4.0 ####
 
 * Probably something really awesome. We'll update as things progress.
 
