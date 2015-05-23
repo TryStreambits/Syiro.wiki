@@ -27,7 +27,7 @@ These planned releases and details of such releases are subject to change.
 
 #### 1.4.0-rc1 ####
 
-**Planned for May 23rd, 2015.**
+**Planned for May 29th, 2015.**
 
 * Fix Gecko-based browser issue regarding Video Player Component that occurred in `1.3.1`.
 * Land Swipe gestures (for the Sidepane Component we'll be introducing, Navbar, Toggle Button, etc.).
@@ -36,7 +36,7 @@ These planned releases and details of such releases are subject to change.
 
 #### 1.4.0-rc2 ####
 
-**Planned for June 5th, 2015.**
+**Planned for June 12th, 2015.**
 
 * Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
 
