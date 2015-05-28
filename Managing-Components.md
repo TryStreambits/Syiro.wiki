@@ -419,8 +419,8 @@ UsingExternalLibrary | `boolean` (defaults to false)
 ``` JS
 var videoComponentObject = syiro.videoplayer.Generate(
     {
-        "art" : "poster.png"
-        "menu" : OurMenuListComponentObject ,
+        "art" : "poster.png",
+        "menu" : OurMenuListComponentObject,
         "sources" : [ "our.mp4", "our.ogv", "our.webm", "our.mov" ]
     }
 )
