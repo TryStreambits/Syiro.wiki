@@ -58,7 +58,7 @@ You also need to change our selector section in core.less that sets the font acr
 
 #### Compiling ####
 
-When you change the content of the Syiro LESS files, you need to run the compiler found in ` build` folder from the parent Syiro directory. You'll need to be running a Linux-based system with the following installed via [NPM](https://www.npmjs.com) (preferrably globally): `less`, `less-plugin-clean-css` , and `less-plugin-glob`. 
+When you change the content of the Syiro LESS files, you need to run the compiler found in ` build` folder from the parent Syiro directory. You'll need to be running a Linux-based system with the following installed via [NPM](https://www.npmjs.com) (preferrably [globally](https://docs.npmjs.com/getting-started/installing-npm-packages-globally)): `less`, `less-plugin-clean-css` , and `less-plugin-glob`. 
 
 ``` Bash
 $ build/compiler less
