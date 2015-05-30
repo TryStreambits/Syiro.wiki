@@ -15,30 +15,39 @@
 
 Known Issues:
 
-* Gecko-based browsers (like Sailfish OS and Firefox) do not correctly render the Video Poster. This will be resolved in 1.4-rc1.
+* Gecko-based browsers (like Sailfish OS and Firefox) do not correctly render the Video Poster. This is resolved in 1.4-rc1.
 
 #### Devel ####
 
-Devel release is currently the same as stable release.
+#### 1.4.0-rc1 ####
+
+**Released on May 30th, 2015.**
+
+* Fixed Gecko-based browser issue regarding Video Player Component that occurred in `1.3.1`.
+* Land Swipe gestures for Sidepane Component.
+* Introduce Sidepane Component.
+
+Known Issues:
+
+* May not render well with Material Design. Material Design implementation will be done in 1.4.0-rc2.
+* Drag event for Sidepane is not very responsive. This will be resolved in 1.4.0-rc2.
+* Sidepane Events do not work with Windows Phone yet.
+* Sidepane Edge is difficult to grab and may lead to annoyances on iOS and Sailfish OS.
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.4.0-rc1 ####
-
-**Planned for May 29th, 2015.**
-
-* Fix Gecko-based browser issue regarding Video Player Component that occurred in `1.3.1`.
-* Land Swipe gestures (for the Sidepane Component we'll be introducing, Navbar, Toggle Button, etc.).
-* Introduce Sidepane Component.
- * While implementing Sidepane Component, ensure Material Design Sidepane design is implemented
-
 #### 1.4.0-rc2 ####
 
-**Planned for June 12th, 2015.**
+**Planned for June 13th, 2015.**
 
 * Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
+* Fix performance issues regarding drag event for Sidepane.
+* Fix edge annoyances with iOS and Sailfish OS.
+* Clean up Event code.
+* Refine Material Design support.
+* Update alternativeInit to reflect Sidepane introduction.
 
 #### 1.4.0 ####
 
