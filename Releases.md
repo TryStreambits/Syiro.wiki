@@ -51,7 +51,11 @@ These planned releases and details of such releases are subject to change.
 
 #### 1.4.0 ####
 
-* Probably something really awesome. We'll update as things progress.
+**Planned for June 27th, 2015.**
+
+* Dialogs
+* Refactor Init system, breaking it out into `syiro.init` module to clean up `syiro.Init()` function, move alternativeInit code back into main `syiro.Init()` function (read that as: **alternativeInit will no longer be needed.**)
+* Review existing API set for functions that have `false` be provided to remove content and change it to an empty string `""`, making it uniform across the entire API set.
 
 ### Past Releases ###
 
