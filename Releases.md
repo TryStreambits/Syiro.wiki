@@ -42,12 +42,12 @@ These planned releases and details of such releases are subject to change.
 
 **Planned for June 13th, 2015.**
 
+* Essentially redo the Animation system, including some of the LESS.
 * Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
 * Fix performance issues regarding drag event for Sidepane.
 * Fix edge annoyances with iOS and Sailfish OS.
 * Clean up Event code.
 * Refine Material Design support.
-* Update alternativeInit to reflect Sidepane introduction.
 
 #### 1.4.0 ####
 
