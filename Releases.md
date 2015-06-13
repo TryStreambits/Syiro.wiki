@@ -19,6 +19,57 @@ Known Issues:
 
 #### Devel ####
 
+#### 1.4.0-rc2 ####
+
+**Released on June 13th, 2015.**
+
+**UX:**
+
+* iOS Theming
+ * Primarily font refinement and Toggle Button UX.
+* Improved Default Theme - Toggle Button Component UX.
+* Refined Material Design support.
+
+**Animations:**
+
+* Partial rewrite of the Animation System.
+* Cleanup of Slide and Pulse animations.
+* Moved to using transitionend / WebkitTransitionEnd support where supported.
+* Fixes to FadeIn / FadeOut
+
+**Sidepane:**
+
+* Butter smooth Sidepane gesturing, which works for mouse and touch.
+ * Fixed issue where it was difficult to grab the Sidepane Edge.
+ * Exception being Firefox. Gecko engine just doesn't seem capable yet of smooth CSS3 transformations.
+
+**Other:**
+
+* Event System refinements.
+ * Including the deprecation of two-argument support in `syiro.events.Remove()` to drastically simplify codebase and match realistic usecase of the function.
+* Dynamic Syiro Main Page component width setting based on Syiro theme and resolution.
+* Moved to Typescript 1.5 Beta.
+* General bug fixes.
+
+**Known Issues:**
+
+* Sidepane Dragging does not function on Firefox for Android or Sailfish OS. This is a Firefox issue, not a Syiro one.
+ * Sidepane Dragging in Windows Phone needs to receive special attention.
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.4.0 ####
+
+**Planned for June 27th, 2015.**
+
+* Dialogs
+* Refactor Init system, breaking it out into `syiro.init` module to clean up `syiro.Init()` function, move alternativeInit code back into main `syiro.Init()` function (read that as: **alternativeInit will no longer be needed.**)
+* Review existing API set for functions that have `false` be provided to remove content and change it to an empty string `""`, making it uniform across the entire API set.
+
+### Past Releases ###
+
 #### 1.4.0-rc1 ####
 
 **Released on May 30th, 2015.**
@@ -33,32 +84,6 @@ Known Issues:
 * Drag event for Sidepane is not very responsive. This will be resolved in 1.4.0-rc2.
 * Sidepane Events do not work with Windows Phone yet.
 * Sidepane Edge is difficult to grab and may lead to annoyances on iOS and Sailfish OS.
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.4.0-rc2 ####
-
-**Planned for June 13th, 2015.**
-
-* Essentially redo the Animation system, including some of the LESS.
-* Introduce iOS theme, `syiro-ios.css` which will provide the same core CSS as in `syiro.css` but with the iOS theming.
-* Fix performance issues regarding drag event for Sidepane.
-* Fix edge annoyances with iOS and Sailfish OS.
-* Clean up Event code.
-* Refine Material Design support.
-
-#### 1.4.0 ####
-
-**Planned for June 27th, 2015.**
-
-* Dialogs
-* Refactor Init system, breaking it out into `syiro.init` module to clean up `syiro.Init()` function, move alternativeInit code back into main `syiro.Init()` function (read that as: **alternativeInit will no longer be needed.**)
-* Review existing API set for functions that have `false` be provided to remove content and change it to an empty string `""`, making it uniform across the entire API set.
-
-### Past Releases ###
-
 #### 1.3.0 ####
 
 **Released on May 8th, 2015.**
