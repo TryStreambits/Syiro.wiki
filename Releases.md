@@ -2,22 +2,53 @@
 
 #### Stable ####
 
-#### 1.3.1 ####
+#### 1.4.0 ####
 
-**Released on May 16th, 2015.**
+**Released on June 27th, 2015.**
 
-* Deprecated backwards-compatibility APIs.
-* Updated alternativeInit plugin.
-* Moved ElementCreator to `utilities` module.
-* Rewrote aspects of compiler so sha1sum checking no longer occurs. Instead implemented optional argument to specify exactly what should be compiled (`less` or `typescript`) with default being both. The compiler also now does Material Design CSS building automatically.
-* Animations can now be applied to Elements, not just Syiro Components.
-* Brand new dynamicTest page!
-
-Known Issues:
-
-* Gecko-based browsers (like Sailfish OS and Firefox) do not correctly render the Video Poster. This is resolved in 1.4-rc1.
+- Moved developer tooling to its own repository, [CodeUtils](https://github.com/StroblIndustries/CodeUtils).
+- Implemented Toasts, a way of informing the user on particular actions (like sending an email), as well as an optional way of using that Toast as a "dialog box".
+- Eliminated alternativeInit.min.js, the alternativeInit code has been merged into `syiro.Init()`. The Init code has also been slightly refactored and simplified.
+- Refactored how we render and handle icons.
+- Further simplification of Player code, eliminating redundant functions for Player Buttons.
+- Styling fixes to Dropdown Buttons and their associated Lists.
+- Changed lots of API functions involving setting attributes (like `SetImage`) to ensure you can reliably call them with an empty string rather than wonder if you need to pass a boolean `false` instead.
+ - Also changed `syiro.component.Add`. Alongside the confusing boolean passing you can do, you can now use the **default** method of passing either a string containing `prepend` or `append`. Should make it vastly more clear the intent of the call when reading and writing code.
+- Reduced FadeIn / FadeOut animation times.
+- Improved dynamicTest.
 
 #### Devel ####
+
+Developer release is currently the same as stable release.
+
+### Planned Releases ###
+
+These planned releases and details of such releases are subject to change.
+
+#### 1.5.0-rc1 ####
+
+**Planned for July 10th, 2015.**
+
+- Focus on improved developer tooling via [StroblIndustries/CodeUtils](https://github.com/StroblIndustries/CodeUtils).
+- Simplification of Syiro's positioning system.
+
+#### 1.5.0-rc2 ####
+
+**Planned for July 24th, 2015.**
+
+- Fixes and improved compatibility for:
+ - Epiphany / Gnome Web
+ - Internet Explorer
+- Tweak Events code so specific internal function is reliably triggered before functions added by developers.
+ - Example being `syiro.button.Toggle` not being triggered for `Dropdown` type Button Components before other functions.
+
+#### 1.5.0 ####
+
+**Planned for August 7th, 2015.**
+
+- Simplification of `syiro.player` code.
+
+### Past Releases ###
 
 #### 1.4.0-rc2 ####
 
@@ -55,21 +86,6 @@ Known Issues:
 
 * Sidepane Dragging does not function on Firefox for Android or Sailfish OS. This is a Firefox issue, not a Syiro one.
  * Sidepane Dragging in Windows Phone needs to receive special attention.
-
-### Planned Releases ###
-
-These planned releases and details of such releases are subject to change.
-
-#### 1.4.0 ####
-
-**Planned for June 27th, 2015.**
-
-* Refactor Init system, move alternativeInit code back into main `syiro.Init()` function (read that as: **alternativeInit will no longer be needed.**)
-* Review existing API set for functions that have `false` be provided to remove content and change it to an empty string `""`, making it uniform across the entire API set.
-* Toasts
-
-### Past Releases ###
-
 #### 1.4.0-rc1 ####
 
 **Released on May 30th, 2015.**
@@ -84,6 +100,21 @@ Known Issues:
 * Drag event for Sidepane is not very responsive. This will be resolved in 1.4.0-rc2.
 * Sidepane Events do not work with Windows Phone yet.
 * Sidepane Edge is difficult to grab and may lead to annoyances on iOS and Sailfish OS.
+
+#### 1.3.1 ####
+
+**Released on May 16th, 2015.**
+
+* Deprecated backwards-compatibility APIs.
+* Updated alternativeInit plugin.
+* Moved ElementCreator to `utilities` module.
+* Rewrote aspects of compiler so sha1sum checking no longer occurs. Instead implemented optional argument to specify exactly what should be compiled (`less` or `typescript`) with default being both. The compiler also now does Material Design CSS building automatically.
+* Animations can now be applied to Elements, not just Syiro Components.
+* Brand new dynamicTest page!
+
+Known Issues:
+
+* Gecko-based browsers (like Sailfish OS and Firefox) do not correctly render the Video Poster. This is resolved in 1.4-rc1.
 #### 1.3.0 ####
 
 **Released on May 8th, 2015.**
