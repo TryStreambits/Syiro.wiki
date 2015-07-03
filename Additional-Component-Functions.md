@@ -132,14 +132,14 @@ content | `string`
 
 Note: Only applies to a Navbar that was generated (or synactically defined) with `position` set to `bottom`.
 
-`syiro.footer.SetLabel` - This function allows you to set the "disclaimer content" of a Navbar. If the disclaimer content `label` does not already exist, it will be created automatically. If content is an empty string, the label will be removed.
+`syiro.navbar.SetLabel` - This function allows you to set the "disclaimer content" of a Navbar. If the disclaimer content `label` does not already exist, it will be created automatically. If content is an empty string, the label will be removed.
 
 Arguments (In Order)| Type
 --------------- | ------
 Component | Object
 content | string
 
-`syiro.footer.RemoveLabel` - This function allows you to remove the "disclaimer content" of a Navbar. This is the same as calling `syiro.navbar.SetLabel` with the `text` set to an empty string.
+`syiro.navbar.RemoveLabel` - This function allows you to remove the "disclaimer content" of a Navbar. This is the same as calling `syiro.navbar.SetLabel` with the `text` set to an empty string.
 
 **Note:** This function will be removed in `v1.6`.
 

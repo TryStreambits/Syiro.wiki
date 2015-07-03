@@ -31,6 +31,7 @@ These planned releases and details of such releases are subject to change.
 
 - Focus on improved developer tooling via [StroblIndustries/CodeUtils](https://github.com/StroblIndustries/CodeUtils).
 - Simplification of Syiro's positioning system.
+- `syiro.component.CSS` move to `""` (empty string) removing attribute instead of `false`.
 
 #### 1.5.0-rc2 ####
 
@@ -47,6 +48,25 @@ These planned releases and details of such releases are subject to change.
 **Planned for August 7th, 2015.**
 
 - Simplification of `syiro.player` code.
+
+#### 1.6.0-rc1 ####
+
+**Planned for August 21st, 2015.**
+
+- Deprecate:
+ - `Header` and `Footer`modules.
+ - `syiro.navbar.RemoveLabel`
+ - `syiro.navbar.RemoveLogo`
+
+ #### Sometime in 1.7 cycle ####
+
+- Deprecate:
+ - `Dropdown` module.
+
+#### Sometime in 1.8 cycle ####
+
+- Deprecate:
+ - Backwards compatibility change from `false` to `""` (empty string) in all functions except `syiro.component.CSS`.
 
 ### Past Releases ###
 
