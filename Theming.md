@@ -18,47 +18,25 @@ Colors make all the difference during theming. What good is a web framework if e
 @syiroBackground: #fafafa;
 @syiroPrimaryColor: #0099ff;
 @syiroSecondaryColor: #333333;
+@syiroToastBackground : #f4f4f4;
 @syiroPlayerControlColor : @syiroSecondaryColor;
 ```
 
+In the majority of instances, we will automatically contrast the text or icon color, such as on a Button Component, to ensure readability.
+
 #### Fonts ####
 
-We use the [Fira Sans font](https://www.google.com/fonts/specimen/Fira+Sans), with the fallback to [Droid Sans](https://www.google.com/fonts/specimen/Droid+Sans). However, as the necessary font file is [freely distributable](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL) and therefore packaged with Syiro, it should never have to fallback to Droid Sans or other fonts.
+We use the [Fira Sans font](https://www.google.com/fonts/specimen/Fira+Sans), with the fallback to [Droid Sans](https://www.google.com/fonts/specimen/Droid+Sans) for the Default and Material Design theme. For the iOS theme we use the San Fransisco Display font.
 
-If you don't like Fira or simply want to change it to something else to fit your platform experience, change the following sections in core.less:
+In the case of non-iOS theme,the necessary font file is [freely distributable](http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL) and therefore packaged with Syiro, it should never have to fallback to Droid Sans.
 
-``` LESS
-// #region Required Fonts
-
-@font-face {
-	font-family: 'Fira Sans';
-	font-style: normal;
-	font-weight: 400;
-	src: local('Fira Sans'), local('fira'), local('Fira'), url(fonts/fira.woff) format('woff');
-}
-
-// #endregion
-```
+If you wish to change the font, you may do so in `core.less`.
 
 You also need to change our selector section in core.less that sets the font across multiple Components:
 
-``` LESS
-// #region Multi-component font utilization
-
-&, &[data-syiro-component] > input {
-	font-family: 'Fira Sans', 'Droid Sans', 'Segoe UI', Calibri, sans-serif !important;
-	font-smoothing: antialiased; // Ensure font-smoothing
-	-moz-osx-font-smoothing: grayscale;
-	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
-}
-
-// #endregion
-```
-
 #### Compiling ####
 
-When you change the content of the Syiro LESS files, you need to run the compiler, which can be found in the `bin` folder of our [CodeUtils](https://github.com/StroblIndustries/CodeUtils) repository. You'll need to be running a Linux-based system with the following installed via [NPM](https://www.npmjs.com) (preferrably [globally](https://docs.npmjs.com/getting-started/installing-npm-packages-globally)): `less`, `less-plugin-clean-css` , and `less-plugin-glob`. 
+When you change the content of the Syiro LESS files, you need to run the compiler, which can be found in the `bin` folder of our [CodeUtils](https://github.com/StroblIndustries/CodeUtils) repository. You'll need to be running a Linux-based system with the following installed via [NPM](https://www.npmjs.com) (preferrably [globally](https://docs.npmjs.com/getting-started/installing-npm-packages-globally)): `less`, `less-plugin-clean-css` , and `less-plugin-glob`.
 
 ``` Bash
 $ build/compiler less
@@ -68,19 +46,25 @@ $ build/compiler less
 
 ### Material Design ###
 
-We have been working on ensuring Syiro feels at home on any platform. As a result of work done to make it feel at home on Android, we have released a `syiro-materialdesign.css` file, which is already available in the downloadable builds of Syiro. You only need the `syiro-materialdesign.css` file in order to make your app feel at home on Android.
+We make available a Material Design theme so Syiro feels more at home on Android. We release a `syiro-materialdesign.css` file, which is already available in the downloadable builds of Syiro. You only need the `syiro-materialdesign.css` file in order to make your app feel at home on Android.
+
+---
+
+### iOS Theme ###
+
+We make available an iOS theme so Syiro feels more at home on iOS. We release a `syiro-ios.css` file, which is already available in the downloadable builds of Syiro. You only need the `syiro-ios.css` file in order to make your app feel at home on iOS.
 
 ---
 
 ### Dynamic Theming ###
 
-You can dynamically apply, remove, and modify styling of Syiro Components as well as any arbitrary Element via our JavaScript function, ```syiro.CSS()```. The ```syiro.CSS()``` function accepts the following arguments and applies it to the HTML "style" attribute:
+You can dynamically apply, remove, and modify styling of Syiro Components as well as any arbitrary Element via our JavaScript function, `syiro.CSS()`. The `syiro.CSS()` function accepts the following arguments and applies it to the HTML "style" attribute:
 
 Argument (In Order)| Type
 --------------|-------
-Component | Element or Object
-property | string
-value | string or Boolean FALSE
+component | `Object` or `*Element`
+property | `string`
+value | `string` or `false`
 
 Example #1:
 ``` JS
