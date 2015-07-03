@@ -2,13 +2,13 @@ This document highlights the policy for API support / backwards compatibility fo
 
 ### Browser Support ###
 
-We are committed to supporting a vast range of browsers on a multitude of devices. However, to keep our code "lean and mean", as performant as possible, and leverage modern web technology, that does mean we are more strict with what browsers we support, as we do **not** allow polyfills.
+We are committed to supporting a vast range of browsers on a multitude of devices. However, to keep our code "lean and mean", as performant as possible, and leverage modern web technology, that does mean we are more strict with what browsers we support, as we do **not** allow polyfills. We do however support using other existing technology to compensate for the lack of more modern web technology (best example being that we use `MutationObserver` however fall back to recursively checking `syiro.data.storage` on a window timer for Components that land in DOM.
 
 **Currently known supported browsers:**
 
 Browsers | Version | Regularly Tested
 ---------|--------|------------
-AOSP Browser | Android 4.2+ | Yes
+AOSP Browser | Android 4.4+ | Yes
 Chrome (Including Android) | 30+ | Yes
 Firefox | 30+ | Yes
 GNOME Web | Web in Gnome 3.14+ | No
@@ -21,7 +21,7 @@ Vivaldi | 1.0.138.4 | No
 
 **Note regarding IE 10 and below, Android <4.4 / KitKat, etc:**
 
-We recognize that there is a vast segment of end users that are not capable of upgrading to newer browsers or operating systems. We have an officially supported plugin to enable Syiro to work on those devices. This plugin is merely an alternative init system (not a polyfill) as `11` was the first version to support MutationObserver. You can get the plugin [here](https://github.com/StroblIndustries/Syiro/blob/master/src/typescript/plugins/alternativeInit.min.js) that enables most of the Syiro functionality (not all due lack of browser / OS support of certain features). It is also shipping with provided `stable.tar.gz` and `devel.tar.gz` files.
+We recognize that there is a vast segment of end users that are not capable of upgrading to newer browsers or operating systems. Our init system does support browsers that do not support `MutationObserver`, such as IE `<11`, so the majority of functionality and initialization of Components *should* work. Please note that we will not be introducing polyfills for other missing and/or non-working functionality for these browsers and any bug against those versions will be considered invalid.
 
 ---
 
@@ -31,14 +31,10 @@ Syiro will maintain API backwards compatibility in releases that are:
 2. **Does not** fall into a policy of allowing API breakage every 5th minor release.
 3. **Not** a release candidate.
 
-**Clarification on #2**:
-
-*Updated to reflect 1.3.1 release*.
-
-APIs landed in 1.3.1 are guaranteed to be supported until roughly 1.8, however 1.8.0-rc2 will remove backwards compatibility.
+Functionality Landed In | Open to Deprecation In
+------------ | ------------
+1.3.01 | ~1.7
+1.3.1 | ~1.8
+1.4 | ~1.9
 
 The purpose behind this support policy is to ensure any unnecessary "fat" is trimmed as well as give developers a greater motivation to modify their code (that uses Syiro) on a more regular basis to make sure it stays in line with improvements and changes made to Syiro.
-
-**Clarification on #3**:
-
-Syiro releases will sometimes undergo multiple release candidates before a release. As release candidates are moving targets and APIs are subject to change between release candidates, we typically do not apply any new backwards compatibility in release candidates EXCEPT for the release candidate prior to final release.
