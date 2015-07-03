@@ -33,8 +33,8 @@ Syiro will maintain API backwards compatibility in releases that are:
 
 Functionality Landed In | Open to Deprecation In
 ------------ | ------------
-1.3.01 | ~1.7
-1.3.1 | ~1.8
-1.4 | ~1.9
+1.3.0 | ~1.6
+1.3.1 | ~1.7
+1.4 | ~1.8
 
 The purpose behind this support policy is to ensure any unnecessary "fat" is trimmed as well as give developers a greater motivation to modify their code (that uses Syiro) on a more regular basis to make sure it stays in line with improvements and changes made to Syiro.
