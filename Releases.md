@@ -58,7 +58,7 @@ These planned releases and details of such releases are subject to change.
  - `syiro.navbar.RemoveLabel`
  - `syiro.navbar.RemoveLogo`
 
- #### Sometime in 1.7 cycle ####
+#### Sometime in 1.7 cycle ####
 
 - Deprecate:
  - `Dropdown` module.
