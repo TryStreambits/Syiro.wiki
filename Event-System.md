@@ -7,16 +7,17 @@ Syiro uses a particular set of listeners commonly throughout the code. To both h
 1. `up` and `down` are dynamically generated during `syiro.Init()` depending on whether the device supports touch or not.
 2. `fullscreenchange` is typically not used outside of Syiro's requirements, but it exists if needed and automatically detects vendor-prefixed event strings as well as the standard event string.
 3. `orientationchange` is provided for listening to Orientation changes. We automatically detect vendor-prefixed event strings as well as provide a `window` timer for the rarity of devices that do not support Orientation change event listening. You'll still be able to call `orientationchange` on non-supported devices and it will be abstracted away.
+4. `move` is provided for listening to `touchmove` or `mousemove` (depending on the device).
 
 All these event strings can be found in `syiro.events.eventStrings`, which is an `Object`.
 
 ### Adding Event Listeners ###
 
-Adding an Event Listener is done by calling `syrio.events.Add()` and supports adding Event Listeners to Syiro Components as well as any arbitrary `Element`, `document`, `window` , `screen`, or `document`.
+Adding an Event Listener is done by calling `syrio.events.Add()` and supports adding Event Listeners to Syiro Components as well as any arbitrary `Element`, `document`, `window` , or `screen`.
 
 Argument (In Order)| Type
 ------------- | -------
-listeners (optional for Syiro Components)  | array of strings or string
+listeners | array of strings or string
 Component | Component Object, Element, document, screen, window
 handler | Function
 
@@ -25,14 +26,7 @@ When using this functionality, note that the Component Object or Element is **al
 Example:
 
 ``` JS
-syiro.events.Add(searchboxComponentObject,
-    function(){
-        var searchboxComponentObject = arguments[0];
-        var searchboxInput = arguments[1];
-        console.log(searchboxInput);
-    }
-);
-syiro.events.Add("click", randomElement,
+syiro.events.Add(syiro.events.eventStrings["up"], randomElement,
     function(){
         var randomElement = arguments[0];
         var eventData = arguments[1];
@@ -45,9 +39,14 @@ syiro.events.Add(syiro.events.eventStrings["up"], document.querySelector("button
         console.log("Hello World");
     }
 );
+syiro.events.Add("input", document.querySelector("input"),
+    function(){
+        var inputElement = arguments[0];
+		var newInput = arguments[1];
+        console.log(newInput);
+    }
+);
 ```
-
-Note that on the first adding of Event Listeners, we automatically detect that a Searchbox needs to use the keyup input. If you pass any other Component besides the Searchbox, it will automatically set the listeners to `syiro.events.eventStrings["up"]` unless you've specified otherwise.
 
 #### Removing Event Listeners ####
 
@@ -55,7 +54,7 @@ You can remove the Event Listeners from a Component or Element by calling ```syi
 
 Argument (In Order)| type
 ------------- | --------
-listeners (optional) | String or Array
+listeners | String or Array
 Component | Component Object, Element, document, screen, window
 specificFunction (optional) | Function
 
