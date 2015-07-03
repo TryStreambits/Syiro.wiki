@@ -313,7 +313,7 @@ action | `string` (optional)
 
  ---
 
- ### Utilities ###
+### Utilities ###
 
  We provide some utility functions (commonly used throughout Syiro and branched into own module).
 
