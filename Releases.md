@@ -48,7 +48,8 @@ These planned releases and details of such releases are subject to change.
 **Planned for August 7th, 2015.**
 
 - Simplification of `syiro.player` code.
-
+- Implement some form of performance testing / tracking, begin performance optimizations
+ 
 #### 1.6.0-rc1 ####
 
 **Planned for August 21st, 2015.**
@@ -57,6 +58,7 @@ These planned releases and details of such releases are subject to change.
  - `Header` and `Footer`modules.
  - `syiro.navbar.RemoveLabel`
  - `syiro.navbar.RemoveLogo`
+- Finish performance optimizations that begin in the 1.5 cycle.
 
 #### Sometime in 1.7 cycle ####
 
