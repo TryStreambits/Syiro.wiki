@@ -19,19 +19,26 @@
 
 #### Devel ####
 
-Developer release is currently the same as stable release.
+#### 1.5.0-rc1 ####
 
+**Released on July 10th, 2015.**
+
+- Implemented Bootstrap utility that enables you do easily start developing on / with Syiro, accessible at [StroblIndustries/CodeUtils](https://github.com/StroblIndustries/CodeUtils).
+- Rewrite of core Positioning logic.
+- `syiro.component.CSS` now enables you to pass along an empty string `""` to remove a style attribute.
+ - You can still pass along `false` to remove a style attribute. This will be deprecated around **1.9.0**.
+- Implemented `syiro.device.height` and `syiro.device.width` variables that provide accurate screen dimensions.
+ - Note: An element needs to be inserted into the DOM for it to accurately calculate the height.
+- Simplified `syiro.events.Handler` detection of `input` Elements.
+
+Known Issues:
+
+- `syiro.device.height` and `syiro.device.width` are currently only triggered for browsers that support `MutationObserver`.
+ - This will be resolved in `1.5.0-rc2`.
+ 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
-
-#### 1.5.0-rc1 ####
-
-**Planned for July 10th, 2015.**
-
-- Focus on improved developer tooling via [StroblIndustries/CodeUtils](https://github.com/StroblIndustries/CodeUtils).
-- Simplification of Syiro's positioning system.
-- `syiro.component.CSS` move to `""` (empty string) removing attribute instead of `false`.
 
 #### 1.5.0-rc2 ####
 
@@ -49,7 +56,7 @@ These planned releases and details of such releases are subject to change.
 
 - Simplification of `syiro.player` code.
 - Implement some form of performance testing / tracking, begin performance optimizations
- 
+
 #### 1.6.0-rc1 ####
 
 **Planned for August 21st, 2015.**
