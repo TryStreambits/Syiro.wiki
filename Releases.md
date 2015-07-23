@@ -57,9 +57,11 @@ These planned releases and details of such releases are subject to change.
 - Simplification of `syiro.player` code.
 - Implement some form of performance testing / tracking, begin performance optimizations
 
+-- [Planned 4 week hiatus to improve developer experience. Read Here](http://stroblindustries.com/index.html#syiro-1-6-schedule-change] --
+
 #### 1.6.0-rc1 ####
 
-**Planned for August 21st, 2015.**
+**Planned for September 21st, 2015.**
 
 - Deprecate:
  - `Header` and `Footer`modules.
