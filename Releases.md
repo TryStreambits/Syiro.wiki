@@ -57,7 +57,7 @@ These planned releases and details of such releases are subject to change.
 - Simplification of `syiro.player` code.
 - Implement some form of performance testing / tracking, begin performance optimizations
 
--- [Planned 4 week hiatus to improve developer experience. Read Here](http://stroblindustries.com/index.html#syiro-1-6-schedule-change] --
+-- [Planned 4 week hiatus to improve developer experience. Read Here](http://stroblindustries.com/index.html#syiro-1-6-schedule-change) --
 
 #### 1.6.0-rc1 ####
 
