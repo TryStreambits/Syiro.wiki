@@ -19,42 +19,28 @@
 
 #### Devel ####
 
-#### 1.5.0-rc1 ####
+#### 1.5.0-rc2 ####
 
-**Released on July 10th, 2015.**
+**Released on July 24th, 2015.**
 
-- Implemented Bootstrap utility that enables you do easily start developing on / with Syiro, accessible at [StroblIndustries/CodeUtils](https://github.com/StroblIndustries/CodeUtils).
-- Rewrite of core Positioning logic.
-- `syiro.component.CSS` now enables you to pass along an empty string `""` to remove a style attribute.
- - You can still pass along `false` to remove a style attribute. This will be deprecated around **1.9.0**.
-- Implemented `syiro.device.height` and `syiro.device.width` variables that provide accurate screen dimensions.
- - Note: An element needs to be inserted into the DOM for it to accurately calculate the height.
-- Simplified `syiro.events.Handler` detection of `input` Elements.
+- Rewrote and refactored large amounts of Syiro's Init system, splitting it off into a new module `syiro.init`.
+- Resolved issues with incorrect Toggle Button active value being provided to functions.
+- Changed all `Generate()` calls with `New()` when creating Components. `Generate()` is still available for backwards compatibility.
+- Changed `module` to `namespace` in accordance with finalized Typescript 1.5 release.
+- Refactored MutationObserver support, which is now implemented in `syiro.device.Detect()`, resolving issue #2. As a result, `syiro.device.SupportsMutationObserver`
+now exists and there are accurate screen height / width information now being provided via `syiro.device.height` and `syiro.device.width` on non-MutationObserver supported
+browsers, such as some IE versions. You will still need to add a Syiro Component for it to properly trigger, but it is a fix for oudated browsers nonetheless.
 
-Known Issues:
-
-- `syiro.device.height` and `syiro.device.width` are currently only triggered for browsers that support `MutationObserver`.
- - This will be resolved in `1.5.0-rc2`.
- 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
-
-#### 1.5.0-rc2 ####
-
-**Planned for July 24th, 2015.**
-
-- Fixes and improved compatibility for:
- - Epiphany / Gnome Web
- - Internet Explorer
-- Tweak Events code so specific internal function is reliably triggered before functions added by developers.
- - Example being `syiro.button.Toggle` not being triggered for `Dropdown` type Button Components before other functions.
 
 #### 1.5.0 ####
 
 **Planned for August 7th, 2015.**
 
-- Simplification of `syiro.player` code.
+- Simplification and major rewrite of `syiro.player` code.
+ - Implement Internet Explorer fixes.
 - Implement some form of performance testing / tracking, begin performance optimizations
 
 -- [Planned 4 week hiatus to improve developer experience. Read Here.](http://stroblindustries.com/index.html#syiro-1-6-schedule-change) --
@@ -80,6 +66,23 @@ These planned releases and details of such releases are subject to change.
  - Backwards compatibility change from `false` to `""` (empty string) in all functions except `syiro.component.CSS`.
 
 ### Past Releases ###
+
+#### 1.5.0-rc1 ####
+
+**Released on July 10th, 2015.**
+
+- Implemented Bootstrap utility that enables you do easily start developing on / with Syiro, accessible at [StroblIndustries/CodeUtils](https://github.com/StroblIndustries/CodeUtils).
+- Rewrite of core Positioning logic.
+- `syiro.component.CSS` now enables you to pass along an empty string `""` to remove a style attribute.
+ - You can still pass along `false` to remove a style attribute. This will be deprecated around **1.9.0**.
+- Implemented `syiro.device.height` and `syiro.device.width` variables that provide accurate screen dimensions.
+ - Note: An element needs to be inserted into the DOM for it to accurately calculate the height.
+- Simplified `syiro.events.Handler` detection of `input` Elements.
+
+Known Issues:
+
+- `syiro.device.height` and `syiro.device.width` are currently only triggered for browsers that support `MutationObserver`.
+ - This will be resolved in `1.5.0-rc2`.
 
 #### 1.4.0-rc2 ####
 
@@ -117,6 +120,7 @@ These planned releases and details of such releases are subject to change.
 
 * Sidepane Dragging does not function on Firefox for Android or Sailfish OS. This is a Firefox issue, not a Syiro one.
  * Sidepane Dragging in Windows Phone needs to receive special attention.
+
 #### 1.4.0-rc1 ####
 
 **Released on May 30th, 2015.**
