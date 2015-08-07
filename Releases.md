@@ -2,46 +2,37 @@
 
 #### Stable ####
 
-#### 1.4.0 ####
+#### 1.5.0 ####
 
-**Released on June 27th, 2015.**
+**Released on August 7th, 2015.**
 
-- Moved developer tooling to its own repository, [CodeUtils](https://github.com/StroblIndustries/CodeUtils).
-- Implemented Toasts, a way of informing the user on particular actions (like sending an email), as well as an optional way of using that Toast as a "dialog box".
-- Eliminated alternativeInit.min.js, the alternativeInit code has been merged into `syiro.Init()`. The Init code has also been slightly refactored and simplified.
-- Refactored how we render and handle icons.
-- Further simplification of Player code, eliminating redundant functions for Player Buttons.
-- Styling fixes to Dropdown Buttons and their associated Lists.
-- Changed lots of API functions involving setting attributes (like `SetImage`) to ensure you can reliably call them with an empty string rather than wonder if you need to pass a boolean `false` instead.
- - Also changed `syiro.component.Add`. Alongside the confusing boolean passing you can do, you can now use the **default** method of passing either a string containing `prepend` or `append`. Should make it vastly more clear the intent of the call when reading and writing code.
-- Reduced FadeIn / FadeOut animation times.
-- Improved dynamicTest.
+- Refactored Syiro Player code:
+ - Completely changed Syiro Player initialization, which is now `syiro.init.Player()` and `syiro.init.PlayerControl()` and binds the proper Objects to reduce in-function calls.
+ - Tweaked touch detection for Player to enable faster functions.
+ - Implemented `syiro.player.IsPlayable()` and `syiro.player.IsStreamable()`, both which return `boolean`values as well as change the player accordingly.
+ - Improved the use of Syiro's data system, eliminating unnecessary checks and added more Delete calls instead of "adding" as false (which is return if key doesn't exist anyways).
+ - Simplified `syiro.player.PlayOrPause()`.
+ - Simplified `syiro.player.SetSources()`
+ - Fixes to volume button toggling.
+ - `syiro.player.SetTime()` now enables you to provide any `Number` from 0.1 to 100 and we will set the volume properly.
+- It is now possible to only define an artist or song in the Audio Player.
+- Dropped `font-smoothing` style attribute from body since only vendor prefixed ones are used currently.
+- Cleanup of interfaces.ts, eliminated **all** unnecessary comparisons of values to true booleans.
+
+**Known Issues:**
+
+- Gecko-based browsers do not properly render `linear-gradient`on the slider in the Players.
+- Just ignore the dynamicTest page. It is *derp* to say the least.
 
 #### Devel ####
 
-#### 1.5.0-rc2 ####
-
-**Released on July 24th, 2015.**
-
-- Rewrote and refactored large amounts of Syiro's Init system, splitting it off into a new module `syiro.init`.
-- Resolved issues with incorrect Toggle Button active value being provided to functions.
-- Changed all `Generate()` calls with `New()` when creating Components. `Generate()` is still available for backwards compatibility.
-- Changed `module` to `namespace` in accordance with finalized Typescript 1.5 release.
-- Refactored MutationObserver support, which is now implemented in `syiro.device.Detect()`, resolving issue #2. As a result, `syiro.device.SupportsMutationObserver`
-now exists and there are accurate screen height / width information now being provided via `syiro.device.height` and `syiro.device.width` on non-MutationObserver supported
-browsers, such as some IE versions. You will still need to add a Syiro Component for it to properly trigger, but it is a fix for oudated browsers nonetheless.
+Currently the same as stable release.
 
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
 
-#### 1.5.0 ####
-
-**Planned for August 7th, 2015.**
-
-- Simplification and major rewrite of `syiro.player` code.
- - Implement Internet Explorer fixes.
-- Implement some form of performance testing / tracking, begin performance optimizations
+#### Current Status ####
 
 -- [Planned 4 week hiatus to improve developer experience. Read Here.](http://stroblindustries.com/index.html#syiro-1-6-schedule-change) --
 
@@ -53,7 +44,13 @@ These planned releases and details of such releases are subject to change.
  - `Header` and `Footer`modules.
  - `syiro.navbar.RemoveLabel`
  - `syiro.navbar.RemoveLogo`
-- Finish performance optimizations that begin in the 1.5 cycle.
+- Implement performance optimization tracking and benchmarking.
+
+#### 1.6.0-rc2 ####
+
+**Planned for October 5th, 2015.**
+
+- Change `syiro.data.Manage` to automatically cleanup Objects if they are empty.
 
 #### Sometime in 1.7 cycle ####
 
@@ -66,6 +63,18 @@ These planned releases and details of such releases are subject to change.
  - Backwards compatibility change from `false` to `""` (empty string) in all functions except `syiro.component.CSS`.
 
 ### Past Releases ###
+
+#### 1.5.0-rc2 ####
+
+**Released on July 24th, 2015.**
+
+- Rewrote and refactored large amounts of Syiro's Init system, splitting it off into a new module `syiro.init`.
+- Resolved issues with incorrect Toggle Button active value being provided to functions.
+- Changed all `Generate()` calls with `New()` when creating Components. `Generate()` is still available for backwards compatibility.
+- Changed `module` to `namespace` in accordance with finalized Typescript 1.5 release.
+- Refactored MutationObserver support, which is now implemented in `syiro.device.Detect()`, resolving issue #2. As a result, `syiro.device.SupportsMutationObserver`
+now exists and there are accurate screen height / width information now being provided via `syiro.device.height` and `syiro.device.width` on non-MutationObserver supported
+browsers, such as some IE versions. You will still need to add a Syiro Component for it to properly trigger, but it is a fix for oudated browsers nonetheless.
 
 #### 1.5.0-rc1 ####
 
@@ -83,6 +92,21 @@ Known Issues:
 
 - `syiro.device.height` and `syiro.device.width` are currently only triggered for browsers that support `MutationObserver`.
  - This will be resolved in `1.5.0-rc2`.
+
+ #### 1.4.0 ####
+
+**Released on June 27th, 2015.**
+
+- Moved developer tooling to its own repository, [CodeUtils](https://github.com/StroblIndustries/CodeUtils).
+- Implemented Toasts, a way of informing the user on particular actions (like sending an email), as well as an optional way of using that Toast as a "dialog box".
+- Eliminated alternativeInit.min.js, the alternativeInit code has been merged into `syiro.Init()`. The Init code has also been slightly refactored and simplified.
+- Refactored how we render and handle icons.
+- Further simplification of Player code, eliminating redundant functions for Player Buttons.
+- Styling fixes to Dropdown Buttons and their associated Lists.
+- Changed lots of API functions involving setting attributes (like `SetImage`) to ensure you can reliably call them with an empty string rather than wonder if you need to pass a boolean `false` instead.
+ - Also changed `syiro.component.Add`. Alongside the confusing boolean passing you can do, you can now use the **default** method of passing either a string containing `prepend` or `append`. Should make it vastly more clear the intent of the call when reading and writing code.
+- Reduced FadeIn / FadeOut animation times.
+- Improved dynamicTest.
 
 #### 1.4.0-rc2 ####
 
