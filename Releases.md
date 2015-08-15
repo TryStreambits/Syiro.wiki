@@ -2,27 +2,13 @@
 
 #### Stable ####
 
-#### 1.5.0 ####
+#### 1.5.1 ####
 
-**Released on August 7th, 2015.**
+**Released on August 15th, 2015.**
 
-- Refactored Syiro Player code:
- - Completely changed Syiro Player initialization, which is now `syiro.init.Player()` and `syiro.init.PlayerControl()` and binds the proper Objects to reduce in-function calls.
- - Tweaked touch detection for Player to enable faster functions.
- - Implemented `syiro.player.IsPlayable()` and `syiro.player.IsStreamable()`, both which return `boolean`values as well as change the player accordingly.
- - Improved the use of Syiro's data system, eliminating unnecessary checks and added more Delete calls instead of "adding" as false (which is return if key doesn't exist anyways).
- - Simplified `syiro.player.PlayOrPause()`.
- - Simplified `syiro.player.SetSources()`
- - Fixes to volume button toggling.
- - `syiro.player.SetTime()` now enables you to provide any `Number` from 0.1 to 100 and we will set the volume properly.
-- It is now possible to only define an artist or song in the Audio Player.
-- Dropped `font-smoothing` style attribute from body since only vendor prefixed ones are used currently.
-- Cleanup of interfaces.ts, eliminated **all** unnecessary comparisons of values to true booleans.
-
-**Known Issues:**
-
-- Gecko-based browsers do not properly render `linear-gradient`on the slider in the Players.
-- Just ignore the dynamicTest page. It is *derp* to say the least.
+- Implemented List Headers and nested Lists inside List Components.
+- Bug fix to `syiro.component.Add` and tweaks to `syiro.init` functions.
+- Increased Sidepane width by `50px`.
 
 #### Devel ####
 
@@ -63,6 +49,28 @@ These planned releases and details of such releases are subject to change.
  - Backwards compatibility change from `false` to `""` (empty string) in all functions except `syiro.component.CSS`.
 
 ### Past Releases ###
+
+#### 1.5.0 ####
+
+**Released on August 7th, 2015.**
+
+- Refactored Syiro Player code:
+ - Completely changed Syiro Player initialization, which is now `syiro.init.Player()` and `syiro.init.PlayerControl()` and binds the proper Objects to reduce in-function calls.
+ - Tweaked touch detection for Player to enable faster functions.
+ - Implemented `syiro.player.IsPlayable()` and `syiro.player.IsStreamable()`, both which return `boolean`values as well as change the player accordingly.
+ - Improved the use of Syiro's data system, eliminating unnecessary checks and added more Delete calls instead of "adding" as false (which is return if key doesn't exist anyways).
+ - Simplified `syiro.player.PlayOrPause()`.
+ - Simplified `syiro.player.SetSources()`
+ - Fixes to volume button toggling.
+ - `syiro.player.SetTime()` now enables you to provide any `Number` from 0.1 to 100 and we will set the volume properly.
+- It is now possible to only define an artist or song in the Audio Player.
+- Dropped `font-smoothing` style attribute from body since only vendor prefixed ones are used currently.
+- Cleanup of interfaces.ts, eliminated **all** unnecessary comparisons of values to true booleans.
+
+**Known Issues:**
+
+- Gecko-based browsers do not properly render `linear-gradient`on the slider in the Players.
+- Just ignore the dynamicTest page. It is *derp* to say the least.
 
 #### 1.5.0-rc2 ####
 
