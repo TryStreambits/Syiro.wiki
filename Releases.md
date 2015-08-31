@@ -2,24 +2,12 @@
 
 #### Stable ####
 
-#### 1.5.2 ####
+#### 1.5.3 ####
 
-**Released on August 21st, 2015.**
+**Released on August 31st, 2015.**
 
-- Deprecation of old Navbar functions, as well as Header and Footer Components.
-- Implemented `syiro.utilities.TypeOfThing`, eliminating a lot of redundant type checking, including 
-`syiro.component.IsComponentObject()`.
- - All references to `syiro.component.IsComponentObject()` have been changed to TypeOfThing().
- - `syiro.component.FetchComponentObject()` has been simplified as a result and more robust.
-- Some type checking fixes were implemented in `syiro.component.CSS()`. 
-- Large chunks of `syiro.component.Add()` and `syiro.component.Remove()` have been cleaned up, lots of variable declarations removed and more robust adding of different Elements and Objects.
-- Eliminated unnecessary temp element setting in syiro.animation module.
-- Simplification in multiple places in syiro.button module.
-- Implemented throughout multiple modules a simplified boolean assignment, eliminated a multitude of if statement in exchange for simplified comparisons, which is very noticable in `syiro.device.Detect()`.
-- Continued implementation of for..of usage in Typescript code.
-- Massive cleanup of syiro.events module, separating the triggering of events into `syiro.events.Trigger`, which now enables the manual triggering of events (utilitized by Searchbox functionality).
-- Implementation of Button Component inside Searchbox, which triggers events tied to `input` event on the Searchbox's inner input Element. You can now disable the input triggering for the Searchbox input and only use the Button if you set `DisableInputTrigger` to `true` (which isn't default) in Searchbox properties when creating a Searchbox.
-- Fixes to player menu inner List styling.
+- Eliminated temporary fix for nested Lists and their Header toggling with more permanent one, introduced by improving `syiro.list.Toggle`.
+- Changed `syiro.utilities.ElementCreator` to use `syiro.utilities.TypeOfThing` for accurate Element checking.
 
 #### Devel ####
 
@@ -59,6 +47,25 @@ These planned releases and details of such releases are subject to change.
  - `syiro.generator` module.
 
 ### Past Releases ###
+
+#### 1.5.2 ####
+
+**Released on August 21st, 2015.**
+
+- Deprecation of old Navbar functions, as well as Header and Footer Components.
+- Implemented `syiro.utilities.TypeOfThing`, eliminating a lot of redundant type checking, including 
+`syiro.component.IsComponentObject()`.
+ - All references to `syiro.component.IsComponentObject()` have been changed to TypeOfThing().
+ - `syiro.component.FetchComponentObject()` has been simplified as a result and more robust.
+- Some type checking fixes were implemented in `syiro.component.CSS()`. 
+- Large chunks of `syiro.component.Add()` and `syiro.component.Remove()` have been cleaned up, lots of variable declarations removed and more robust adding of different Elements and Objects.
+- Eliminated unnecessary temp element setting in syiro.animation module.
+- Simplification in multiple places in syiro.button module.
+- Implemented throughout multiple modules a simplified boolean assignment, eliminated a multitude of if statement in exchange for simplified comparisons, which is very noticable in `syiro.device.Detect()`.
+- Continued implementation of for..of usage in Typescript code.
+- Massive cleanup of syiro.events module, separating the triggering of events into `syiro.events.Trigger`, which now enables the manual triggering of events (utilitized by Searchbox functionality).
+- Implementation of Button Component inside Searchbox, which triggers events tied to `input` event on the Searchbox's inner input Element. You can now disable the input triggering for the Searchbox input and only use the Button if you set `DisableInputTrigger` to `true` (which isn't default) in Searchbox properties when creating a Searchbox.
+- Fixes to player menu inner List styling.
 
 #### 1.5.1 ####
 
