@@ -27,6 +27,10 @@ These planned releases and details of such releases are subject to change.
 
 - Implement performance optimization tracking and benchmarking.
 - Change `syiro.data.Manage` to automatically cleanup Objects if they are empty.
+- Separate out `img` / `picture`, along with the Searchbox Component, from Sidepane content div to enable the Sidepane's content 
+to be easily scrollable without doing so to the image and Searchbox.
+- Implement link support in List Items, along with a `syiro.listitem.SetLink` function.
+- Fix `syiro.device.height`.
 
 #### 1.6.0-rc2 ####
 
