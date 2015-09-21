@@ -11,8 +11,22 @@
 
 #### Devel ####
 
-Currently the same as stable release.
+#### 1.6.0-rc1 ####
 
+**Released on September 21st, 2015.**
+
+* Fixes:
+ * Improvements to `syiro.utilities.TypeOfThing`. It now properly detects when "thing" is undefined and better detection for when it is an actual Array.
+ * Fixes to Basic Button positioning in navbar, empty button width fixes, Navbar will no longer sit above a Sidepane and Content Overlay.
+ * Fixes to `syiro.device.height` and `syiro.device.width`.
+ * Changed Content Overlay positioning to `fixed` so a website that exceeds 100% device height and therefore needs scrolling have a fixed Content Overlay over it.
+* Improvements:
+ * Refined interfaces, introducing the ComponentObject interface and using that throughout Syiro code to differentiate between Object and ComponentObject.
+ * Separated out Lists in Sidepane into different `div` container so we can enable scrollable navigation. As a result, in this release, defining a logo or Searchbox Component Object in the `items` key/val properties during creation of a Sidepane will no longer work. They are their own dedicated `logo` and `searchbox` keys now.
+ * Refactored @media selectors in Sidepane.
+ * Links are now supported in List Item Components via `syiro.listitem.SetLink()`, which uses the standard LinkPropertiesInterface that the Navbar uses. You can also set a link
+during creation of a List Item by applying a LinkPropertiesInterface to a `link` key in the properties Object. You are allowed to have an image while using a link inside the List Item.
+ * Completely rewrote Data system.
 ### Planned Releases ###
 
 These planned releases and details of such releases are subject to change.
