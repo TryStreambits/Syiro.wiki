@@ -33,19 +33,6 @@ These planned releases and details of such releases are subject to change.
 
 #### Current Status ####
 
--- [Planned 4 week hiatus to improve developer experience. Read Here.](http://stroblindustries.com/index.html#syiro-1-6-schedule-change) --
-
-#### 1.6.0-rc1 ####
-
-**Planned for September 21st, 2015.**
-
-- Implement performance optimization tracking and benchmarking.
-- Change `syiro.data.Manage` to automatically cleanup Objects if they are empty.
-- Separate out `img` / `picture`, along with the Searchbox Component, from Sidepane content div to enable the Sidepane's content 
-to be easily scrollable without doing so to the image and Searchbox.
-- Implement link support in List Items, along with a `syiro.listitem.SetLink` function.
-- Fix `syiro.device.height`.
-
 #### 1.6.0-rc2 ####
 
 **Planned for October 5th, 2015.**
